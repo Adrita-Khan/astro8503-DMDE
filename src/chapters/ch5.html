@@ -1,0 +1,386 @@
+<chapter title="Exploring the cosmic distance scale" pages="203–241">
+<div class="box roadmap"><p class="bt">What this chapter does</p>
+<p>Distances measure the expansion history, and the expansion history measures dark energy. The chapter climbs the <b>distance ladder</b> from radar to Cepheids to <b>Type Ia supernovae</b>, then turns to methods that need no ladder: <b>baryon acoustic oscillations</b>, the combination of X-ray and SZ data, and cluster scaling relations.</p>
+<ol class="flow"><li>Why distances</li><li>Parallax</li><li>Stars as indicators</li><li>Cepheids and H₀</li><li>Supernovae</li><li>BAO</li><li>Cluster methods</li></ol></div>
+
+<h2 id="s5-map">Chapter 5 mind map</h2>
+<p>Selecting an entry opens the place where it is explained. <b>Recall mode</b> hides the details for self-testing.</p>
+<mindmap>
+= The distance scale :: Standard candles measure $D_L(z)$, standard rulers measure $D_A(z)$ and $H(z)$
+# Basics @@ n5-1-1
+- Redshift as coordinate @@ n5-1-1
+- $D_A$, $D_L$, distance modulus @@ n5-1-2
+# Lower rungs @@ n5-1-3
+- Radar and geometry @@ n5-1-3
+- Parallax: Hipparcos, Gaia @@ n5-1-4
+- Main-sequence fitting @@ n5-1-6
+# Pulsators @@ n5-1-7
+- RR Lyrae @@ n5-1-7
+- Cepheid period–luminosity @@ n5-1-8
+- $H_0$ debates @@ n5-1-9
+# Supernovae @@ n5-1-10
+- Core collapse: not standard @@ n5-1-10
+- White dwarfs to SN Ia @@ n5-1-12
+- Stretch, dust, samples @@ n5-1-13
+# BAO @@ n5-2-1
+- 150 Mpc ruler @@ n5-2-1
+- DESI and $w_0$–$w_a$ @@ n5-2-1c
+# Clusters @@ n5-2-2
+- X-ray plus SZ gives $D_A$ @@ n5-2-2
+- $T$–size, $L$–$T$, isotropy @@ n5-2-3
+* Every rung is calibrated on the one below, so errors propagate upwards.
+* A good indicator is bright, understood and calibratable.
+* Independent methods are the only real protection against systematics.
+</mindmap>
+<flow title="Climbing the ladder">
+a: Radar and geometry: Solar System @@ n5-1-3
+b: Parallax: nearby stars @@ n5-1-4
+c: Main-sequence and spectroscopic parallax: star clusters @@ n5-1-6
+d: RR Lyrae and Cepheids: nearby galaxies @@ n5-1-8
+e: Type Ia supernovae: cosmological distances @@ n5-1-12
+f*: Hubble constant and dark energy @@ n5-1-14
+g: BAO, X-ray plus SZ: no ladder needed @@ n5-2-1
+a > b
+b > c
+c > d
+d > e
+e > f
+g > f
+</flow>
+
+<h2 id="n5-1">5.1 Distances and the distance ladder</h2>
+<p>Aims: how can distances constrain cosmology, how are they measured in practice, and what are the main indicators at cosmological scales (supernovae, baryon acoustic oscillations, X-ray and SZ observations of clusters)?</p>
+<h3 id="n5-1-1">Motivation and reminders ★</h3>
+<p>Dark energy was discovered from supernova distances (1998): before WMAP, before the second and third CMB peaks were established, with $H_0$ still known only as about $70\pm12$ km s⁻¹ Mpc⁻¹. The re-acceleration cannot be explained by any known kind of matter.</p>
+<p>In GR distances can be defined in several ways, and large ones are not directly observable: they depend on the assumed cosmology. <b>Redshift</b> therefore serves as the radial coordinate (as in the cone plots of the 2dF Galaxy Redshift Survey):</p>
+<ol><li>it can be measured without a model (apart from peculiar velocities);</li><li>it corresponds one-to-one to the scale factor at emission, so in any cosmology all other distances can be computed from it.</li></ol>
+
+<h3 id="n5-1-2">Reminder: the distance measures ★★</h3>
+<p>With $\Ok=-kc^2/H_0^2=-kD_H^2$ and curvature radius $R_k=D_H/\sqrt{|\Ok|}=1/\sqrt{|k|}$, the transverse comoving distance (written $D_T$ on the slides, $D_M$ in Chapter 2) is</p>
+$$@Transverse comoving distance@ D_T(z)=\begin{cases}R_k\sin\big(D_c(z)/R_k\big)&\Ok<0\ \text{(closed)},\\ D_c(z)&\Ok=0\ \text{(flat)},\\ R_k\sinh\big(D_c(z)/R_k\big)&\Ok>0\ \text{(open)},\end{cases}$$
+$$D_A(z)=\frac{D_T(z)}{1+z}.$$
+<p>The <b>luminosity distance</b> converts luminosity into flux, $F(z)=L/4\pi D_L^2(z)$. The dilution combines: the geometric spreading set by $D_A$, the redshift of each photon (factor $1+z$), the reduced arrival rate (another $1+z$), and the stretching of the collecting area, $(1+z)^2$:</p>
+$$@★ Luminosity distance and angular diameter distance@ D_L(z)=(1+z)^2D_A(z).$$
+<p>In practice the <b>distance modulus</b> is used, the difference between apparent magnitude $m$ and absolute magnitude $M$ (the magnitude at 10 pc):</p>
+$$@★ Distance modulus@ m-M=5\log_{10}\big[D_L(z)/{\rm Mpc}\big]+25.$$
+<div class="box check no-flag"><p class="bt">Wording to check (p. 207)</p><p>The slide calls $m$ the "absolute magnitude" and $M$ the "observed" one. It is the other way round: $m$ apparent (observed), $M$ absolute.</p></div>
+<details class="hint"><summary>Added: where the 25 comes from</summary><p>$m-M=5\log_{10}(D_L/10\,{\rm pc})$. With $D_L$ in Mpc, $D_L/10\,{\rm pc}=10^5\,D_L/{\rm Mpc}$, and $5\log_{10}10^5=25$.</p></details>
+<widget name="modulus">Turn a magnitude difference into a distance, and see how $D_L(z)$ depends on dark energy.</widget>
+<p>Measuring distances is a dangerous exercise: published values of $H_0$ fell from about 600 (Lemaître 1927) and 500 (Hubble) to today's range near 70, usually by much more than the quoted errors.</p>
+
+<h3 id="n5-1-3">Direct methods</h3>
+<p><b>Geometry.</b> Eratosthenes measured the Earth's radius ($R_\oplus\approx6260$ km). Aristarchus, later improved by Hipparchus, estimated from eclipses and lunar phases:</p>
+<div class="tscroll"><table class="plain"><thead><tr><th></th><th>Ancient estimate</th><th>Modern value (added)</th></tr></thead><tbody>
+<tr><td>Earth–Moon distance</td><td>~20 $R_\oplus$</td><td>60 $R_\oplus$</td></tr>
+<tr><td>Moon radius</td><td>~$R_\oplus/3$</td><td>0.27 $R_\oplus$</td></tr>
+<tr><td>Earth–Sun distance</td><td>~380 $R_\oplus$</td><td>23 500 $R_\oplus$</td></tr>
+<tr><td>Sun radius</td><td>~7 $R_\oplus$</td><td>109 $R_\oplus$</td></tr></tbody></table></div>
+<p>These were later improved with physical models and transits of Venus.</p>
+<p><b>Light travel time</b>, only within the Solar System: <b>radar</b> (send a radio wave, time the echo) and signals from space probes.</p>
+<h3 id="n5-1-4">Parallax ★★</h3>
+<p>The apparent shift of a nearby star against distant ones as the Earth orbits the Sun is the most reliable method beyond the Solar System. It defines the <b>parsec</b>, the distance at which the parallax is 1″. The nearest star, Proxima Centauri, is at 1.3 pc (parallax about 0.8″).</p>
+$$@★ Parallax distance@ \frac{d}{\rm pc}=\frac{1''}{p}.$$
+<fig name="parallax">Trigonometric parallax: the baseline is the Earth's orbit.</fig>
+<div class="tscroll"><table class="plain"><thead><tr><th>Mission</th><th>Years</th><th>Positional accuracy</th><th>Stars</th></tr></thead><tbody>
+<tr><td>Hipparcos (ESA)</td><td>1989–1993</td><td>1 mas</td><td>120 000</td></tr>
+<tr><td>Gaia (ESA)</td><td>2013–2025</td><td>best 20 µas</td><td>distances to $1.4\times10^9$ objects (DR3)</td></tr></tbody></table></div>
+<p>Even Gaia is mostly limited to <b>5–10 kpc</b> (a few very bright objects reach about 30 kpc).</p>
+
+<h3 id="n5-1-5">Standard rulers and standard candles ★★</h3>
+<ul><li><b>Standard ruler:</b> a small object of known size $\Delta$ subtends $\theta=\Delta/D_A$.</li>
+<li><b>Standard candle:</b> a source of known luminosity gives flux $F=L/4\pi D_L^2$.</li></ul>
+<p>Most cosmological indicators fall into one of these classes, and in a Friedmann–Lemaître universe the right distance ($D_L$ or $D_A$) must be used. To be useful at large distances they must be bright, but bright objects are rare nearby. Two problems:</p>
+<ol><li><b>Calibration:</b> ideally from a local subsample with parallaxes; since that is rarely possible, an intermediate indicator is needed.</li>
+<li><b>Being standard:</b> ideally for a physical reason, supported by well-calibrated local data, possibly after <b>standardisation</b> that removes intrinsic variation.</li></ol>
+<fig name="ladder">The cosmic distance ladder: each method is calibrated on one with a shorter range, and everything rests on parallaxes (and so on the distance to the Sun).</fig>
+<p>The full ladder contains many more indicators, for example: eclipsing binaries, the tip of the red-giant branch (TRGB), planetary-nebula luminosity function, surface-brightness fluctuations, megamasers, the Tully–Fisher and fundamental-plane relations, SNe II-P, gravitational-lensing time delays, gravitational-wave sirens, the SZ effect and CMB/BAO.</p>
+
+<h3 id="n5-1-6">Main-sequence fitting and spectroscopic parallax</h3>
+<p>A star's surface temperature follows from its spectrum. In the <b>Hertzsprung–Russell diagram</b> (Hertzsprung and Russell, 1910) of luminosity against temperature, normal stars lie on one track, the <b>main sequence</b>.</p>
+<ol><li>Observe a distant star cluster.</li><li>Its absolute magnitudes depend on the assumed distance modulus.</li><li>Adjust the modulus until its main sequence lands on that of nearby clusters with parallaxes.</li></ol>
+<p>Useful to a few tens of kpc; beyond that main-sequence stars are too faint.</p>
+<fig name="msfit">Main-sequence fitting: the vertical offset between two sequences is the difference in distance modulus.</fig>
+<p><b>Spectroscopic parallax</b> serves for single stars: spectral features fix the position in the HR diagram and so the absolute magnitude. Spectral type (OBAFGKM) tracks temperature, confirmed by O: He I, He II; B: He; A: H; F–G: metals; K–M: molecules. It is less accurate than cluster fitting (no averaging over many stars) and cannot be transferred to neighbouring objects if the star is not in a cluster.</p>
+
+<h3 id="n5-1-7">Variable stars and RR Lyrae</h3>
+<p>At some stages stars pulsate, in an almost vertical <b>instability strip</b> of the HR diagram. The pulsations of the types important for distances (RR Lyrae and Cepheids) are radial and driven by changes in the <b>ionisation of helium</b> in the outer layers.</p>
+<div class="tscroll"><table class="plain"><thead><tr><th>Type</th><th>Period</th><th>Population</th><th>Pulsation</th></tr></thead><tbody>
+<tr><td>Long-period variables</td><td>100–700 d</td><td>I, II</td><td>radial</td></tr>
+<tr><td>Classical Cepheids (short)</td><td>1–6 d</td><td>I</td><td>radial</td></tr>
+<tr><td>Classical Cepheids (long)</td><td>7–50 d</td><td>I</td><td>radial</td></tr>
+<tr><td>W Virginis (Type II Cepheids)</td><td>2–45 d</td><td>II</td><td>radial</td></tr>
+<tr><td>RR Lyrae</td><td>1–24 h</td><td>II</td><td>radial</td></tr>
+<tr><td>β Cephei</td><td>3–7 h</td><td>I</td><td>radial and non-radial</td></tr>
+<tr><td>δ Scuti</td><td>1–3 h</td><td>I</td><td>radial and non-radial</td></tr>
+<tr><td>ZZ Ceti</td><td>1–20 min</td><td>I</td><td>non-radial</td></tr></tbody></table></div>
+<p><b>RR Lyrae</b> (first studied by Williamina Fleming, 1901) are old, low-mass Population II stars that have used their main hydrogen supply. Periods of hours to a day correlate well with colour, and the luminosity can be tied to metallicity (Sandage &amp; Tammann 2006):</p>
+$$@RR Lyrae absolute magnitude@ M_V\simeq1.576+1.068\,[{\rm Fe/H}]+0.242\,[{\rm Fe/H}]^2.$$
+<p>They are very common but too faint to be studied beyond about 1 Mpc.</p>
+<div class="box check no-flag"><p class="bt">Wording to check (p. 220)</p><p>The slide places RR Lyrae stars usually in "open" clusters. Being old Population II stars, they are typical of <b>globular</b> clusters (and the Galactic halo).</p></div>
+
+<h3 id="n5-1-8">Cepheids ★★★</h3>
+<p>Very luminous yellow giants or supergiants of Population I, physically like RR Lyrae but massive, with periods of 1–70 days. Radius changes by about 10 %, temperature by about 20 %; spectral types F–G.</p>
+<p><b>Henrietta Swan Leavitt</b> (1868–1921) studied 1777 variables in the Magellanic Clouds, and in 1912, from 25 Cepheids in the Small Magellanic Cloud, found the <b>period–luminosity relation</b>: brighter Cepheids pulsate more slowly.</p>
+$$@Added: form of the Leavitt law@ M=\alpha\log_{10}\Big(\frac{P}{10\,{\rm d}}\Big)+\beta,\qquad\alpha<0.$$
+<ul><li>Those in star clusters can be calibrated by main-sequence fitting or against RR Lyrae.</li>
+<li>There are <b>two types</b>; Type II (W Virginis) are older, fainter and less well understood.</li>
+<li>Classical Cepheids are the most useful (bright, well calibrated): distances to 5–10 Mpc before the Hubble Space Telescope.</li></ul>
+<fig name="plrel">Period–luminosity relations of the two Cepheid types, with RR Lyrae (schematic).</fig>
+<widget name="cepheid">Read a distance from a period and an apparent magnitude.</widget>
+
+<h3 id="n5-1-9">The Hubble constant: three rounds of debate ★★</h3>
+<p>Cepheids reach far enough to measure the local $H_0$.</p>
+<ol>
+<li><b>The distance-scale debate.</b> Hubble's 1929 value was about 500 km s⁻¹ Mpc⁻¹. It was not settled until some 60 years later, after more than 20 years of argument between Sandage and Tammann ($H_0\approx50$) and de Vaucouleurs and van den Bergh ($\approx100$).</li>
+<li><b>Settled by better Cepheids:</b> the HST <b>Key Project</b> (PI Wendy Freedman), more than 10 years of work, recalibrated the period–luminosity relation on the Large Magellanic Cloud (with a metallicity correction) and measured about 31 nearby galaxies (for example a Cepheid in M100, $z=0.00524$): $H_0=72\pm8$ (Freedman et al. 2001). Updated: $H_0=73.04\pm1.04$ (SH0ES, 42 objects, Riess et al. 2021).</li>
+<li><b>Re-opened:</b> Planck gives a precise value assuming a flat universe, and it disagrees with the local ones.</li></ol>
+<div class="tscroll"><table class="plain"><thead><tr><th>Measurement</th><th>$H_0$ (km s⁻¹ Mpc⁻¹)</th></tr></thead><tbody>
+<tr><td>Riess et al. 2018 (HST + Gaia parallaxes)</td><td>73.48 ± 1.66</td></tr>
+<tr><td>Planck 2018, flat ΛCDM</td><td>67.32 ± 0.54</td></tr></tbody></table></div>
+<p>Possible explanations: systematics in the CMB analysis, or local systematics, for instance living in a local expanding bubble, or a local anisotropy that does not average out (Cepheids are measured in only a few directions).</p>
+<div class="box check"><p class="bt">Check this in the slides (p. 224): significance of the tension</p><p>The slide quotes a "3.7σ discrepancy". With exactly the two values listed, $6.16/\sqrt{1.66^2+0.54^2}\approx3.5\sigma$. The 3.7σ presumably refers to a slightly different CMB value. With the newer SH0ES result $73.04\pm1.04$ the same estimate gives $4.9\sigma$.</p></div>
+<widget name="tension">Compare any two measurements of $H_0$.</widget>
+<fig name="h0hist">Schematic history of published $H_0$ values.</fig>
+
+<h3 id="n5-1-10">Supernovae: core collapse</h3>
+<p>Supernovae are the most luminous events at the end of stellar evolution, of two main kinds: <b>core collapse</b> (preferentially in gas-rich spiral galaxies) and <b>thermonuclear explosions</b> (in all Hubble types).</p>
+<p><b>Core collapse</b> ends the life of stars above about $8\,\Msun$. They run through every fusion stage (He, C/O, Si, then Fe/Ni) and develop an <b>onion-shell</b> structure. Fusing beyond iron gains no energy, pressure support fails and the core contracts. At high temperature, energetic photons <b>photodisintegrate</b> the heavy nuclei:</p>
+$${}^{56}_{26}{\rm Fe}+\gamma\to13\,{}^4_2{\rm He}+4n,\qquad{}^4_2{\rm He}+\gamma\to2p^++2n.$$
+<p>These reactions absorb energy and drain the thermal pressure, so collapse accelerates (destroying much of the iron). Even electron degeneracy pressure is overcome and protons capture electrons:</p>
+$$p^++e^-\to n+\nu_e.$$
+<p>The outer layers fall, rebound off the dense core and drive the explosion. Depending on mass the remnant is a neutron star or a black hole. Example: <b>Cas A</b>, about 300 years old, the second youngest known in the Milky Way, with a compact object (likely a neutron star) seen in radio and X-ray images.</p>
+<fig name="onion">Onion-shell structure of a massive star shortly before collapse.</fig>
+<h4>Observed kinds, and why they are not standard candles</h4>
+<ul><li>Spectral classes: <b>II</b> (strong hydrogen), <b>Ib</b> (no H, strong He), <b>Ic</b> (neither).</li>
+<li>Light curves vary with the environment. Type II split into <b>II-P</b> (late plateau) and <b>II-L</b> (linear); type Ib/c usually decline linearly. Some fit no class (SN 1987A).</li>
+<li>Massive stars die young, still near the Galactic plane and their parent clouds; extinction and shock interaction with the surroundings change the peak brightness and evolution.</li>
+<li>The progenitor mass has no upper limit that would fix the energy budget. <b>So: not standard candles.</b></li></ul>
+<p>There is, however, a ruler-like method for some SNe II, the <b>expanding photosphere method</b>: following the size of the emitting region with time, together with temperature and flux, gives explosion time and distance. It needs well-resolved images, so it is hardly usable at cosmological distances.</p>
+
+<h3 id="n5-1-11">The end of low-mass stars: white dwarfs</h3>
+<p>When helium (or oxygen) burning runs out of fuel, outer layers keep burning and the star becomes a <b>red giant</b>; isolated stars eventually eject the envelope as a <b>planetary nebula</b> while the He or C/O core contracts into a <b>white dwarf</b>.</p>
+<ul><li>Density cannot rise without limit (that would give a black hole). Instead the gas becomes <b>degenerate</b>: the Pauli exclusion principle, which forbids two electrons in one quantum state, halts compression.</li>
+<li>Composition and mass depend on the progenitor's mass and fusion history.</li>
+<li>The pressure is set by quantum mechanics (the Fermi energy), <b>independent of temperature</b>.</li>
+<li>Maximum mass: the <b>Chandrasekhar mass, $1.44\,\Msun$</b>. Beyond it, electrons and protons merge into neutrons (a neutron star).</li></ul>
+<p>A white dwarf is about as large as the Earth; a neutron star is tiny beside it.</p>
+
+<h3 id="n5-1-12">Type Ia supernovae ★★★</h3>
+<p>The classification is <b>spectroscopic</b>: no hydrogen lines, and strong <b>Si II</b> absorption near $6150(1+z)$ Å (example: an SN Ia in the Sloan Digital Sky Survey at $z=0.054$, Graur et al. 2013). The spectrum also gives the redshift.</p>
+<p>No hydrogen suggests a stripped outer layer, i.e. a <b>binary system</b> (true also for Ib/c). But in a core collapse most silicon is burned to nickel by compression, so a different explosion mechanism must be at work:</p>
+<ul><li>The progenitor is a <b>C/O white dwarf</b> (He white dwarfs are less massive, and accreted material would merely cause new helium flashes).</li>
+<li>The core pressure depends only on the electron energy distribution, a strong function of mass; at the Chandrasekhar mass the electrons become relativistic.</li>
+<li>Near <b>99 %</b> of that mass, convection sets in and a carbon–oxygen burning phase of about 1000 years begins (producing the observed silicon).</li>
+<li>Degeneracy pressure fixes the size, so the star cannot expand to cool; the interior heats up and Rayleigh–Taylor instabilities let it explode.</li>
+<li><b>No compact remnant</b> is left.</li></ul>
+<fig name="snia">A binary route to a Type Ia supernova.</fig>
+<h4>Light curve</h4>
+<p>Very well determined: the explosion creates nickel and iron, thermonuclear energy produces the peak, and later light comes from radioactive decay (mainly of nickel), whose half-lives set the exponential tail. The peak absolute magnitude is very stable, $M_B\approx-19.3$. (Example: Tycho's SN 1572.)</p>
+<div class="box check no-flag"><p class="bt">Sign to check (p. 233)</p><p>The slide prints $M_B\sim19.3$; the sign is missing: $M_B\approx-19.3$.</p></div>
+<fig name="lightcurve">Standardisation: broader light curves belong to brighter supernovae; rescaling time and brightness brings them together.</fig>
+
+<h3 id="n5-1-13">Using SNe Ia as standard candles ★★★</h3>
+<p>The tightly constrained physical state of the progenitor makes the peak luminosity a standard candle. Raw scatter is about <b>0.3 mag</b>, but it correlates tightly with the shape of the light curve (a <b>stretch factor</b>).</p>
+<widget name="stretch">A set of light curves is standardised with the slider.</widget>
+<p><b>Observing strategy:</b> image 50–100 fields (about a thousand galaxies each) at new Moon, compare with images from three weeks later, find a dozen supernovae still brightening, and follow them with spectroscopy (Keck, ESO) and photometry (Hubble and ground telescopes).</p>
+<flow title="A supernova cosmology campaign">
+a: Repeated wide-field imaging @@ n5-1-13
+b: Find objects that brightened @@ n5-1-13
+c: Spectrum: type and redshift @@ n5-1-12
+d: Multi-band light curve @@ n5-1-13
+e: Correct for stretch and dust @@ n5-1-13b
+f*: Distance modulus against redshift @@ n5-1-14
+a > b
+b > c
+b > d
+c > e
+d > e
+e > f
+</flow>
+<h3 id="n5-1-13b">Dust absorption</h3>
+<p>Absorption biases the flux directly. Its presence is revealed by multi-band photometry through <b>reddening</b>, and <b>near-infrared</b> data are needed to break degeneracies between the amount of extinction and the dust law (SN 1999cl fits $A_V=3.5$ mag with $R_V=3.1$ in the optical alone, but $A_V=1.9$ mag with $R_V=1.7$ once near-infrared points are included).</p>
+<div class="box tip"><p class="bt">A point of detail (p. 235)</p><p>The slide attributes the absorption to cold intergalactic dust. In supernova analyses the dominant reddening is usually dust in the <b>host galaxy</b> (plus the Milky Way foreground); any smooth intergalactic component is much harder to detect.</p></div>
+
+<h3 id="n5-1-14">Current supernova results ★</h3>
+<div class="tscroll"><table class="plain"><thead><tr><th>Compilation</th><th>Heritage</th><th>SNe Ia</th><th>Reach</th><th>Reference</th></tr></thead><tbody>
+<tr><td><b>Pantheon+</b></td><td>High-z Supernova Search Team (Schmidt, Riess)</td><td>1550 from 18 surveys</td><td>$z\approx2.26$</td><td>Brout et al. 2023</td></tr>
+<tr><td><b>Union3</b> (UNITY1.5)</td><td>Supernova Cosmology Project (Perlmutter)</td><td>2087 from 24 data sets</td><td>$z\approx2.26$</td><td>Rubin et al. 2025</td></tr>
+<tr><td><b>DES-Y5</b></td><td>Dark Energy Survey</td><td>1635 new, photometrically classified</td><td>$z\approx1.13$</td><td>DES Collaboration 2024</td></tr></tbody></table></div>
+<p>DES-Y5 has four to five times more supernovae above $z=0.5$ than earlier samples; its supernovae alone are consistent with ΛCDM within $2\sigma$.</p>
+<div class="box tip"><p class="bt">A point of detail (p. 237)</p><p>The slide describes the Dark Energy Survey as a "dedicated three year survey". The supernova sample "DES-Y5" comes from the survey's <b>five</b>-year supernova programme.</p></div>
+<fig name="snhubble">The supernova Hubble diagram, as residuals against an empty universe.</fig>
+
+<h2 id="n5-2">5.2 Independent distance measurements</h2>
+<p>Cepheids and SNe Ia are the landmark of extragalactic distances, but they rest on the earlier rungs, so a systematic error anywhere propagates to the top. Methods that do not anchor on the ladder are therefore essential. Three give <b>angular diameter distances</b>.</p>
+
+<h3 id="n5-2-1">5.2.1 Baryon acoustic oscillations: concept ★★★</h3>
+<p>At recombination the photons decouple, leaving two matter components, baryons and dark matter (massive neutrinos play no significant role here). Just afterwards the acoustic pattern is imprinted on the baryons but not on the dark matter. Gravity then mixes the two, and the late-time matter spectrum is their mass-weighted sum, which for the transfer functions reads</p>
+$$@★ Late-time matter transfer function@ T_{\rm m}(k)=\frac{\Ob}{\Om}\,T_{\rm b}(k)+\frac{\Omega_{\rm CDM}}{\Om}\,T_{\rm DM}(k).\tag{5.1}$$
+<p>The same story in configuration space (the correlation function, Fourier transform of the spectrum; Figure 5.1, see <a href="https://www.cfa.harvard.edu/~deisenst/acousticpeak/" rel="noopener" target="_blank">D. Eisenstein's acoustic-peak page</a>):</p>
+<ul><li>Early on, adiabatic fluctuations are the same in photons, neutrinos, baryons and dark matter. Neutrinos decouple early and do not affect BAO.</li>
+<li>Soon after recombination only baryons (and photons, which stream away) carry the acoustic shell.</li>
+<li>At intermediate redshifts baryons and dark matter exchange power but still differ.</li>
+<li>Today the two have essentially the same (linear) spectrum.</li></ul>
+<fig name="baoshell">How an initial over-density leaves a shell of excess matter at the sound-horizon radius.</fig>
+<widget name="baoshell">Follow the baryon and dark-matter profiles through time.</widget>
+<p>BAO were detected in the correlation functions and power spectra of large optical galaxy surveys (Eisenstein et al. 2005; Cole et al. 2005; Percival et al. 2007), confirming a prediction of gravitational structure formation. In the SDSS measurement (Figure 5.2, multiplied by separation squared) models with $\Om h^2=0.12,0.13,0.14$ ($\Ob h^2=0.024$, $n=0.98$) show the bump, while a pure CDM model lacks it.</p>
+<div class="box key"><p class="bt">How the ruler measures cosmology</p><p>The length of the feature can be computed (<a href="#n4-1-12">Chapter 4</a>). Along the <b>line of sight</b> it appears as a redshift interval, probing $H(z)$; <b>across the sky</b> it appears as an angle, probing $D_A(z)$. With perfect data both are measured; often the signal only constrains a combination.</p></div>
+$$@Added: BAO observables@ \Delta z=\frac{H(z)\,r_s}{c},\qquad\Delta\theta=\frac{r_s}{(1+z)D_A(z)},\qquad D_V(z)=\Big[(1+z)^2D_A^2(z)\,\frac{cz}{H(z)}\Big]^{1/3}.$$
+<widget name="baoruler">See how big the 150 Mpc ruler appears at each redshift.</widget>
+<h3 id="n5-2-1b">Clusters and comparison with supernovae</h3>
+<p>The feature also appears in cluster surveys (about 25 000 SDSS clusters, Veropalumbo et al. 2014, Figure 5.3). The eROSITA cluster survey is expected to give <b>robust</b> dark-energy constraints from it, robust in the sense that no accurate cluster masses are needed, although purely statistical errors will be larger than from the mass function and power spectrum.</p>
+<p>Figure 5.4 (Mortonson et al. 2013) compares the distance–redshift relation from SNe Ia (Union 2.1) and BAO (6dFGS, SDSS-II, BOSS, WiggleZ): highly consistent with each other and with the flat ΛCDM model of Planck; a change of $\pm0.1$ in $w$ shifts the curves by a few per cent.</p>
+
+<h3 id="n5-2-1c">Latest results: DESI ★★★</h3>
+<p>The <b>Dark Energy Spectroscopic Instrument</b> Data Release 2 uses spectra of more than 14 million objects in four tracer classes (bright galaxies, luminous red galaxies, emission-line galaxies, quasars) over $0.1<z<3.5$ (Figure 5.5 shows the correlation function and its quadrupole for the bright galaxies, $z_{\rm eff}=0.295$, and quasars, $z_{\rm eff}=1.484$).</p>
+<ul><li>BAO plus a Big-Bang-nucleosynthesis value of the baryon density gives an independent late-time $H_0=68.51\pm0.58$ km s⁻¹ Mpc⁻¹, closer to the CMB than to the Cepheid value (Figure 5.6, top).</li>
+<li>Combined with the CMB (and supernovae), the data point to <b>dynamical dark energy</b> (Figure 5.6, bottom), with $w(z)=w_0+w_a(1-a)$:</li></ul>
+$$@★ DESI DR2 + CMB + supernovae (Pantheon+)@ w_0=-0.838\pm0.055,\qquad w_a=-0.62^{+0.22}_{-0.19}.\tag{5.2}$$
+<div class="box check"><p class="bt">Check this in the script (eq. 5.2): which supernova sample</p><p>The script labels these values DESI + Planck + <b>DESY5</b>. In the DESI DR2 paper they are the combination with <b>Pantheon+</b>:</p>
+<div class="tscroll"><table class="plain"><thead><tr><th>DESI DR2 + CMB +</th><th>$w_0$</th><th>$w_a$</th><th>preference over ΛCDM</th></tr></thead><tbody>
+<tr><td>(no supernovae)</td><td>−0.42 ± 0.21</td><td>−1.75 ± 0.58</td><td>3.1σ</td></tr>
+<tr><td>Pantheon+</td><td>−0.838 ± 0.055</td><td>−0.62 (+0.22 / −0.19)</td><td>2.8σ</td></tr>
+<tr><td>Union3</td><td>−0.667 ± 0.088</td><td>−1.09 (+0.31 / −0.27)</td><td>3.8σ</td></tr>
+<tr><td>DESY5</td><td>−0.752 ± 0.057</td><td>−0.86 (+0.23 / −0.20)</td><td>4.2σ</td></tr></tbody></table></div>
+<p class="small">Source: <a href="https://arxiv.org/abs/2503.14738" rel="noopener" target="_blank">DESI DR2 Results II, arXiv:2503.14738</a>.</p></div>
+<p>The results are still debated and not cross-validated by independent probes. If confirmed they would rule out a simple cosmological constant (constant-$w$ fits typically give $w\approx-1$), with a huge impact on theory. Binned and Gaussian-process (non-parametric) reconstructions broadly agree with the $w_0w_a$ form (Figure 5.7; Abdul Karim et al. 2025; Lodha et al. 2025), so it does not seem to be an artefact of the parametrisation.</p>
+<p>The script adds that such evolution would mean dark energy crossed the <b>phantom divide</b> $w=-1$ in the past and that the Universe is no longer accelerating.</p>
+<div class="box check"><p class="bt">Check this in the script (p. 236): two implications</p>
+<p><b>Crossing redshift.</b> With the values of (5.2), $w=-1$ is reached where $1-a=(-1-w_0)/w_a\approx0.26$, i.e. $z\approx0.35$ (the script says $z>0.5$; below that redshift $w>-1$, above it $w<-1$).</p>
+<p><b>Acceleration today.</b> The deceleration parameter of a flat model is $q_0=\tfrac12\Om+\tfrac12(1+3w_0)\ODE$. With $\Om\approx0.31$ and $w_0=-0.838$, $q_0\approx-0.37<0$: still <b>accelerating</b>, only less strongly. Deceleration today would need $w_0\gtrsim-0.48$, as in the fit without supernovae.</p></div>
+<details class="deriv"><summary>Added, step by step: the deceleration parameter</summary>
+<p>Define $q\equiv-\ddot a a/\dot a^2=-(\ddot a/a)/H^2$. The second Friedmann equation with components $\rho_i$, $w_i$ gives $\ddot a/a=-\tfrac{4\pi G}{3}\sum_i\rho_i(1+3w_i)$. Dividing by $-H_0^2$ and using $\rho_{\rm c}=3H_0^2/8\pi G$ gives $q_0=\tfrac12\sum_i\Omega_i(1+3w_i)$.</p></details>
+<widget name="w0wa">Move $w_0$ and $w_a$: the equation of state, the deceleration parameter and distances respond.</widget>
+<div class="box tip"><p class="bt">Added: update (checked 9 December 2026)</p><p>The DES collaboration has since recalibrated its supernova sample (called DES-Dovekie). With it, the preference for evolving dark energy in the combination with DESI and CMB drops from 4.2σ to about 3.2σ.</p><p class="small">Source: summaries in <a href="https://arxiv.org/abs/2609.10567" rel="noopener" target="_blank">arXiv:2609.10567</a>, citing arXiv:2511.07517.</p></div>
+
+<h3 id="n5-2-2">5.2.2 Combining X-ray and SZ data ★★★</h3>
+<p>For a given temperature, X-ray surface brightness depends on the electron density <b>squared</b>,</p>
+$$S_X\propto(1+z)^{-4}\int n_e^2\,\Lambda(T_e)\,\d l\ \propto\int n_e^2\,\Lambda(T_e)\,D_A\,\d\theta,\tag{5.3}$$
+<p>where $\Lambda$ is the <b>cooling function</b> (not the cosmological constant). The SZ signal depends on density to the <b>first power</b>:</p>
+$$\frac{T-T_{\rm CMB}}{T_{\rm CMB}}\propto y\propto\int n_eT_e\,\d l\ \propto\int n_eT_e\,D_A\,\d\theta.\tag{5.4}$$
+<p>To show the idea take constant $n_e$ and $T_e$ and a line-of-sight depth $L_{\rm cl}$:</p>
+$$S_X\propto n_e^2\,\Lambda(T_e)\,L_{\rm cl},\tag{5.5}$$
+$$y\propto n_eT_eL_{\rm cl}.\tag{5.6}$$
+<p>Assume spherical clusters, so the depth equals the width (not important when averaging over a sample):</p>
+$$L_{\rm cl}=D_A\,\theta_{\rm cl},\tag{5.7}$$
+<p>with $\theta_{\rm cl}$ the full angular extent. For pure bremsstrahlung (ignoring lines)</p>
+$$\Lambda(T_e)\propto T_e^{0.5}.\tag{5.8}$$
+<details class="deriv" open><summary>Step by step: eliminating the density</summary>
+<p>From (5.6), $n_e\propto y/(T_eL_{\rm cl})$. Insert into (5.5) with (5.8):</p>
+$$S_X\propto\frac{y^2}{T_e^2L_{\rm cl}^2}\,T_e^{0.5}L_{\rm cl}=\frac{y^2}{T_e^{1.5}L_{\rm cl}}\quad\Rightarrow\quad L_{\rm cl}\propto\frac{y^2}{S_XT_e^{1.5}}.$$
+<p>Divide by $\theta_{\rm cl}$ (eq. 5.7).</p></details>
+$$@★ Distance from X-ray and SZ data@ D_A\propto\frac{y^2}{S_X\,\theta_{\rm cl}\,T_e^{1.5}}.\tag{5.9}$$
+<p>The different density dependences give $D_A$, hence every parameter in $H(z)$, including $H_0$ and $w$ (e.g. Bonamente et al. 2006). The method <b>does not rely on any assumed evolution</b> of cluster properties.</p>
+<p>Homogeneous balls of gas are far too simple, but in practice the surface-brightness, Comptonisation and temperature profiles are <b>deprojected</b> and combined in the same way. The one assumption that cannot be removed is that clusters are <b>spherical on average</b>, which agrees with simulations.</p>
+<ul><li>Figure 5.8 (Chandra X-ray plus OVRO/BIMA interferometric SZ data) shows large scatter, partly from departures from sphericity; the sample gives $H_0=76.9^{+3.9}_{-3.4}{}^{+10.0}_{-8.0}$ km s⁻¹ Mpc⁻¹ (statistical, then systematic); other parameters could not be constrained individually.</li>
+<li>Kozmanyan et al. (2019) analysed 61 clusters with Planck and XMM-Newton data (Figure 5.9): errors still exceed those from Cepheids, but results agree with Planck, and about 200 clusters would be competitive.</li></ul>
+<widget name="xsz">Change the measurements and watch the inferred distance respond.</widget>
+
+<h3 id="n5-2-3">5.2.3 Temperature–size and temperature–luminosity relations</h3>
+<p>The gas temperature comes from the spectrum, <b>independently of cosmology</b>. If clusters are self-similar, hotter ones are more massive and bigger; local data confirm a tight relation between X-ray isophotal size and temperature. If its evolution is known, temperature predicts the physical size, a cosmology predicts the apparent size, and $D_A$ is adjusted until prediction matches observation (e.g. Mohr et al. 2000). The same could be done with the $L$–$T$ relation to get $D_L$.</p>
+<p>Clear weaknesses: strong evolution is expected but not precisely known (simulations depend on the assumed AGN and supernova feedback), and clusters are not isothermal, so temperatures must be measured consistently within a characteristic aperture.</p>
+<h4>A relative use: testing isotropy</h4>
+<p>The relations can still test the <b>cosmological principle</b>. Migkas &amp; Reiprich (2018) and Migkas et al. (2020, 2021) found that the normalisation of the luminosity–temperature relation varies across the sky (842 clusters), which, expressed as $H_0$, spans roughly 65–77 km s⁻¹ Mpc⁻¹ (Figure 5.10). The cause is not understood: unidentified absorption (very unlikely), bulk motions on larger scales than expected, or anisotropic expansion.</p>
+<nota>
+$D_c,\ D_T$ :: radial and transverse comoving distance :: building blocks of observable distances
+$m,\ M$ :: apparent and absolute magnitude :: $m-M$ is the distance modulus
+$p$ (in 5.1.4) :: parallax angle :: gives distance geometrically
+pc, mas, µas :: parsec; milli- and micro-arcsecond :: units of distance and angle
+$[{\rm Fe/H}]$ :: logarithmic iron abundance relative to the Sun :: metallicity correction
+$M_V,\ M_B$ :: absolute magnitude in the V or B band :: luminosity of a standard candle
+$P$ :: pulsation period :: predicts Cepheid luminosity
+HR diagram :: Hertzsprung–Russell diagram :: luminosity against temperature
+LMC, SMC :: Large and Small Magellanic Clouds :: calibration galaxies
+HST, SH0ES :: Hubble Space Telescope; supernovae and H₀ for the equation of state programme :: local $H_0$
+$\Msun,\ R_\oplus$ :: solar mass, Earth radius :: units
+$\nu_e,\ n,\ p^+$ :: electron neutrino, neutron, proton :: particles in core collapse
+SN II, Ib, Ic, Ia :: supernova spectral classes :: only Ia are standardisable
+$A_V,\ R_V$ :: extinction in V; ratio of total to selective extinction :: dust correction
+BAO :: baryon acoustic oscillations :: standard ruler
+$r_s$ :: sound horizon :: length of that ruler
+$D_V$ :: volume-averaged distance :: what isotropic BAO fits measure
+$q_0$ :: deceleration parameter :: negative means acceleration
+DESI :: Dark Energy Spectroscopic Instrument :: millions of redshifts
+$S_X$ :: X-ray surface brightness :: scales as $n_e^2$
+$\Lambda(T_e)$ :: cooling function :: emissivity per density squared
+$y$ :: Compton parameter :: scales as $n_e$
+$L_{\rm cl},\ \theta_{\rm cl}$ :: depth and angular size of a cluster :: link through sphericity
+</nota>
+
+<h2 id="s5-sum">Chapter 5 summary and self-test</h2>
+<div class="box key"><p class="bt">Key takeaways</p><ul>
+<li>$m-M=5\log_{10}(D_L/{\rm Mpc})+25$.</li>
+<li>Ladder: parallax → star clusters → Cepheids → SNe Ia.</li>
+<li>Core-collapse SNe are not standard; SNe Ia are standardisable with stretch and colour.</li>
+<li>$H_0$: Cepheids about 73, CMB about 67: an unresolved tension.</li>
+<li>BAO: a 150 Mpc ruler measuring $D_A(z)$ and $H(z)$.</li>
+<li>DESI plus CMB and SNe hint at evolving dark energy; not yet established.</li>
+<li>X-ray + SZ: $D_A\propto y^2/(S_X\theta T^{1.5})$.</li></ul></div>
+<quiz>
+? A star has a parallax of 0.02″. Its distance is
++ 50 pc
+- 20 pc
+- 0.02 pc
+- 500 pc
+> $d=1/p$ in parsecs.
+? A distance modulus of 35 corresponds to
++ 100 Mpc
+- 35 Mpc
+- 10 Mpc
+- 1000 Mpc
+> $5\log_{10}(D/{\rm Mpc})=10$.
+? Which stars gave the period–luminosity relation?
++ Cepheids
+- white dwarfs
+- neutron stars
+- main-sequence stars
+> Leavitt's work on the Magellanic Clouds.
+? Why are core-collapse supernovae poor standard candles?
++ progenitor mass and environment vary widely
+- they are too faint to see
+- they have no spectra
+- they all have the same light curve
+> The energy budget is not fixed.
+? The progenitor of a Type Ia supernova is
++ a carbon–oxygen white dwarf near the Chandrasekhar mass
+- a massive blue supergiant
+- a neutron star
+- a main-sequence star
+> Accretion in a binary pushes it towards the limit.
+? Brighter Type Ia supernovae have light curves that are
++ broader
+- narrower
+- identical in width
+- without a peak
+> The stretch correction.
+? The BAO feature along the line of sight measures
++ $H(z)$
+- $\sigma_8$
+- the optical depth
+- the CMB temperature
+> It appears as a redshift interval.
+? Combining X-ray and SZ data works because
++ they depend on different powers of the electron density
+- they measure the same quantity
+- both are independent of temperature
+- SZ measures redshift
+> $n_e^2$ against $n_e$.
+? In a flat model with $\Om=0.3$ and $w_0=-0.8$, the Universe today is
++ accelerating
+- decelerating
+- static
+- contracting
+> $q_0=0.15+0.5(1-2.4)(0.7)<0$.
+</quiz>
+<cards>
+Distance modulus || $m-M=5\log_{10}(D_L/{\rm Mpc})+25$
+Parsec || Distance with a parallax of 1″
+Standard ruler and candle || Known size gives $D_A$; known luminosity gives $D_L$
+Leavitt law || Longer period, higher Cepheid luminosity
+HST Key Project || $H_0=72\pm8$ km/s/Mpc
+Chandrasekhar mass || $1.44\,\Msun$
+SN Ia signature || No hydrogen, Si II absorption near 6150 Å rest frame
+Eq. (5.9) || $D_A\propto y^2/(S_X\theta_{\rm cl}T_e^{1.5})$
+Deceleration parameter || $q_0=\tfrac12\sum\Omega_i(1+3w_i)$
+DESI DR2 tracers || Bright galaxies, luminous red galaxies, emission-line galaxies, quasars
+</cards>

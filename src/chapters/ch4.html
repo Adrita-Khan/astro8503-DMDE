@@ -1,0 +1,531 @@
+<chapter title="The cosmic microwave background" pages="114–202">
+<div class="box roadmap"><p class="bt">What this chapter does</p>
+<p>The CMB is the oldest light there is. The chapter tells how it was found, why it is a near-perfect black body, when and how it was released, and why its tiny temperature fluctuations carry a pattern of <b>sound waves</b> that measures the content and geometry of the Universe. It then covers secondary anisotropies, polarisation, how the measurement is done in practice, the main results, and the effect of the same physics on the matter transfer function.</p>
+<ol class="flow"><li>Discovery</li><li>Black body and recombination</li><li>Anisotropies and acoustic peaks</li><li>Secondaries and polarisation</li><li>Instruments and foregrounds</li><li>Results and future</li><li>Transfer function</li></ol></div>
+<p class="small">Most of this chapter of the script consists of lecture slides. They are written out here as connected text; figures taken from publications are replaced by original diagrams.</p>
+
+<h2 id="s4-map">Chapter 4 mind map</h2>
+<p>Selecting an entry opens the place where it is explained. <b>Recall mode</b> hides the details for self-testing.</p>
+<mindmap>
+= The CMB :: A snapshot of sound waves in the young Universe, 380 000 years after the start
+# Discovery @@ n4-1-1
+- Penzias and Wilson 1965 @@ n4-1-1
+- Black body, 2.7255 K @@ n4-1-2
+- Predictions and near misses @@ n4-1-4
+# Release @@ n4-1-6
+- Recombination, $z\approx1090$ @@ n4-1-6
+- Thickness of last scattering @@ n4-1-7
+- Sachs–Wolfe effect @@ n4-1-8
+# Anisotropies @@ n4-1-9
+- Spherical harmonics, $C_\ell$ @@ n4-1-9
+- Dipole: our motion @@ n4-1-10
+- Acoustic peaks @@ n4-1-12
+- Baryons, driving, dark matter @@ n4-1-13
+# Beyond primary @@ n4-2-3
+- Damping tail @@ n4-2-3
+- ISW, lensing, SZ @@ n4-2-4
+- E and B polarisation @@ n4-2-5
+# Measuring @@ n4-2-6
+- Receivers and bolometers @@ n4-2-6
+- Foregrounds, component separation @@ n4-2-8
+- Planck, SPT, ACT, future @@ n4-2-10
+# Matter @@ n4-3
+- Transfer function: four effects @@ n4-3
+* Peak positions measure geometry; peak heights measure the baryon and matter densities.
+* Dark matter does not feel photon pressure, so it could grow while baryons oscillated.
+* Every frequency channel and every angular scale has its own contaminant.
+</mindmap>
+<flow title="From the early plasma to the data">
+a: Hot plasma: photons and baryons tightly coupled @@ n4-1-5
+b: Sound waves in dark-matter potential wells @@ n4-1-12
+c*: Recombination releases the photons @@ n4-1-6
+d: Secondary effects along the way @@ n4-2-4
+e: Galactic and extragalactic foregrounds @@ n4-2-8
+f: Instrument and component separation @@ n4-2-9
+g*: Power spectra and cosmological parameters @@ n4-2-11
+a > b
+b > c
+c > d
+d > e
+e > f
+f > g
+</flow>
+
+<h2 id="n4-1">4.1 History and physics of the primary anisotropies</h2>
+<p>Aims: a historical account of CMB science, the growth of fluctuations in the early Universe and the temperature power spectrum, and a physical understanding of what that spectrum says.</p>
+
+<h3 id="n4-1-1">The discovery</h3>
+<p>The <b>Holmdel horn antenna</b> (New Jersey) was the best technology of its time, built by Bell Labs to communicate with satellites, fully steerable, and with about 90 % of its power response in the main beam thanks to the horn shape. In 1963, after Bell Labs left the satellite business, <b>Arno Penzias and Robert Wilson</b> used it for astronomy (supernova remnants in the Galactic plane). It suits <b>absolute</b> measurements, because its angular response is very well known.</p>
+<div class="box def"><p class="bt">Fact sheet: absolute and relative measurements</p><p>Most astronomical measurements are <b>relative</b>: only intensity differences are evaluated (a star's magnitude is measured against the night sky). To measure the brightness of the sky itself an <b>absolute</b> measurement is needed: the detector is calibrated on an extremely well-known source whose spectral shape and intensity stay constant for longer than the observation.</p></div>
+<p>The background signal was much stronger than expected (observed at 7.35 cm). Instrumental explanations were ruled out one by one: the whole antenna was checked, the detectors were checked and cooled, human interference was excluded (partly by pointing towards New York City), military tests were dismissed, and pigeons nesting in (and soiling) the antenna were chased away. The signal was <b>the same in every direction</b>, equivalent to a black body of about 3 K. They published in 1965 (Penzias &amp; Wilson 1965). The "first CMB map" often shown is a simulation of what the horn could see; no all-sky map was made.</p>
+<fig name="horn">The Holmdel experiment in essence: a very clean beam, a calibrated cold load, and an excess that does not go away.</fig>
+
+<h3 id="n4-1-2">Black-body radiation ★</h3>
+<p>The Planck spectrum and its three classic limits:</p>
+$$@Planck spectrum@ B_\nu(T)=\frac{2h_{\rm P}\nu^3}{c^2}\,\frac{1}{e^{h_{\rm P}\nu/k_{\rm B}T}-1}$$
+$$@Stefan–Boltzmann law@ F=\sigma_{\rm SB}T^4,\qquad\varepsilon_\gamma=\frac{4\sigma_{\rm SB}}{c}T^4$$
+$$@Rayleigh–Jeans limit@ B_\nu\simeq\frac{2\nu^2k_{\rm B}T}{c^2}\quad(h_{\rm P}\nu\ll k_{\rm B}T)$$
+$$@Wien displacement law@ \lambda_{\rm max}\approx2.9\,{\rm mm}\,\Big(\frac{1\,{\rm K}}{T}\Big)$$
+<p>For $T\sim3$ K the peak is near 1 mm. The FIRAS instrument on <b>COBE</b> measured the total spectrum and found an essentially perfect black body, $T_{\rm CMB}=2.72548\pm0.00057$ K (revision by Fixsen 2009).</p>
+<fig name="blackbody">The CMB spectrum as a Planck curve at 2.7255 K, with the Rayleigh–Jeans approximation.</fig>
+<widget name="blackbody">Change the temperature or look back in redshift.</widget>
+
+<h3 id="n4-1-3">Expected time evolution ★</h3>
+<p>From the Stefan–Boltzmann law the photon density parameter is</p>
+$$@Photon density today@ \Omega_\gamma h^2=4.4808\times10^{-7}\,\Big(\frac{T}{1\,{\rm K}}\Big)^4\approx2.47\times10^{-5}.$$
+<p>The number of photons is conserved, so their density dilutes with volume, and each loses energy:</p>
+$$n_\gamma(z)=(1+z)^3\,n_\gamma(0),\qquad E_\gamma(z)=(1+z)\,E_\gamma(0),$$
+$$@Radiation energy density@ \varepsilon_\gamma(z)=E_\gamma(z)\,n_\gamma(z)=(1+z)^4\,\varepsilon_\gamma(0),$$
+$$@★ CMB temperature at redshift z@ T(z)=(1+z)\,T_0.$$
+<details class="deriv" open><summary>Added, step by step: why expansion keeps it a black body</summary>
+<p>At emission the number of photons in a volume $V_1$ and frequency range $\d\nu_1$ is</p>
+$$\d N=\frac{8\pi\nu_1^2}{c^3}\frac{V_1\,\d\nu_1}{e^{h_{\rm P}\nu_1/k_{\rm B}T_1}-1}.$$
+<p>After expansion by a factor $s=a_0/a_1$: $\nu_0=\nu_1/s$, $\d\nu_0=\d\nu_1/s$, $V_0=s^3V_1$, and $\d N$ is unchanged. The factors cancel, $\nu_1^2V_1\d\nu_1=\nu_0^2V_0\d\nu_0$, and the exponent keeps its form if $T_0=T_1/s$. So the distribution is again Planckian, with temperature lowered by $1+z$.</p></details>
+<p>The CMB was therefore emitted as a hotter black body at an earlier epoch.</p>
+<h4>Why was it not discovered near 1 mm?</h4>
+<ul><li>Atmospheric absorption (mainly water vapour and droplets) suppresses the 1 mm signal by typically −70 dB at sea level, so an uncooled low-altitude receiver cannot see it; at the long wavelength used at Holmdel absorption is far smaller.</li>
+<li>The atmosphere, at kinetic temperature $T_A$ and with opacity $\tau$, also emits and adds noise temperature $\Delta T_{\rm s}=(1-e^{-\tau})\,T_A$.</li></ul>
+<p>Millimetre work therefore needs large antennas with cooled receivers at high, dry sites (or space).</p>
+
+<h3 id="n4-1-4">Prediction and earlier attempts</h3>
+<div class="tscroll"><table class="plain"><thead><tr><th>Year</th><th>Who</th><th>What</th></tr></thead><tbody>
+<tr><td>1934</td><td>Richard Tolman</td><td>black-body radiation cools with expansion but keeps its shape</td></tr>
+<tr><td>1940–41</td><td>McKellar; Adams</td><td>rotational lines of CN and CH towards stars (Ophiuchus, Perseus) imply an "interstellar temperature" of 2–3 K</td></tr>
+<tr><td>1946</td><td>Dicke et al.</td><td>$T=20\pm20$ K at about 1 cm</td></tr>
+<tr><td>late 1940s</td><td>Gamow's group</td><td>physics of the early Universe and nucleosynthesis</td></tr>
+<tr><td>1948</td><td>Alpher &amp; Herman</td><td>predict a relic black body of 5 K</td></tr>
+<tr><td>1953</td><td>Gamow</td><td>erroneously predicts 20 K</td></tr>
+<tr><td>1957</td><td>Denisse, Lequeux &amp; Le Roux</td><td>$T\lesssim3$ K at 33 cm</td></tr>
+<tr><td>1965</td><td>Penzias &amp; Wilson; Dicke, Peebles, Roll &amp; Wilkinson</td><td>detection, published beside its interpretation</td></tr></tbody></table></div>
+<p>The 1965 theory paper (Wilkinson is the "W" in WMAP) ignored the earlier predictions. Alpher's work had been overshadowed by Gamow's reputation, whose later 20 K estimate was wrong, and Dicke and Peebles had derived a better estimate independently and were already building an experiment. McKellar and Adams did not realise what they had measured, because cosmology was not yet an established field; today we know those molecules are excited by CMB photons.</p>
+
+<h3 id="n4-1-5">The Big Bang timeline</h3>
+<div class="tscroll"><table class="plain"><thead><tr><th>Time</th><th>Stage</th></tr></thead><tbody>
+<tr><td>$t=0$</td><td>Big Bang: space, time, matter; a quantum description of all processes is needed</td></tr>
+<tr><td>$t<10^{-32}$ s</td><td><b>Inflation</b> (controversial): explains the uniformity of the CMB on scales that otherwise were never in causal contact, and conveniently the near flatness and the nearly scale-invariant power spectrum</td></tr>
+<tr><td>$t\approx10^{-5}$ s</td><td>baryons and mesons form</td></tr>
+<tr><td>$t\approx3$ min</td><td><b>nucleosynthesis</b>: deuterium first, then ³He, ⁴He, ⁷Li, all sensitive probes of the conditions then. Deuterium is the "ignition key" of stellar fusion, so its abundance only falls later</td></tr>
+<tr><td>$t\approx380\,000$ yr</td><td>atoms form; photons <b>decouple</b> (Thomson scattering stops); the Universe is neutral until <b>reionisation</b></td></tr></tbody></table></div>
+<div class="box tip"><p class="bt">A point of wording</p><p>The slide calls deuterium the first "atom" formed at 3 minutes. At that time it is the first compound <b>nucleus</b>; neutral atoms appear only at recombination.</p></div>
+
+<h3 id="n4-1-6">Origin of the CMB: recombination ★★</h3>
+<p>The photons come from <b>recombination</b>, when nuclei and electrons first bound into neutral atoms (so "combination" would be more accurate). Qualitatively, black-body photons must drop below the hydrogen binding energy $E_B\approx13.6$ eV to stop ionising. The <b>Saha equation</b> gives the ionisation state in thermal equilibrium:</p>
+$$@★ Saha equation@ \frac{x_e^2}{1-x_e}=\frac{1}{n_{p+H}}\Big(\frac{m_ek_{\rm B}T}{2\pi\hbar^2}\Big)^{3/2}\exp\Big(-\frac{E_B}{k_{\rm B}T}\Big),\qquad x_e=\frac{n_e}{n_{p+H}},$$
+<p>with $n_{p+H}$ the total density of protons, free or bound.</p>
+<div class="box check"><p class="bt">Check this in the slides (p. 127): a missing ℏ²</p><p>The slide prints $(m_ek_{\rm B}T/2\pi)^{3/2}$. The thermal factor is $(m_ek_{\rm B}T/2\pi\hbar^2)^{3/2}$, which has units of inverse volume, as needed to cancel $1/n_{p+H}$ (unless units with $\hbar=1$ are intended).</p></div>
+<details class="deriv"><summary>Added, step by step: where the Saha equation comes from</summary>
+<p>In equilibrium for $p+e^-\leftrightarrow H+\gamma$ the chemical potentials satisfy $\mu_p+\mu_e=\mu_H$. A non-relativistic species has $n_i=g_i\big(\tfrac{m_ik_{\rm B}T}{2\pi\hbar^2}\big)^{3/2}e^{(\mu_i-m_ic^2)/k_{\rm B}T}$. Form the ratio $n_en_p/n_H$: the chemical potentials cancel, $m_p\approx m_H$ in the prefactor, the spin factors $g_eg_p/g_H=1$, and the rest energies leave $-E_B=-(m_p+m_e-m_H)c^2$:</p>
+$$\frac{n_en_p}{n_H}=\Big(\frac{m_ek_{\rm B}T}{2\pi\hbar^2}\Big)^{3/2}e^{-E_B/k_{\rm B}T}.$$
+<p>With charge neutrality $n_e=n_p=x_en_{p+H}$ and $n_H=(1-x_e)n_{p+H}$.</p></details>
+<ul>
+<li>A naive estimate gives a temperature of order 5000 K.</li>
+<li>With $T_0=2.7255$ K and $\Ob h^2\approx0.0225$, $x_e=0.5$ at $T\approx3750$ K, $z\approx1370$.</li>
+<li>Reality is more complex: an electron falling directly to the ground state emits a 13.6 eV photon that ionises a neighbour. The effective route is the <b>2s → 1s</b> transition, which emits <b>two</b> lower-energy photons (to conserve angular momentum).</li>
+<li>This slows down <b>recombination</b>, which really happens at $z\approx1090$, $T\approx2970$ K.</li></ul>
+<div class="box check no-flag"><p class="bt">Wording to check (p. 127)</p><p>The slide says the two-photon route "slows down re-ionization". What is slowed is <b>recombination</b>; reionisation is the much later epoch when the first stars and quasars ionised the gas again.</p></div>
+<details class="hint"><summary>Added: why far below 13.6 eV?</summary><p>13.6 eV corresponds to 158 000 K. There are about $1.6\times10^9$ photons per baryon, so even the sparse high-energy tail of the Planck spectrum contains enough ionising photons until the temperature has dropped by a factor of about 40.</p></details>
+<fig name="xe">Saha ionisation fraction against redshift, compared with the redshift at which recombination really occurs.</fig>
+<widget name="saha">Vary the baryon density and see how little the Saha redshift moves.</widget>
+<h4>Why does this not depend on Ω<sub>Λ</sub>?</h4>
+<p>The components dilute differently: radiation, negligible today, dominates at very high $z$; matter follows; dark energy takes over only late (if the density does not become critical earlier, dark energy ends up governing the fate). So Λ had <b>no influence at emission</b>. It does influence the later expansion, and therefore the <b>angular diameter distance</b> through which the CMB is seen today.</p>
+
+<h3 id="n4-1-7">Inhomogeneities and the thickness of last scattering</h3>
+<p>Gravitational potential fluctuations must have existed, as the seeds of today's structures, and they imprint local temperature fluctuations. About half of all last scatterings happened within $\Delta z=160$. In comoving terms this thickness and its angle are</p>
+$$@Thickness of the last-scattering shell@ \lambda\simeq7\,(\Omega_0h^2)^{-1/2}\ {\rm Mpc}\quad\Rightarrow\quad\Theta\simeq4'\,\sqrt{\Omega_0}.$$
+<p>Structure finer than this is washed out by averaging along the line of sight, so an angular resolution of <b>1′ is enough</b> to resolve everything the primary CMB can show.</p>
+<div class="box check"><p class="bt">Check this in the slides (p. 129): exponent of Ω₀h²</p><p>The slide prints $\lambda\simeq7\sqrt{\Omega_0h^2}$ Mpc. The angle it quotes, $4'\sqrt{\Omega_0}$, follows only from $\lambda\propto(\Omega_0h^2)^{-1/2}$: dividing by the distance $\approx6000/(\Omega_0h)$ Mpc gives $\Theta\propto\sqrt{\Omega_0}$. A denser Universe has a thinner comoving shell.</p></div>
+<fig name="lss">The last-scattering "surface" has a thickness; ripples much finer than it average out.</fig>
+
+<h3 id="n4-1-8">The Sachs–Wolfe effect ★★</h3>
+<p>Naively, denser regions should be hotter. For the radiation density,</p>
+$$\frac{\delta T}{T}=\frac14\frac{\delta\rho_\gamma}{\rho_\gamma}.$$
+<p>But the photons must climb out of the potential well $\Phi$ in which they were released, and this gravitational redshift <b>wins</b>. The combination of the two is the <b>Sachs–Wolfe effect</b>:</p>
+$$@★ Sachs–Wolfe effect@ \frac{\delta T}{T}=\frac13\frac{\Phi}{c^2}.$$
+<p>Since $\Phi<0$ in over-densities, they appear <b>colder</b>: on large scales temperature fluctuations run opposite to the density at last scattering.</p>
+<details class="deriv" open><summary>Added, step by step: the two contributions</summary>
+<p><b>Gravitational redshift</b> on climbing out: $(\delta T/T)_{\rm grav}=\Phi/c^2$.</p>
+<p><b>Time dilation at emission:</b> clocks in a well run slow, $\delta t/t=\Phi/c^2$. At a given proper temperature the plasma is therefore seen at an earlier stage. In the matter era $a\propto t^{2/3}$ and $T\propto1/a$, so $(\delta T/T)_{\rm int}=-\delta a/a=-\tfrac23\,\Phi/c^2$.</p>
+<p><b>Sum:</b> $\Phi/c^2-\tfrac23\Phi/c^2=\tfrac13\Phi/c^2$.</p></details>
+<div class="box check"><p class="bt">Check this in the slides (p. 129): size of the two terms</p><p>The slide gives the gravitational redshift as $\delta T/T=2\Phi$. With the stated total of $\Phi/3$, the consistent split is: gravitational redshift $\Phi/c^2$, intrinsic temperature $-\tfrac23\Phi/c^2$ (adiabatic initial conditions).</p></div>
+<fig name="sachswolfe">An over-dense region is intrinsically hotter, yet its photons lose more energy climbing out: it looks cold.</fig>
+
+<h3 id="n4-1-9">Quantifying the anisotropies ★★</h3>
+<p>Fluctuations were first detected by <b>COBE</b> (1992; Nobel Prize 2006 to George Smoot and John Mather) and mapped much more finely by WMAP and Planck. A map on the sphere is expanded in <b>spherical harmonics</b>:</p>
+$$@★ Harmonic expansion@ \frac{\Delta T}{T}(\theta,\phi)=\frac{T(\theta,\phi)-T_0}{T_0}=\sum_{\ell=0}^{\infty}\sum_{m=-\ell}^{+\ell}a_{\ell m}Y_{\ell m}(\theta,\phi),$$
+$$a_{\ell m}=\int_{4\pi}\frac{\Delta T}{T}(\theta,\phi)\,Y_{\ell m}^*(\theta,\phi)\,\d\Omega,$$
+$$Y_{\ell m}=\Big[\frac{2\ell+1}{4\pi}\frac{(\ell-|m|)!}{(\ell+|m|)!}\Big]^{1/2}P_{\ell m}(\cos\theta)\,e^{im\phi},$$
+$$@★ Angular power spectrum@ C_\ell=\big\langle|a_{\ell m}|^2\big\rangle.$$
+<p>The multipole $\ell$ corresponds to an angle $\theta\approx\pi/\ell$ (that is, $180^\circ/\ell$). Plots usually show $\ell(\ell+1)C_\ell/2\pi$ in µK².</p>
+<div class="box check"><p class="bt">Check this in the slides (pp. 131–134): three details of the harmonic formulas</p><p>(i) The normalisation of $Y_{\ell m}$ needs <b>factorials</b>, $(\ell-|m|)!/(\ell+|m|)!$. (ii) The coefficient $a_{\ell m}$ involves the complex <b>conjugate</b> $Y_{\ell m}^*$ (up to a phase convention). (iii) One slide writes $C_\ell=\langle|a_{\ell m}|\rangle^2$; the square belongs inside the average, as another slide correctly shows.</p></div>
+<details class="hint"><summary>Added: cosmic variance</summary><p>Only $2\ell+1$ values of $m$ exist for each $\ell$, and there is one sky. Even a perfect experiment therefore has the uncertainty $\Delta C_\ell/C_\ell=\sqrt{2/(2\ell+1)}$, large at low $\ell$. "Cosmic-variance limited" means this floor has been reached.</p></details>
+<widget name="harmonics">See what a single mode of given ℓ and m looks like on the sky.</widget>
+
+<h3 id="n4-1-10">The dipole</h3>
+<p>The largest anisotropy is a <b>dipole</b>, caused by our own motion:</p>
+$$@★ Doppler dipole@ T(\theta)\simeq T_0\Big(1+\frac vc\cos\theta\Big).$$
+<p>Its amplitude, 3.346 mK, gives $v=368\pm2$ km s⁻¹ for the Sun relative to the CMB rest frame: the sum of the Sun's orbit in the Milky Way, the Milky Way's motion in the Local Group, and the pull on the Local Group towards the <b>Great Attractor</b> (the Earth's orbit adds a small annual modulation). Penzias and Wilson's own uncertainty ($3.5\pm1$ K) was far too large to see it.</p>
+<details class="hint"><summary>Added: derivation</summary><p>The Doppler formula gives $T(\theta)=T_0\sqrt{1-\beta^2}/(1-\beta\cos\theta)$ with $\beta=v/c$. To first order in $\beta$ this is $T_0(1+\beta\cos\theta)$. Check: $3.346\times10^{-3}/2.7255=1.23\times10^{-3}$, times $c$, gives 368 km s⁻¹.</p></details>
+<fig name="dipole">The sky is hotter towards the direction of motion and colder behind.</fig>
+
+<h3 id="n4-1-11">The temperature power spectrum ★★</h3>
+<p>With dipole and foregrounds removed, the spectrum shows a plateau at low $\ell$, a first and highest peak near $\ell\approx200$ (about 1°), further peaks, and a damped tail down to about 5′.</p>
+<fig name="ttspec">Shape of the temperature power spectrum and the physics that rules each range (qualitative model).</fig>
+
+<h3 id="n4-1-12">Baryon acoustic oscillations ★★★</h3>
+<p>The <b>matter</b> power spectrum shows the same physics (Tegmark et al. 2004 compile several probes). The linear growth equation without pressure is that of Chapter 2. With pressure, for a mode of comoving wavenumber $k$:</p>
+$$@★ Baryon–photon perturbation equation@ \ddot\delta+2\frac{\dot a}{a}\dot\delta=\Big(4\pi G\bar\rho-\frac{c_s^2k^2}{a^2}\Big)\delta,\qquad c_s^2=\frac{\pd p}{\pd\rho}.$$
+<p>The sign of the bracket decides the fate of a mode, set by the <b>Jeans length</b></p>
+$$@★ Jeans length@ \lambda_J=c_s\sqrt{\frac{\pi}{G\bar\rho}}.$$
+<p>For $\lambda>\lambda_J$ the perturbation grows; otherwise it performs <b>stable oscillations</b>: sound waves.</p>
+<details class="deriv"><summary>Added, step by step: the Jeans criterion</summary>
+<p>Ignore expansion for a moment and insert $\delta\propto e^{i(\vb k\cdot\vb x-\omega t)}$ into $\ddot\delta=4\pi G\bar\rho\delta+c_s^2\nabla^2\delta$:</p>
+$$\omega^2=c_s^2k^2-4\pi G\bar\rho.$$
+<p>Real $\omega$ means oscillation, imaginary $\omega$ means exponential growth. The border is $k_J=\sqrt{4\pi G\bar\rho}/c_s$, so $\lambda_J=2\pi/k_J=c_s\sqrt{\pi/G\bar\rho}$.</p></details>
+<p>Before recombination baryons and photons are tightly coupled, forming one fluid with</p>
+$$@★ Sound speed of the photon–baryon fluid@ c_s^2=\frac{(\d p/\d T)_{\rm rad}+(\d p/\d T)_{\rm bar}}{(\d\rho/\d T)_{\rm rad}+(\d\rho/\d T)_{\rm bar}}\approx c^2\frac{(4/3)\rho_r}{4\rho_r+3\rho_b}=\frac{c^2}{3(1+3\rho_b/4\rho_r)}\approx\frac{c^2}{3}.$$
+<details class="deriv"><summary>Added, step by step: the middle equalities</summary>
+<p>For radiation $\rho_r\propto T^4$ and $p=\rho_rc^2/3$. For cold baryons $\rho_b\propto T^3$ (number conservation, $T\propto1/a$) and negligible pressure. Hence $\d p/\d T=\tfrac{c^2}{3}\cdot4\rho_r/T$ and $\d\rho/\d T=(4\rho_r+3\rho_b)/T$. Divide.</p></details>
+<p>The Jeans length of this fluid was enormous, about 1700 Mpc (comoving, reckoned with the baryon density). Within the 380 000 years before recombination only structures far smaller than 100 Mpc could have collapsed anyway, so no baryon structure collapses then: <b>everything within reach oscillates</b>.</p>
+<fig name="acoustic">Gas falls into a potential well, is compressed and glows hotter; photon pressure drives it out again, rarefied and dimmer.</fig>
+<h4>The acoustic scale</h4>
+<p>The distance sound has travelled until recombination is the <b>sound horizon</b>:</p>
+$$@★ Comoving sound horizon@ r_s=\int_0^{t_{\rm rec}}\frac{c_s\,\d t}{a(t)}=\int_{z_{\rm rec}}^{\infty}\frac{c_s\,\d z}{H(z)}\approx\frac{c}{\sqrt3}\int_{z_{\rm rec}}^{\infty}\frac{\d z}{H(z)}\sim150\ {\rm Mpc}.$$
+<p>Its angle on the sky is the <b>acoustic scale</b></p>
+$$@★ Acoustic angle@ \theta_{\rm sc}=\frac{r_s\,a_{\rm rec}}{D_A(z_{\rm rec})}\lesssim1^\circ,$$
+<p>and the peaks appear at scales of order $\theta_{\rm sc}/n$, $n=1,2,3,\dots$</p>
+<div class="box check"><p class="bt">Check this in the slides (pp. 144, 155): variable of the sound-horizon integral</p><p>The slide writes $\frac{c}{\sqrt3}\int_{z_{\rm rec}}^{\infty}\d a/(Ha^2)$, mixing scale factor and redshift. Either $\int_0^{a_{\rm rec}}\d a/(Ha^2)$ or $\int_{z_{\rm rec}}^{\infty}\d z/H$ is meant.</p></div>
+<fig name="phases">Modes caught at maximum compression or maximum rarefaction at recombination give peaks; the first peak has compressed once.</fig>
+<widget name="oscillator">Watch modes of different size oscillate and freeze at recombination.</widget>
+
+<h3 id="n4-1-13">What sets the shape: three effects ★★★</h3>
+<h4>Baryon drag</h4>
+<p>With almost no baryons the potential is set by other components and the oscillations are symmetric. With more baryons the fluid gets heavier, the potential is effectively deeper when baryons are compressed, and the oscillation centre shifts. <b>Compression peaks (odd peaks: first, third, …) are enhanced</b> relative to rarefaction peaks (even), so a larger $\Ob h^2$ suppresses the second peak relative to the first. $\Ob h^2=0.02$ is about the measured value; at 0.06 roughly half of all matter would be baryonic.</p>
+<details class="deriv"><summary>Added: the loaded oscillator</summary>
+<p>With $R=3\rho_b/4\rho_\gamma$, constant potential and slowly varying $R$, the effective temperature obeys a forced oscillator in conformal time with solution</p>
+$$\Theta+\Phi=\big[\Theta(0)+(1+R)\Phi\big]\cos(kr_s)-R\,\Phi,\qquad\Theta\equiv\delta T/T.$$
+<p>The offset $-R\Phi$ makes extrema of one sign (compressions) larger than those of the other.</p></details>
+<h4>Radiation driving</h4>
+<p>Since $\Omega_r(z)\propto(1+z)^4$ and $\Omega_m\propto(1+z)^3$, radiation dominated for $z\gtrsim3000$, and the potential wells were made mostly by radiation itself. The relativistic Poisson equation shows that the potential then <b>decays just as the photon fluid reaches maximum compression</b>. Rebounding with no potential to fight against, the oscillation is boosted. High-order (small-scale) peaks started oscillating earlier, during radiation domination, so they are boosted more than low-$\ell$ ones; more photons mean stronger driving.</p>
+<h4>Dark matter</h4>
+<p>Conversely, raising the matter-to-radiation ratio damps the small-scale peaks. <b>A third peak as high as, or higher than, the second indicates dark matter</b> in addition to baryons. The current estimate is $\Om h^2\approx0.14$.</p>
+<widget name="cmbpeaks">A qualitative model of the temperature spectrum: change baryons, matter, curvature, tilt and reionisation.</widget>
+<div class="box key"><p class="bt">The main parameters of the TT spectrum</p><p>$\theta_s$ (acoustic scale), $\Om h^2$, $\Ob h^2$, the spectral index $n_s$ and the amplitude.</p></div>
+
+<h2 id="n4-2">4.2 Polarisation, instruments and results</h2>
+<p>Second part: a fuller description of the power spectra (including polarisation), how they are measured in practice (instrumentation, component separation), current results and future missions.</p>
+
+<h3 id="n4-2-1">Mapping the first peaks</h3>
+<p>The first peak was pinned down between 1992 (COBE) and 2000; balloon and ground experiments then resolved the second.</p>
+<div class="tscroll"><table class="plain"><thead><tr><th>Experiment</th><th>Beam width (HPBW, ′)</th><th>Frequency (GHz)</th><th>Noise $T_{\rm rms}$ (µK)</th></tr></thead><tbody>
+<tr><td>COBE</td><td>600</td><td>53 / 90</td><td>29</td></tr>
+<tr><td>Boomerang (1800 deg²)</td><td>10</td><td>150</td><td>170</td></tr>
+<tr><td>Maxima</td><td>10</td><td>150</td><td>41</td></tr>
+<tr><td>DASI (interferometer)</td><td>20</td><td>30</td><td></td></tr>
+<tr><td>WMAP</td><td>13</td><td>23–94</td><td>41</td></tr>
+<tr><td>Planck</td><td>10</td><td>30–850</td><td>12</td></tr></tbody></table></div>
+<p class="small">HPBW: half-power beam width, the angular resolution.</p>
+<h3 id="n4-2-2">WMAP</h3>
+<div class="tscroll"><table class="plain"><thead><tr><th>Band</th><th>K</th><th>Ka</th><th>Q</th><th>V</th><th>W</th></tr></thead><tbody>
+<tr><th>Frequency (GHz)</th><td>23</td><td>33</td><td>41</td><td>61</td><td>94</td></tr>
+<tr><th>Beam (′)</th><td>49</td><td>37</td><td>29</td><td>20</td><td>13</td></tr></tbody></table></div>
+<p>Launched in 2001, WMAP gave the first robust detection of the second and third peaks of TT (final spectra e.g. Hinshaw et al. 2009). Nine-year values: $\Ob h^2=0.02264$, $\Omega_{\rm c}h^2=0.1138$, $\OL=0.721$, $\tau=0.089$, age 13.74 Gyr, $H_0=70.0\pm2.2$, $\sigma_8=0.821$.</p>
+<div class="box check"><p class="bt">Check this in the slides (p. 161): WMAP's lifetime</p><p>The slide calls WMAP a two-year mission limited by its cooling reservoir. WMAP was <b>passively cooled</b> by radiators, carried no cryogen, was planned for two years and observed for <b>nine</b> (2001–2010), which is why a nine-year release exists.</p></div>
+
+<h3 id="n4-2-3">Beyond the acoustic oscillations: degeneracies and damping ★★</h3>
+<h4>The geometrical degeneracy</h4>
+<p>The peak <b>ratios</b> fix $\Om h^2$ (third to second) and $\Ob h^2$ (second to first). The peak <b>positions</b> fix the acoustic angle $\theta_{\rm sc}$. But $\theta_{\rm sc}$ depends on $\Ok$ and $\Om$ together (through $D_A(z_{\rm rec})$), so an almost exact <b>geometrical degeneracy</b> remains in $H_0$, roughly along $\OL\propto h^2$ (illustrated by Howlett et al. 2012 and in WMAP data by Dunkley et al. 2009).</p>
+<widget name="degeneracy">Find different universes that give the same acoustic angle.</widget>
+<h4>The damping tail</h4>
+<p>High-order peaks are strongly damped because recombination takes a finite time ($\Delta z\sim100$–200). Photons random-walk during it and erase fluctuations exponentially below about 4′: <b>Silk damping</b>. With more baryons the diffusion length is shorter; with more matter recombination happens "later" relative to the expansion, changing the diffusion time. This makes the tail a useful <b>consistency check</b> of the model.</p>
+<fig name="silk">Random walk of a photon: after many scatterings it has moved a distance that grows as the square root of their number, smoothing everything smaller.</fig>
+
+<h3 id="n4-2-4">Secondary anisotropies ★★</h3>
+<p>Effects imprinted after last scattering:</p>
+<fig name="secondaries">Where along the line of sight each secondary effect acts.</fig>
+<h4>Integrated Sachs–Wolfe (ISW)</h4>
+<p>Gravitational redshift happens either as photons leave the structures where they were produced (primary) or later while crossing <b>time-varying</b> potentials (integrated). The <b>early ISW</b> boosts large-scale fluctuations. The <b>late ISW</b>, or <b>Rees–Sciama effect</b>, from local superclusters is small and mostly detected by cross-correlating CMB maps with local large-scale structure.</p>
+<h4>Gravitational lensing</h4>
+<p>Clusters and superclusters bend the photon paths. Total power is conserved but redistributed from large to small scales, slightly <b>smoothing the acoustic peaks</b> (Takahashi et al. 2013). CMB lensing helps break the geometrical degeneracy. Applications: the reconstructed lensing-potential spectrum adds constraints (Simard et al. 2018), and cluster masses can be calibrated statistically (Raghunathan et al. 2019).</p>
+<h4>Thermal Sunyaev–Zel'dovich effect (tSZ) ★</h4>
+<p>Hot intracluster electrons Compton-scatter CMB photons and give them a small energy boost.</p>
+<ul><li>In the non-relativistic limit ($\lesssim8$ keV) it has a <b>fixed spectral shape</b>.</li><li>It appears on the angular scale of clusters.</li><li>Its strength is the Compton parameter</li></ul>
+$$@★ Compton y-parameter@ y=\int\frac{k_{\rm B}T_e}{m_ec^2}\,n_e\,\sigma_{\rm T}\,\d l\ \propto\int n_eT_e\,\d l.$$
+<ul><li>It <b>does not depend on redshift</b>.</li></ul>
+<p>Individual clusters are detected (e.g. Abell 2319 imaged at 44 to 545 GHz), and the SZ signal contributes to the power spectrum.</p>
+$$@Added: tSZ spectral shape@ \frac{\Delta T}{T}=y\,\Big(x\coth\frac x2-4\Big),\qquad x=\frac{h_{\rm P}\nu}{k_{\rm B}T_{\rm CMB}}.$$
+<widget name="sz">The thermal SZ spectrum: a decrement below 217 GHz, an increment above.</widget>
+<h4>Kinetic Sunyaev–Zel'dovich effect (kSZ)</h4>
+<p>A Doppler shift from the bulk motion of the cluster. It adds a temperature fluctuation but keeps the black-body shape:</p>
+$$@Kinetic SZ effect@ \frac{\Delta T}{T}=-\tau\,\frac{v_{\rm pec}}{c},\qquad\tau=\sigma_{\rm T}\int n_e\,\d l,$$
+<p>with $\tau$ the optical depth. It is much weaker than tSZ and needs cross-correlation with cluster catalogues, e.g. via the mean pairwise momentum (Hand et al. 2012).</p>
+
+<h3 id="n4-2-5">Polarisation ★★</h3>
+<ul><li>Structure growth and acoustic oscillations do not themselves polarise light.</li>
+<li>But recombination is not instantaneous: for a while there are still enough free electrons for <b>Thomson scattering</b>, which polarises linearly.</li>
+<li>An isotropic radiation field, or a pure dipole, gives no net polarisation: a <b>quadrupole</b> anisotropy around the electron is required.</li></ul>
+<fig name="thomson">A quadrupole around an electron gives unequal intensities in two perpendicular directions: the scattered light is linearly polarised.</fig>
+<p>Polarisation patterns split into <b>E-modes</b> (gradient-like, mirror symmetric) and <b>B-modes</b> (curl-like, with handedness).</p>
+<fig name="ebmodes">E-mode patterns are radial or tangential around a spot; B-mode patterns are rotated by 45° and have a handedness.</fig>
+<ul><li>Scalar (density) perturbations, such as those behind the primary anisotropies, have no handedness and produce <b>only E-modes</b>.</li>
+<li>Primordial E-modes are radial or tangential around hot spots; their acoustic features are shifted by half the acoustic scale relative to temperature, and the <b>TE cross-correlation</b> is measurable and informative.</li>
+<li><b>Gravitational waves</b> from the end of inflation are tensor perturbations. They do not grow, they decay, but beforehand they produce <b>B-modes at $\ell<200$</b>, uncorrelated with temperature.</li>
+<li>Late-time <b>lensing</b> turns some E-mode power into B-modes.</li></ul>
+<fig name="polspec">Relative levels of the TT, EE and BB spectra (schematic).</fig>
+
+<h3 id="n4-2-6">Observing the CMB: telescopes and detectors</h3>
+<p>For anisotropies the absolute total power is less critical than for the spectrum, and short wavelengths are needed too, so <b>parabolic dishes</b> are used (e.g. the South Pole Telescope). The dish diameter $D$ sets the resolution:</p>
+$$@★ Diffraction limit@ \theta\approx1.22\,\frac{\lambda}{D}.$$
+<p><b>Interferometers</b> can target a chosen range of scales (SZ studies, a few high peaks). The faint signal sets stringent sensitivity demands:</p>
+$$@Radiometer equation@ \Delta T=\frac{T_{\rm sys}}{\sqrt{\Delta\nu\,\tau}},$$
+<p>with bandwidth $\Delta\nu$ and integration time $\tau$.</p>
+<h4>Long wavelengths (λ ≳ 1 mm): heterodyne receivers</h4>
+<p>The incoming wave is mixed with a local oscillator down to a lower frequency that is easier to handle. They are also used at shorter wavelengths in interferometers because they <b>keep the phase</b>.</p>
+<flow title="The heterodyne chain">
+a: Antenna and horn @@ n4-2-6
+b: Low-noise amplifier, cooled @@ n4-2-6
+c: Mixer with local oscillator @@ n4-2-6
+d: Intermediate-frequency amplifier @@ n4-2-6
+e: Square-law detector @@ n4-2-6
+f*: Integrator: output power @@ n4-2-6
+a > b
+b > c
+c > d
+d > e
+e > f
+</flow>
+<h4>System temperature ★</h4>
+<p>The signal passes several stages, each with gain $G_i$ and noise temperature $T_i$:</p>
+$$@★ System temperature of a receiver chain@ T_{\rm sys}=T_1+\frac{T_2}{G_1}+\frac{T_3}{G_1G_2}+\dots$$
+<p>The <b>first element dominates</b> the noise; later contributions are divided by the preceding gains. That is why the first amplifier must be low-noise (and usually cooled).</p>
+<widget name="tsys">Swap stage properties and see why the first amplifier matters most.</widget>
+<h4>Short wavelengths (λ ≲ 1 mm): bolometers</h4>
+<p>An absorber heats up and changes the resistance of a thermometer, typically a superconductor at its transition (<b>transition-edge sensor, TES</b>). Detecting such tiny heating requires deep cooling.</p>
+<div class="box check no-flag"><p class="bt">Sign to check (p. 176)</p><p>The slide says bolometers become more sensitive "at ≳ 1 mm". In context (heterodyne receivers serve λ ≳ 1 mm) the bolometer regime is <b>λ ≲ 1 mm</b>.</p></div>
+
+<h3 id="n4-2-7">From maps to science</h3>
+<p>The best all-sky CMB maps are those of <b>Planck</b> (2013 onwards). Real data are dominated in places by the Milky Way, so <b>masks</b> remove the worst regions before the spectrum analysis (Planck Collaboration 2018).</p>
+
+<h3 id="n4-2-8">Foregrounds ★</h3>
+<div class="tscroll"><table class="plain"><thead><tr><th>Component</th><th>Origin</th><th>Spectrum</th></tr></thead><tbody>
+<tr><td>Thermal dust</td><td>Galactic grains at about 20–30 K</td><td>modified grey body $S_\nu\propto\big(1-e^{-(\nu/\nu_0)^\beta}\big)B_\nu(T)$, $\beta\sim1$–2, $\nu_0\sim3$ THz</td></tr>
+<tr><td>Synchrotron</td><td>relativistic electrons in the Galactic magnetic field</td><td>power law, index about −3.0 in antenna temperature</td></tr>
+<tr><td>Free–free</td><td>bremsstrahlung from ionised gas at about 7000 K</td><td>for $h_{\rm P}\nu\ll k_{\rm B}T$ a power law, $T_a\propto\nu^{-2.1}$</td></tr>
+<tr><td>Discrete sources</td><td>extragalactic radio (and infrared) sources</td><td>isolated sources and residual small-scale power (Dunkley et al. 2013)</td></tr>
+<tr><td>tSZ, CO lines, spinning dust …</td><td>clusters, molecular gas, small grains</td><td>second-order contributions</td></tr></tbody></table></div>
+<widget name="foregrounds">See why the cleanest window lies near 70–100 GHz.</widget>
+
+<h3 id="n4-2-9">Component separation</h3>
+<p>Maps $\vb x$ at several frequencies are a mixture of components $\vb s$ plus noise:</p>
+$$@Mixing model@ \vb x=\vb A\,\vb s+\vb n.$$
+<p>Separation needs good frequency coverage and a good knowledge of each component's spectrum. Simply applying $\vb A^{-1}$ is not optimal because it amplifies noise. Common methods: <b>internal linear combination (ILC)</b>, multi-resolution ILC and <b>maximum entropy</b>. ILC picks the linear combination that leaves the wanted component unbiased while minimising the variance.</p>
+<details class="deriv"><summary>Added, step by step: the ILC weights</summary>
+<p>Estimate the CMB as $\hat s=\vb w^{T}\vb x$. In CMB temperature units the CMB enters every channel with the same factor, a vector $\vb e=(1,\dots,1)^T$. Unbiasedness: $\vb w^T\vb e=1$. Minimise the variance $\vb w^T\vb C\vb w$ with $\vb C$ the data covariance, using a Lagrange multiplier $\lambda$: $2\vb C\vb w=\lambda\vb e$. Imposing the constraint gives</p>
+$$\vb w=\frac{\vb C^{-1}\vb e}{\vb e^T\vb C^{-1}\vb e}.$$</details>
+
+<h3 id="n4-2-10">Satellites: the Planck mission</h3>
+<p>The best temperature spectra at $\ell\lesssim2000$ come from satellites: no atmosphere means more signal, less noise and access to more frequencies. Their limits: a small dish (only about 5′ at short wavelengths) and finite coolant.</p>
+<ul><li><b>Planck</b> (ESA), launched 2009, orbiting around L2; primary mirror 1.9 m × 1.5 m (WMAP: 1.6 m × 1.4 m).</li>
+<li><b>Low Frequency Instrument (LFI):</b> 3 bands, 30–70 GHz.</li>
+<li><b>High Frequency Instrument (HFI):</b> bolometer arrays, 6 bands, 100–857 GHz (WMAP stopped near 90 GHz).</li>
+<li>Survey of 2.5 years. Gains: resolution, component separation, noise.</li></ul>
+<h3 id="n4-2-11">Planck results ★★</h3>
+<p>TT, TE and EE spectra (Planck Collaboration 2015) match flat ΛCDM extremely well. Parameters (TT + low-ℓ polarisation):</p>
+<div class="tscroll"><table class="plain"><thead><tr><th>Parameter</th><th>Value</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>$\Ob h^2$</td><td>0.02222</td><td>baryon density</td></tr>
+<tr><td>$\Omega_{\rm c}h^2$</td><td>0.1197</td><td>cold dark matter density</td></tr>
+<tr><td>$100\,\theta_{\rm MC}$</td><td>1.04085</td><td>acoustic angle</td></tr>
+<tr><td>$\tau$</td><td>0.078 ± 0.019</td><td>reionisation optical depth</td></tr>
+<tr><td>$\ln(10^{10}A_s)$</td><td>3.089</td><td>primordial amplitude</td></tr>
+<tr><td>$n_s$</td><td>0.9655</td><td>spectral tilt</td></tr>
+<tr><td>$H_0$</td><td>67.31 ± 0.96</td><td>km s⁻¹ Mpc⁻¹</td></tr>
+<tr><td>$\OL$, $\Om$</td><td>0.685, 0.315</td><td>derived</td></tr>
+<tr><td>$\sigma_8$</td><td>0.829</td><td>derived</td></tr></tbody></table></div>
+<p>The geometrical degeneracy is broken by <b>assuming flatness</b>, which is why adding lensing changes little. Dark matter dominates over baryons, and <b>dark energy is required</b>.</p>
+
+<h3 id="n4-2-12">The optical depth to reionisation ★</h3>
+<p>$\tau$ is the Thomson-scattering opacity between us and the CMB (Thomson cross-section times electron column density). It is set mostly by the baryons during and after reionisation, is <b>degenerate with the amplitude</b> of the fluctuations, and, if recombination is not instantaneous, depends on the recombination model (Reichardt 2016). It can be constrained by absorption towards distant sources (Lyman α) or by the TT spectrum with large errors; polarisation does much better, because Thomson scattering after reionisation adds large-scale E-modes (the "reionisation bump") that cannot be produced before recombination (causality).</p>
+<div class="tscroll"><table class="plain"><thead><tr><th>Measurement</th><th>Boomerang</th><th>WMAP 1 yr</th><th>WMAP 9 yr</th><th>Planck PR2</th><th>Planck HFI 2016</th></tr></thead><tbody>
+<tr><th>$\tau$</th><td>&lt; 0.5</td><td>0.117</td><td>0.081</td><td>0.066</td><td>0.055 ± 0.009</td></tr></tbody></table></div>
+<p>The 2016 value followed a correction of residual systematics in the polarised dust model. A lower $\tau$ lowers $A_s$ and $\sigma_8$ (and slightly changes $n_s$).</p>
+<div class="box key"><p class="bt">The cluster–CMB mismatch</p><p>Fewer SZ-selected clusters (and X-ray selected ones) are found than the Planck primary CMB predicts (e.g. SPT, de Haan et al. 2016). Mass-calibration errors, or new physics such as neutrino mass? The lower $\tau$ eases it: the tension between Planck SZ counts and primary CMB falls from $2.4\sigma$ to $1.5\sigma$.</p></div>
+
+<h3 id="n4-2-13">Ground-based telescopes</h3>
+<p>Advantages over satellites: cheaper (no remote operation), long missions (unlimited cooling), large dishes and so small scales (no launch), and newer, more sensitive technology (no space qualification). The price is the atmosphere.</p>
+<h4>South Pole Telescope (SPT)</h4>
+<p>A 10 m dish at one of the driest sites on Earth, dedicated to large surveys.</p>
+<div class="tscroll"><table class="plain"><thead><tr><th>Receiver</th><th>Detectors</th><th>Bands (GHz)</th><th>Survey and notes</th></tr></thead><tbody>
+<tr><td>SPT-SZ</td><td>960 TES</td><td>90, 150, 220</td><td>2500 deg²; no polarisation</td></tr>
+<tr><td>SPTpol</td><td>1536 (768 pixels)</td><td>90, 150</td><td>600 deg²; polarisation</td></tr>
+<tr><td>SPT-3G (since Nov 2016)</td><td>about 15 200</td><td>3 simultaneously, 2 polarisations</td><td>mapping speed ×20; neutrino mass, lensed B-modes, delensing and limits on tensors</td></tr></tbody></table></div>
+<p>Results include SPT-SZ temperature and secondary spectra (George et al. 2014) and the <b>first detection of small-scale B-modes</b> (Keisler et al. 2015), consistent with lensing.</p>
+<h4>Atacama Cosmology Telescope (ACT)</h4>
+<p>A 6 m dish on Cerro Toco in the Atacama desert (5190 m).</p>
+<div class="tscroll"><table class="plain"><thead><tr><th>Receiver</th><th>Detectors</th><th>Bands (GHz)</th></tr></thead><tbody>
+<tr><td>ACT</td><td>1024 TES</td><td>148, 217, 277</td></tr>
+<tr><td>ACTpol (polarisation)</td><td>1048</td><td>97, 148</td></tr>
+<tr><td>AdvACT</td><td>about 2300</td><td>27, 39, 150, 230</td></tr></tbody></table></div>
+<h4>SZ-selected cluster samples</h4>
+<div class="tscroll"><table class="plain"><thead><tr><th>Sample</th><th>Clusters</th><th>Remark</th></tr></thead><tbody>
+<tr><td>Planck (2015)</td><td>1653</td><td>mostly low redshift (coarse resolution)</td></tr>
+<tr><td>SPT-SZ (Bleem et al. 2014)</td><td>677</td><td>reaches higher redshift</td></tr>
+<tr><td>ACT (Hilton et al. 2020)</td><td>&gt; 4000</td><td></td></tr>
+<tr><td>ACT DR6 (Hilton et al. 2026)</td><td>10 040</td><td>final AdvACT sample; final SPT-3G sample not yet public</td></tr>
+<tr><td>For comparison: eRASS1 (X-ray)</td><td>12 247</td><td>half sky, first pass</td></tr></tbody></table></div>
+
+<h3 id="n4-2-14">Future directions</h3>
+<p>Planck reached the cosmic-variance limit for TT up to about the fifth peak, and foregrounds and secondaries dominate smaller scales. What remains: space missions for polarisation (cosmic-variance-limited E-modes, large-scale B-modes) and ground telescopes for high-$\ell$ B-modes. Goals: <b>gravitational waves from inflation</b>, better parameters and superb SZ cluster samples.</p>
+<h4>LiteBIRD</h4>
+<p>"Lite (light) satellite for the study of B-mode polarisation and inflation from cosmic background radiation detection": a JAXA-led mission with large US and European contributions. Two 60 cm telescopes (low and high frequency), 2300 bolometers at 100 mK, 15 bands (70–200 detectors each), all-sky. The current limit quoted is $r<0.07$ at 95 % (<i>PRL</i> 116, 031302, 2016); LiteBIRD aims to detect large-scale ($\ell\lesssim200$) B-modes with an error on the <b>tensor-to-scalar ratio</b> $r$ of about 0.001, decisive for many inflation models (most predict $r\sim0.01$). The slides give a launch around 2027.</p>
+<div class="box tip"><p class="bt">Added: update (checked 9 December 2026)</p><p>After a reformation of the mission, LiteBIRD passed its second Mission Definition Review in June 2026 and now targets a launch in Japanese fiscal year <b>2036</b>.</p><p class="small">Source: <a href="https://www.isas.jaxa.jp/en/missions/spacecraft/future/litebird.html" rel="noopener" target="_blank">ISAS/JAXA mission page</a>.</p></div>
+<h4>Proposed European and US concepts</h4>
+<ul><li><b>CORE-M5</b> (ESA, M-class, about 2030): cosmic-variance limit in TE/EE, low-ℓ B-modes, 1.5 m mirror; proposed October 2016 and turned down again.</li>
+<li><b>PIXIE</b> (NASA MIDEX proposal, December 2016): 30 times Planck's collecting area, 2.6° resolution, 400 channels from 30 GHz to 6 THz; B-modes, and a precise black-body spectrum measurement (not improved since COBE). Nothing accepted so far.</li></ul>
+<h4>Simons Observatory</h4>
+<p>Privately funded (Simons Foundation) at the former ACT site: one 6 m <b>large-aperture telescope (LAT)</b> plus 0.5 m <b>small-aperture telescopes (SATs)</b>. The slides list 31 000 LAT and 36 000 SAT detectors (goal above 100 000), 6 bands from 30 to 270 GHz, a 9-year survey, with the LAT and 3 SATs operating at first and one SAT still commissioning.</p>
+<p>Goals: very sensitive small-scale polarisation, separating tensor from lensing B-modes, neutrino mass to 0.02 eV precision, more than 30 000 tSZ clusters and more than 90 000 radio AGN, baryons in early galaxies, the epoch of reionisation, and some Galactic science (Abitbol et al. 2025).</p>
+<div class="box check no-flag"><p class="bt">Two typos on the slide (p. 199)</p><p>"Neutron mass to 0.02 eV" means the <b>neutrino</b> mass, and "epoch of deionisation" means <b>reionisation</b>.</p></div>
+<h4>CMB-S4, the "ultimate" ground experiment</h4>
+<p>The design: small-aperture telescopes plus a large one, about 500 000 detectors, 8 bands in the four atmospheric windows (around 35, 90, 150 and 220 GHz), a 4-year survey; goals: tensor B-modes, the neutrino mass hierarchy and spectral distortions (<a href="https://arxiv.org/abs/1610.02743" rel="noopener" target="_blank">arXiv:1610.02743</a>).</p>
+<div class="box tip"><p class="bt">Added: update (checked 9 December 2026)</p><p>On 9 July 2025 the US Department of Energy and National Science Foundation stated that they could no longer support the CMB-S4 project, which is being shut down.</p><p class="small">Source: <a href="https://www.cmb-s4.org" rel="noopener" target="_blank">cmb-s4.org</a>.</p></div>
+
+<h2 id="n4-3">4.3 The transfer function during the CMB era ★★★</h2>
+<p>With the pre-recombination physics in hand, the shape of the transfer function $T(k)$ in $P(k,t_{\rm rec})=Ak^nT^2(k)$ can be explained. Four effects:</p>
+<ol>
+<li><b>Horizon at matter–radiation equality (Mészáros effect).</b> Fluctuations grow when dark matter and radiation can fall together. In the radiation era dark-matter modes grow while they are larger than the horizon; smaller modes grow only until the (sound) horizon overtakes their size and are then frozen until $z_{\rm eq}$. The missing growth between horizon entry and $z_{\rm eq}$ is proportional to the square of the horizon scale at entry, which is set by the mode itself: $T_{\rm Mes}(k)\propto k^{-2}$. This produces the turnover of the power spectrum at large $k$.</li>
+<li><b>Free streaming.</b> Light dark-matter particles are relativistic early on and stream out of small over-densities, erasing them. The abundance of small structures (bottom-up, <b>hierarchical</b> formation) shows that dark matter must be <b>cold</b>, i.e. massive enough. In ΛCDM the filtering is very slight; with hot dark matter (only massive neutrinos) it would be large.</li>
+<li><b>Baryon acoustic oscillations.</b> They stop the growth of baryon perturbations below a certain size and replace it by oscillation. Before recombination dark matter is unaffected.</li>
+<li><b>Silk damping.</b> Photons diffuse slightly, especially during recombination; besides causing the CMB damping tail, this drags small-scale baryon structure out of existence. Less drastic than Mészáros but it also lowers $T(k)$ on small scales.</li></ol>
+<details class="deriv"><summary>Added, step by step: why the suppression goes as k⁻²</summary>
+<p>Outside the horizon in the radiation era $\delta\propto a^2$. A mode of wavenumber $k$ enters the horizon at $a_{\rm in}$ when $k\approx a_{\rm in}H(a_{\rm in})/c\propto a_{\rm in}^{-1}$, so $a_{\rm in}\propto1/k$. From then until equality it hardly grows, while modes still outside keep growing as $a^2$. The lost factor is $(a_{\rm in}/a_{\rm eq})^2\propto k^{-2}$.</p></details>
+<fig name="transfer">Transfer functions for different kinds of matter, schematic after Figure 4.1 (Peacock 2003, adiabatic models).</fig>
+<p>By definition $T(k)\to1$ on the <b>largest</b> scales (small $k$); the figure caption of the script says "small scales". Two consequences:</p>
+<ul><li>Hot dark matter strongly suppresses small and intermediate scales, moving the peak of $P(k)$ to larger scales: large structures would form first and fragment (<b>top-down</b>), which is not observed. Hence the focus on cold dark matter (some warm candidates remain).</li>
+<li>Dark matter reconciles the tiny CMB fluctuations with today's rich structure (<a href="#n2-11-2b">§2.11.2</a>): acoustic oscillations do not affect it, so on the relevant scales it can carry fluctuations 10–100 times larger than the baryons.</li></ul>
+<div class="box check no-flag"><p class="bt">Wording to check (caption of Fig. 4.1)</p><p>"$T(k)\to1$ at small scales" should read "at <b>large</b> scales (small $k$)".</p></div>
+
+<nota>
+CMB :: cosmic microwave background :: relic radiation of the hot early Universe
+$T_0,\ T_{\rm CMB}$ :: present CMB temperature, 2.7255 K :: calibrates the whole thermal history
+$B_\nu$ :: Planck spectral radiance :: spectrum of a black body
+$\sigma_{\rm SB}$ :: Stefan–Boltzmann constant :: total black-body flux
+$x_e$ :: ionised fraction :: progress of recombination
+$E_B$ :: hydrogen binding energy, 13.6 eV :: threshold for ionisation
+$\hbar,\ m_e$ :: reduced Planck constant, electron mass :: microscopic constants
+$z_{\rm rec}$ :: redshift of recombination, about 1090 :: where the CMB comes from
+$\Phi$ :: gravitational potential perturbation :: source of Sachs–Wolfe shifts
+$Y_{\ell m},\ a_{\ell m}$ :: spherical harmonics and map coefficients :: basis for sky maps
+$\ell$ :: multipole number, $\theta\approx180^\circ/\ell$ :: angular scale
+$C_\ell$ :: angular power spectrum :: the central CMB statistic
+TT, TE, EE, BB :: temperature and polarisation spectra :: the measurable correlations
+$c_s,\ \lambda_J$ :: sound speed and Jeans length :: oscillate or collapse
+$r_s,\ \theta_{\rm sc}$ :: sound horizon and its angle :: standard ruler of the CMB
+$\Theta$ :: temperature fluctuation $\delta T/T$ :: oscillator variable
+$R$ (in 4.1.13) :: baryon loading $3\rho_b/4\rho_\gamma$ :: shifts the oscillation centre
+$\Omega_{\rm c}$ :: cold dark matter density :: separate from baryons
+$\tau$ :: optical depth (Thomson, or atmospheric) :: attenuation and degeneracy with amplitude
+$y$ :: Compton parameter :: strength of the thermal SZ effect
+$\sigma_{\rm T}$ :: Thomson cross-section :: electron–photon scattering
+$A_s,\ n_s$ :: primordial amplitude and spectral index :: initial conditions
+$r$ :: tensor-to-scalar ratio :: strength of inflationary gravitational waves
+HPBW :: half-power beam width :: angular resolution
+$T_{\rm sys},\ G_i,\ T_i$ :: system temperature, stage gain and noise temperature :: receiver sensitivity
+LNA, IF :: low-noise amplifier, intermediate frequency :: receiver elements
+TES :: transition-edge sensor :: sensitive bolometer thermometer
+ISW :: integrated Sachs–Wolfe effect :: probes decaying potentials
+tSZ, kSZ :: thermal and kinetic Sunyaev–Zel'dovich effects :: clusters seen against the CMB
+ILC :: internal linear combination :: component separation method
+COBE, FIRAS, WMAP :: NASA satellites and spectrometer :: milestones
+SPT, ACT, SO :: South Pole Telescope, Atacama Cosmology Telescope, Simons Observatory :: ground surveys
+LFI, HFI :: Planck's low and high frequency instruments :: coverage 30–857 GHz
+L2 :: second Sun–Earth Lagrange point :: stable, cold observing site
+HDM, MDM :: hot and mixed dark matter :: alternatives to cold dark matter
+</nota>
+
+<h2 id="s4-sum">Chapter 4 summary and self-test</h2>
+<div class="box key"><p class="bt">Key takeaways</p><ul>
+<li>A 2.7255 K black body; $T=(1+z)T_0$.</li>
+<li>Released at $z\approx1090$ when hydrogen recombined; delayed relative to the Saha estimate.</li>
+<li>Large scales: Sachs–Wolfe, $\delta T/T=\Phi/3c^2$.</li>
+<li>Acoustic peaks at multiples of the sound-horizon angle; odd/even heights give $\Ob h^2$, third peak and damping give $\Om h^2$.</li>
+<li>Silk damping below about 4′.</li>
+<li>Secondaries: ISW, lensing, tSZ, kSZ.</li>
+<li>Scalar modes give E only; primordial B-modes would reveal inflationary gravitational waves.</li>
+<li>Transfer function: Mészáros, free streaming, BAO, Silk.</li></ul></div>
+<quiz>
+? The CMB temperature at $z=1090$ was about
++ 3000 K
+- 2.7 K
+- 1090 K
+- $10^6$ K
+> $T=(1+z)T_0\approx2970$ K.
+? Why is recombination delayed well below $k_{\rm B}T=13.6$ eV?
++ there are about a billion photons per baryon
+- hydrogen has no ground state
+- dark energy heats the gas
+- electrons are relativistic
+> The tail of the Planck spectrum keeps ionising.
+? On very large angular scales an over-dense region at last scattering appears
++ colder
+- hotter
+- unchanged
+- polarised in B only
+> The climb out of the well outweighs the higher intrinsic temperature.
+? The first acoustic peak lies at about
++ $\ell\approx200$
+- $\ell=2$
+- $\ell\approx2000$
+- $\ell\approx20$
+> Corresponding to about one degree.
+? Increasing the baryon density mainly
++ raises odd peaks relative to even peaks
+- removes all peaks
+- shifts the dipole
+- increases the CMB temperature
+> Baryon drag shifts the zero point of the oscillation.
+? Which effect is nearly independent of cluster redshift?
++ thermal Sunyaev–Zel'dovich
+- X-ray surface brightness
+- optical flux
+- the apparent magnitude of galaxies
+> The scattered fraction of CMB photons is set by the gas, wherever it is.
+? Scalar density perturbations produce
++ only E-mode polarisation
+- only B-mode polarisation
+- circular polarisation
+- no polarisation at all
+> B-modes need tensor modes or lensing.
+? The first amplifier of a receiver should have low noise because
++ later noise is divided by its gain
+- it sets the beam width
+- it determines the sky temperature
+- later stages add no noise at all
+> Friis formula.
+? Which component dominates the foreground at high frequencies?
++ thermal dust
+- synchrotron
+- free–free
+- 21 cm emission
+> Synchrotron and free–free fall with frequency.
+? The Mészáros effect suppresses the transfer function on small scales approximately as
++ $k^{-2}$
+- $k^{2}$
+- $k^{-1/2}$
+- $e^{-k}$
+> Missing growth between horizon entry and equality.
+</quiz>
+<cards>
+CMB temperature today || 2.72548 ± 0.00057 K
+Recombination || $z\approx1090$, $T\approx2970$ K; Saha alone gives $z\approx1370$
+Sachs–Wolfe || $\delta T/T=\Phi/3c^2$
+Multipole to angle || $\theta\approx180^\circ/\ell$
+Dipole || 3.346 mK, 368 km/s
+Jeans length || $\lambda_J=c_s\sqrt{\pi/G\bar\rho}$
+Photon–baryon sound speed || $c_s^2=c^2/[3(1+3\rho_b/4\rho_r)]$
+Sound horizon || about 150 Mpc comoving
+Silk damping || Photon diffusion during recombination erases structure below a few arcmin
+tSZ || Inverse Compton scattering by hot cluster electrons; $y\propto\int n_eT_e\,\d l$
+kSZ || $\Delta T/T=-\tau v_{\rm pec}/c$
+E and B modes || Gradient-like and curl-like polarisation patterns
+Radiometer equation || $\Delta T=T_{\rm sys}/\sqrt{\Delta\nu\,\tau}$
+Four effects in $T(k)$ || Mészáros, free streaming, baryon oscillations, Silk damping
+</cards>

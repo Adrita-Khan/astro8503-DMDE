@@ -1,0 +1,22 @@
+= Dark matter and dark energy :: Measure how the Universe expands and how its structures grow, then ask what must be in it
+# 1. The dark Universe @@ s1-map
+- Expansion and Hubble law @@ ch1
+- Evidence for the dark sector @@ ch1
+# 2. Cosmological framework @@ s2-map
+- Friedmann equations, distances @@ ch2
+- Growth of structure, mass function @@ ch2
+# 3. Galaxy clusters @@ s3-map
+- X-ray, SZ and lensing masses @@ ch3
+- Gas fraction, cluster counts @@ ch3
+# 4. Microwave background @@ s4-map
+- Recombination, acoustic peaks @@ n4-1
+- Polarisation, instruments, results @@ n4-2
+# 5. Distance scale @@ s5-map
+- Cepheids and supernovae @@ n5-1
+- Baryon acoustic oscillations @@ n5-2
+# 6. Missing baryons @@ s6-map
+- Census of ordinary matter @@ n6-1
+- Warm-hot gas and X-ray future @@ n6-4-1
+* Geometry (distances) and growth (structures) are independent tests of the same model.
+* Dark matter and dark energy are inferred, so the baryons must be modelled well.
+* Agreement between unrelated probes is the strongest evidence; disagreement is where news comes from.

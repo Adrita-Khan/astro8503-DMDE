@@ -1,0 +1,359 @@
+<chapter title="The missing baryons" pages="242–278">
+<div class="box roadmap"><p class="bt">What this chapter does</p>
+<p>Ordinary matter is only about 5 % of the cosmic energy budget, and the early Universe says precisely how much there should be. Counting what is seen in stars and gas gives far less. The chapter takes the census, looks for the rest in the <b>Lyman-α forest</b>, the <b>circumgalactic medium</b> and the <b>warm-hot intergalactic medium</b>, and describes the X-ray instruments built to find it.</p>
+<ol class="flow"><li>Expected amount</li><li>Census of the visible</li><li>Lyman-α forest</li><li>CGM and WHIM</li><li>Emission, absorption, SZ</li><li>Micro-calorimeters</li></ol></div>
+
+<h2 id="s6-map">Chapter 6 mind map</h2>
+<p>Selecting an entry opens the place where it is explained. <b>Recall mode</b> hides the details for self-testing.</p>
+<mindmap>
+= Missing baryons :: The early Universe says how many baryons exist; the task is to find them all today
+# Expected @@ n6-1
+- CMB: $\Ob h^2=0.0223$ @@ n6-1-1
+- Nucleosynthesis @@ n6-1-2
+- Cluster baryon fraction @@ n6-1-3
+# Seen directly @@ n6-2
+- Stars, 7 % @@ n6-2-1
+- Cold gas, 1.8 % @@ n6-2-2
+- Cluster gas, 5 % @@ n6-2-3
+# Cool diffuse gas @@ n6-3
+- Lyman-α forest, about 30 % @@ n6-3
+# Warm and hot gas @@ n6-4
+- CGM and WHIM @@ n6-4-1
+- X-ray emission from filaments @@ n6-4-3
+- Absorption lines @@ n6-4-4
+- Stacked SZ signal @@ n6-4-7
+# Instruments @@ n6-6
+- Micro-calorimeters @@ n6-6-1
+- Hitomi and XRISM @@ n6-6-2
+- NewAthena @@ n6-6-4
+* The missing gas is not exotic: it is thin and at awkward temperatures.
+* Each method sees a different phase, so the budget must be added up.
+* Absorption is linear in density; emission goes with its square.
+</mindmap>
+<flow title="Which method sees which gas">
+a?: How hot is the gas? @@ n6-4-1
+b: About 10⁴ K: hydrogen Lyman-α absorption @@ n6-3
+c: 10⁵ to 10⁵·⁷ K: far-ultraviolet metal lines @@ n6-4-2
+d: 10⁵·⁷ to 10⁶·³ K: soft X-ray metal lines @@ n6-4-4
+e: Above 10⁶·³ K: bremsstrahlung in X-rays @@ n6-4-3
+f: Any temperature: SZ stacking @@ n6-4-7
+g*: Baryon budget @@ n6-5
+a > b : cool
+a > c : warm
+a > d : hot
+a > e : hottest
+a > f
+b > g
+c > g
+d > g
+e > g
+f > g
+</flow>
+
+<h2 id="n6-1">6.1 How many baryons should there be?</h2>
+<p>Aim of the chapter: how consistent are the different estimates of the total amount of baryons?</p>
+<p>The evidence for dark matter comes mostly from probes that feel gravity <b>and</b> some baryonic process, each in its own way: radiation driving against baryon drag in the acoustic oscillations, the mass-to-light ratio of galaxies, the offset between lensing mass and intracluster gas in clusters. So the case for dark matter relies on being able to <b>model the baryons</b>: their total amount and their physics.</p>
+<fig name="budgetpie">The present energy budget: dark energy 68.5 %, dark matter 26.5 %, baryons 4.9 %.</fig>
+<div class="box tip"><p class="bt">A point of detail (p. 244)</p><p>The slide also lists "light and neutrinos, 0.008 %". That figure treats neutrinos as massless. With the minimum mass sum implied by oscillations (about 0.06 eV) neutrinos alone contribute about 0.1 %.</p></div>
+
+<h3 id="n6-1-1">From the CMB</h3>
+<p>The relative peak heights give $\Ob/\Om$, and the matter-to-radiation ratio gives $\Om$, since $\Omega_\gamma$ is fixed by the CMB temperature (Komatsu et al. 2010):</p>
+$$@★ Baryon density from the CMB@ \Ob h^2=0.0223\pm0.0002.$$
+
+<h3 id="n6-1-2">From nucleosynthesis ★★</h3>
+<p>Stars are the main factory of heavy elements but explain only part of the lightest ones: their burning sequence skips the elements between helium and carbon. In the <b>early Universe</b> density and temperature were high enough for basic fusion, mainly making deuterium, helium and lithium. These yields depend only on the <b>baryon-to-photon ratio</b></p>
+$$@★ Baryon-to-photon ratio@ \eta=\frac{n_b}{n_\gamma}\propto\frac{\Ob}{\Omega_\gamma},\qquad\eta\approx274\times10^{-10}\,\Ob h^2\approx6\times10^{-10}.$$
+<p>Primordial abundances must be measured in old, little-processed systems:</p>
+<div class="tscroll"><table class="plain"><thead><tr><th>Element</th><th>Where</th><th>Why there</th></tr></thead><tbody>
+<tr><td>Deuterium</td><td>high-resolution absorption spectra of distant, primordial gas clouds towards quasars</td><td>stars destroy D quickly, so only high redshift helps</td></tr>
+<tr><td>⁴He</td><td>H II regions of metal-poor dwarf galaxies (He and H emission lines)</td><td>low O and N show they are primitive</td></tr>
+<tr><td>⁷Li</td><td>atmospheres of old, metal-poor stars (they can live over $10^{10}$ yr)</td><td>outer layers untouched by fusion; the amount is very uniform</td></tr>
+<tr><td>³He</td><td>(difficult)</td><td>firmly predicted, but hard to separate from ⁴He observationally</td></tr></tbody></table></div>
+<details class="hint"><summary>Added: how deuterium is told apart from hydrogen</summary><p>The heavier nucleus changes the reduced mass of the electron slightly, so every deuterium line is shifted: $\Delta\lambda/\lambda\approx-m_e/2m_p\approx-2.7\times10^{-4}$. For Lyman α that is −0.33 Å, or about −82 km s⁻¹ in velocity.</p></details>
+<div class="box check"><p class="bt">Check this in the slides (p. 246): size of the isotope shift</p><p>The slide says Lyman α is offset by "2 %" between the two isotopes. The actual shift is about <b>0.03 %</b> (82 km s⁻¹), which is why high spectral resolution is required.</p></div>
+<h4>Results and the lithium problem</h4>
+<ul><li>Deuterium gives the tightest $\Ob h^2$, and it <b>agrees with the CMB</b>.</li>
+<li>Helium is also consistent, but its abundance depends only weakly on $\Ob h^2$.</li>
+<li><b>Lithium problem:</b> the predicted ⁷Li is too high compared with observation. Astrophysical errors (stars may destroy ⁷Li in their outer layers) or new physics? A similar ⁶Li problem was traced to systematics.</li></ul>
+<fig name="bbn">Primordial abundances against the baryon-to-photon ratio (schematic): deuterium is the most sensitive "baryometer".</fig>
+
+<h3 id="n6-1-3">From galaxy clusters ★</h3>
+<p>Clusters collapse from huge volumes, so their ratio of baryons to dark matter should be <b>representative of the Universe</b>. Hot gas comes from X-ray or tSZ data, stars are added, and the total mass from lensing or hydrostatic equilibrium. Gas-fraction profiles (Eckert et al. 2013) rise with radius and approach, near $R_{200}$, the cosmic value from Planck 2015, $f_b\approx0.157$.</p>
+
+<h2 id="n6-2">6.2 Counting baryons: can $\Ob\approx0.045$ be recovered?</h2>
+<h3 id="n6-2-1">Stars</h3>
+<p>Stellar masses come robustly from broad-band spectroscopy with <b>stellar population synthesis</b> models, which predict a galaxy's spectrum from its star-formation history, initial mass function and stellar evolution. This gives mass-to-light ratios for each galaxy type (Kauffmann et al. 2003, 120 000 SDSS galaxies). Combined with luminosity functions:</p>
+$$@Stars@ \Omega_{\rm stars}\approx0.0027\quad(\approx7\,\%\ \text{of}\ \Ob).$$
+<h3 id="n6-2-2">Cold gas</h3>
+<div class="tscroll"><table class="plain"><thead><tr><th>Phase</th><th>Temperature</th><th>Tracer</th></tr></thead><tbody>
+<tr><td>Molecular, H₂</td><td>below 15 K</td><td>rotational lines of asymmetric molecules, mainly CO; deep surveys and the Milky Way calibrate the CO/H₂ ratio</td></tr>
+<tr><td>Neutral atomic, H I</td><td>15 K to 10 000 K</td><td>21 cm line (1.4 GHz)</td></tr></tbody></table></div>
+<p>The 21 cm line is the transition between the two <b>hyperfine</b> levels of the hydrogen ground state. It is "forbidden", but the very low rate does not stop astronomers from seeing it, because there is so much hydrogen.</p>
+<fig name="hyperfine">The 21 cm transition: a flip of the electron spin relative to the proton spin.</fig>
+$$@Added: column density from the 21 cm line (optically thin)@ N_{\rm HI}=1.82\times10^{18}\int T_B(v)\,\d v\ {\rm cm}^{-2}\quad(T_B\ \text{in K},\ v\ \text{in km s}^{-1}).$$
+<p>Warm neutral hydrogen across the northern sky is mapped by the <b>Effelsberg–Bonn H I Survey</b>; denser, cooler clouds (about 100 K) show up in high-resolution 21 cm observations; molecular gas sits in dense, dusty clouds around star-forming regions (the "Pillars of Creation" in the Eagle Nebula). Together:</p>
+$$@Cold gas@ \Omega_{\rm HI+HeI+H_2}\approx0.0008\quad(\approx1.8\,\%\ \text{of}\ \Ob).$$
+<h3 id="n6-2-3">The intracluster and intragroup medium</h3>
+<p>Gas mass is best measured in X-rays. In principle spectroscopy and 3-D deprojection are needed to separate density from the temperature-dependent emissivity, but conveniently the <b>soft-band emissivity is nearly constant</b> with temperature and many clusters are roughly spherical. Folding measured gas fractions with the cluster mass function:</p>
+$$@Cluster and group gas@ \Omega_{\rm ICM}\approx0.0021\quad(\approx5\,\%\ \text{of}\ \Ob).$$
+<h3 id="n6-2-4">What is missing ★★</h3>
+<div class="box key"><p class="bt">The missing-baryon problem</p><p>Stars, cold gas and cluster gas add up to only about <mark>14 %</mark> of the baryons. Not only is the nature of 95 % of the Universe unknown; astrophysical objects account for only about 0.5 % of its content. The rest must be in other phases of temperature and density, for example thin or ionised gas at $10^4\,{\rm K}<T<10^6$ K.</p></div>
+<p>The problem is partly solved by three further components: the <b>Lyman-α forest</b>, the <b>circumgalactic medium (CGM)</b> and the <b>warm-hot intergalactic medium (WHIM)</b>.</p>
+<widget name="budget">Add the components one by one and watch the census fill up.</widget>
+
+<h2 id="n6-3">6.3 The Lyman-α forest ★★</h2>
+<p>In 1970 Roger Lynds took optical spectra of the bright quasar <b>4C 05.34</b> and found a mass of absorption lines. Such a "forest" is now a generic feature of high-redshift quasar spectra (e.g. HS 0105+1619 at $z\approx2.54$).</p>
+<ul><li>A bright emission line appears at the quasar's redshifted <b>Lyman α</b> (rest wavelength 1216 Å, hydrogen $2\to1$).</li>
+<li>At <b>shorter</b> wavelengths follows a series of absorption lines.</li>
+<li>Explanation: many small clouds of cold H I along the line of sight, each absorbing at 1216 Å in its own rest frame, so at</li></ul>
+$$@★ Observed wavelength of an absorber@ \lambda_{\rm obs}=1216\,{\rm \mathring A}\,(1+z_{\rm cloud}),\qquad z_{\rm cloud}<z_{\rm QSO}.$$
+<fig name="lyaforest">Each cloud along the line of sight cuts its own notch into the quasar spectrum.</fig>
+<widget name="lyaforest">Place the quasar and see where the forest falls.</widget>
+<ul><li>At $z>5$ such studies need near-infrared spectroscopy.</li>
+<li>Numerical simulations reproduce the forest, and the comparison is a demanding but valuable cosmological probe, sensitive to several parameters.</li>
+<li>By the late 1980s and early 1990s it was known that these clouds hold <b>most, if not all, of the baryons at $z>2$–3</b>.</li>
+<li>Their opacity falls strongly towards low redshift, and locally the line lies in the far ultraviolet. Only in the early 2000s could the low-redshift contribution be assessed: about <b>30 % of $\Ob$</b>.</li></ul>
+
+<h2 id="n6-4">6.4 Diffuse warm and hot baryons</h2>
+<h3 id="n6-4-1">The circumgalactic medium and the WHIM ★★</h3>
+<p><b>CGM.</b> Hot gas in clusters and groups is intensively studied, and there is no reason why it should not also surround galaxy-sized haloes ($M_h<5\times10^{13}\,\Msun$) at lower temperatures, down to $10^4$ K. Low temperature and column density make it extremely hard to detect, but X-ray data give good evidence for it around the Milky Way.</p>
+<p><b>WHIM.</b> To locate the missing baryons they were traced in (magneto)hydrodynamical simulations tuned to reproduce the other components. <b>Cen &amp; Ostriker</b> found that much of the cool gas that once made the Lyman-α forest has since been heated to $10^5<T<10^7$ K and now lies largely in the <b>filaments</b> of the cosmic web.</p>
+<div class="box check"><p class="bt">Check this in the slides (p. 262): the year</p><p>The slide dates this result to "1990". The paper "Where are the baryons?" by Cen &amp; Ostriker appeared in <b>1999</b> (with follow-up simulations in 2006).</p></div>
+<fig name="phasespace">Temperature and over-density of low-redshift gas (schematic, after simulation phase diagrams).</fig>
+<h3 id="n6-4-2">Temperature ranges and diagnostics</h3>
+<p>Detection methods are the same for CGM and WHIM; only the places searched and the temperature range differ. The missing baryons are often split as:</p>
+<div class="tscroll"><table class="plain"><thead><tr><th>Phase</th><th>Temperature</th><th>Diagnostic</th></tr></thead><tbody>
+<tr><td>CGM</td><td>$10^4$–$10^5$ K</td><td>many lines around galaxies</td></tr>
+<tr><td>Warm WHIM</td><td>$10^5$–$10^{5.7}$ K</td><td>O VI / O V and C IV / C V lines, far ultraviolet</td></tr>
+<tr><td>Hot WHIM</td><td>$10^{5.7}$–$10^{6.3}$ K</td><td>O VII and C V in X-rays</td></tr>
+<tr><td>Cluster outskirts</td><td>$10^{6.3}$–$10^7$ K</td><td>bremsstrahlung</td></tr></tbody></table></div>
+<details class="hint"><summary>Added: reading the ion names</summary><p>The Roman numeral is the ionisation stage plus one. H I is neutral hydrogen; O VI is oxygen that has lost five electrons; O VII is helium-like (two electrons left); O VIII is hydrogen-like.</p></details>
+<widget name="ions">Choose a temperature and see which ions dominate (illustrative).</widget>
+
+<h3 id="n6-4-3">Method 1: far-ultraviolet and X-ray emission</h3>
+<p>These are optically thin thermal plasmas, visible in extreme-UV and soft X-ray emission (bremsstrahlung and lines); the low temperature means almost nothing in harder bands. The continuum is faint and heavily affected by photoelectric absorption, so <b>lines</b> are the main hope, still a challenge.</p>
+<div class="tscroll"><table class="plain"><thead><tr><th>Line</th><th>Energy (eV)</th></tr></thead><tbody>
+<tr><td>C V 1s–2p</td><td>308</td></tr><tr><td>C VI 1s–2p</td><td>367</td></tr><tr><td>O VI 1s–2p</td><td>563</td></tr><tr><td>O VII 1s–2p</td><td>574</td></tr><tr><td>O VIII 1s–2p</td><td>654</td></tr><tr><td>O VII 1s–3p</td><td>666</td></tr><tr><td>Fe XVII 2p–3d</td><td>826</td></tr><tr><td>Ne IX 1s–2p</td><td>922</td></tr><tr><td>Mg XI 1s–2p</td><td>1352</td></tr></tbody></table></div>
+<h4>Searches for filaments</h4>
+<ul><li><b>Abell 222/223</b> (Werner et al. 2008): emission in the bridge with $T=0.91\pm0.25$ keV. It might still be cluster outskirts rather than WHIM.</li>
+<li><b>Sculptor</b> (between A2804 and A2811; Sato et al. 2010, Suzaku): no excess; filament density below $200\,\rho_{\rm c}$.</li>
+<li><b>Shapley</b> (between A3556 and A3558; Mitsuishi et al. 2012, Ursino et al. 2015; Suzaku and Chandra): excess mostly from galaxies; O VII/O VIII limits and galaxy density suggest below $150\,\rho_{\rm c}$.</li>
+<li><b>A3391/95</b> (Alvarez et al. 2018): a very significant filament, but too hot ($\gtrsim4$ keV), suggesting gas stripped from the clusters in a merger.</li></ul>
+<h4>A3391/95 with eROSITA</h4>
+<p>The system was re-observed with eROSITA (Reiprich, Veronica, Pacaud et al. 2021), showing a bridge, northern, southern and eastern filaments and infalling clumps. Significances of the excess emission:</p>
+<div class="tscroll"><table class="plain"><thead><tr><th>Region</th><th>Bridge</th><th>North</th><th>South</th><th>East</th></tr></thead><tbody>
+<tr><th>Significance</th><td>26.9σ</td><td>4.6σ</td><td>4.1σ</td><td>2.8σ</td></tr></tbody></table></div>
+<h4>A newly discovered filament</h4>
+<p>Dietl, Pacaud, Reiprich et al. (2024) used the five-survey eRASS map (0.3–2.0 keV): two clusters at $z\approx0.06$, a filament about 2.5° long, inclined by an estimated 60° to the sky plane and also seen as a galaxy over-density. A fit with $T=0.5$ keV and abundance 0.3 gives flux about $6.5\times10^{-12}$ erg s⁻¹ cm⁻² and gas mass about $2\times10^{14}\,\Msun$.</p>
+<fig name="filament">Two clusters joined by a faint bridge of gas.</fig>
+<div class="box key"><p class="bt">Why emission is so hard</p><p>Emissivity scales with the density <b>squared</b>. A filament at 30 times the mean density is, per unit volume, roughly $10^4$ times fainter than a cluster core at 3000 times the mean, before the lower temperature is even considered. Absorption scales with density to the first power and needs only a bright background source.</p></div>
+<widget name="emabs">Compare how emission and absorption signals fall with density.</widget>
+
+<h3 id="n6-4-4">Method 2: absorption lines ★★★</h3>
+<p>Gas imprints absorption lines on the spectra of background sources with much higher signal-to-noise than its emission: the basis of the most significant WHIM studies so far. Usually far-UV spectra of quasars are used, looking for the same ions as in emission. For moderately distant quasars this can become an <b>"X-ray forest"</b> like the Lyman-α forest (simulated for oxygen by Hellsten et al. 1998).</p>
+<ul><li><b>Far UV:</b> the quasar PG 1211+143 ($z=0.080$; Danforth &amp; Shull 2004), with FUSE and HST/STIS: Lyman series, C III, O VI, N V, C IV.</li>
+<li><b>X-rays:</b> lines towards the blazar Mkn 421 with Chandra (Nicastro et al. 2005). Signal-to-noise and resolution are clearly worse than in the FUV.</li>
+<li><b>Sculptor wall:</b> Chandra and XMM-Newton grating spectra of the blazar H2356−309, whose sight line crosses a superstructure at $z=0.03$: O VII lines from the Milky Way ($z=0$) and from the wall (Fang et al. 2010).</li></ul>
+<fig name="absorption">Absorption spectroscopy: a bright blazar serves as the lamp.</fig>
+<h4>How reliable are the detections?</h4>
+<p>Several $z\approx0.03$ detections have been reported, but it is debated whether some are really O V absorption at $z=0$ in the Milky Way. The remedy is to require <b>several lines</b> at the same redshift. Example: a structure at $z=0.312$ towards the blazar 1ES 1553+113, detected at $6.3\sigma$ with Chandra/LETG and HST/COS (Nicastro et al. 2013).</p>
+<h3 id="n6-4-5">Probing the hot WHIM</h3>
+<p>A very large programme (1.6 Ms, XMM-Newton and HST, 2015–2017) on 1ES 1553+113 (Nicastro et al. 2018) found two further systems confirmed in both X-rays and FUV, at $z\approx0.433$ and $0.354$, in the long-sought hot WHIM; their frequency could be enough to close the baryon budget.</p>
+<div class="box check"><p class="bt">Check this in the slides (p. 271): the temperature</p><p>The slide quotes about 1 keV for this hot phase. 1 keV corresponds to $1.2\times10^7$ K, above the WHIM range given on the same slides. O VII traces gas near $10^6$ K, about <b>0.1 keV</b>.</p></div>
+<h3 id="n6-4-6">From absorption lines to $\Omega_{\rm WHIM}$ ★★★</h3>
+<p>Ionisation corrections and metallicities follow from ratios such as O VI to O VII, N VI to N VII and H I; the data suggest $\log(T/{\rm K})\approx6$ and ${\rm [O/H]}>-1.5$. Then</p>
+$$@★ WHIM density from X-ray absorbers@ \Omega_{\rm WHIM}=\frac{\mu m_{\rm H}}{\rho_{\rm c}}\;\frac{\sum_{i,j}\big(\frac{A_{\rm H}}{A_{\rm O}}\big)\big(\frac{N_{\rm O\,VII}}{X_{\rm O\,VII}}\big)_{i,j}}{\sum_j d_c(z_j)},$$
+<p>where $A$ is an element abundance, $N$ the column density of an ion, $X$ its ionisation fraction and $d_c$ the comoving path length surveyed along sight line $j$.</p>
+<details class="deriv" open><summary>Added, step by step: building the formula</summary>
+<p>1. The measured column of O VII is converted to all oxygen: $N_{\rm O}=N_{\rm O\,VII}/X_{\rm O\,VII}$.</p>
+<p>2. Oxygen is converted to hydrogen with the abundance ratio: $N_{\rm H}=N_{\rm O}\,A_{\rm H}/A_{\rm O}$.</p>
+<p>3. The mass column is $\mu m_{\rm H}N_{\rm H}$, with $\mu m_{\rm H}$ the gas mass per hydrogen atom (about 1.3 to 1.4 $m_{\rm H}$ with helium).</p>
+<p>4. Adding all absorbers on all sight lines and dividing by the total path length gives a mean mass density; dividing by $\rho_{\rm c}$ gives $\Omega$.</p></details>
+<p>Current detections give $\Omega_{\rm WHIM}\approx0.014$, about <b>30 % of $\Ob$</b>.</p>
+<h3 id="n6-4-6b">The census of the Milky Way</h3>
+<p>Nicastro et al. (2016) studied O VII Kα absorbers along many sight lines through the Galaxy: the Milky Way's baryon budget might be complete when its hot halo is included. This must be confirmed and extended to the CGM of other galaxies.</p>
+
+<h3 id="n6-4-7">Method 3: the Sunyaev–Zel'dovich effect</h3>
+<p>The SZ effect measures $\int n_eT_e\,\d l$ (thermal) and $v_{\rm pec}\int n_e\,\d l$ (kinetic), with <b>no threshold</b> in density or temperature; with assumptions about temperature or velocity it gives WHIM column densities. But the signal is very faint and must be extracted by <b>stacking</b>; the kinetic effect is barely detected on its own. An early attempt stacked Planck maps on the central galaxies of small SDSS groups (Hernández-Monteagudo et al. 2015).</p>
+<fig name="stacking">Stacking galaxy pairs: after removing the two haloes, a bridge remains.</fig>
+<ul><li><b>de Graaff et al. (2019)</b> stacked Planck Compton-$y$ maps on about $10^6$ pairs of massive galaxies (about $10^{13}\,h^{-1}\Msun$, SDSS CMASS). Only separations of 6–14 $h^{-1}$ Mpc were used, so that halo emission (on about 1 $h^{-1}$ Mpc) separates from the filament. The slides quote a residual significance of about 5.1σ.</li>
+<li><b>Tanimura et al.</b> (nearly simultaneous; 260 000 luminous-red-galaxy pairs): a $5.3\sigma$ excess of roughly cylindrical shape, consistent with simulations.</li></ul>
+<div class="box check"><p class="bt">Check this in the slides (p. 274): preprint against published value</p><p>5.1σ is the figure of the first <b>preprint</b> (2017). The refereed article (<i>A&amp;A</i> 624, A48, 2019) reports <b>2.9σ</b> for the stacked $10.5\,h^{-1}$ Mpc filament, with higher significance when the signal beyond the galaxy pair is included.</p><p class="small">Sources: <a href="https://arxiv.org/abs/1709.10378" rel="noopener" target="_blank">arXiv:1709.10378</a> (versions 1 and 3).</p></div>
+
+<h2 id="n6-5">6.5 The baryon budget today ★★★</h2>
+<p>Nicastro et al. (2018):</p>
+<div class="tscroll"><table class="plain"><thead><tr><th>Component</th><th>$\Ob h^2$</th><th>Share of the Planck $\Ob$</th></tr></thead><tbody>
+<tr><td>Stars in galaxies</td><td>0.0015 ± 0.0004</td><td>7 ± 2 %</td></tr>
+<tr><td>Cold gas in galaxies</td><td>0.00037 ± 0.00009</td><td>1.7 ± 0.4 %</td></tr>
+<tr><td>Hot discs and haloes of galaxies</td><td>0.0011 ± 0.0007</td><td>5 ± 3 %</td></tr>
+<tr><td>Hot cluster gas</td><td>0.00088 ± 0.00033</td><td>4 ± 1.5 %</td></tr>
+<tr><td>Photoionised Lyman-α forest</td><td>0.0062 ± 0.0024</td><td>28 ± 11 %</td></tr>
+<tr><td>WHIM, $10^5$–$10^{5.7}$ K</td><td>0.0033 (+0.0018 / −0.0009)</td><td>15 (+8 / −4) %</td></tr>
+<tr><td>WHIM, $10^{5.7}$–$10^{6.2}$ K</td><td>0.002 to 0.009</td><td>9 to 40 %</td></tr>
+<tr><td><b>Total</b></td><td><b>0.013 to 0.026</b></td><td><b>59 to 118 %</b></td></tr></tbody></table></div>
+<p>The uncertainties remain large, but the missing-baryon problem may be close to solved.</p>
+<fig name="census">The census as a bar chart, with the range of the hot WHIM.</fig>
+
+<h2 id="n6-6">6.6 The future of WHIM studies</h2>
+<h3 id="n6-6-1">A new technology: micro-calorimeters ★★</h3>
+<p>A <b>micro-calorimeter</b> is the X-ray version of a bolometer: it measures the temperature jump when a single X-ray photon is absorbed. The rise is proportional to the photon energy, so it is a very accurate spectrometer. A <b>transition-edge sensor (TES)</b> uses the steep rise of resistance when a superconductor passes its critical temperature.</p>
+$$@Added: temperature step@ \Delta T=\frac{E_\gamma}{C},$$
+<p>with $C$ the heat capacity of the absorber, which must be tiny: hence the extreme cooling.</p>
+<fig name="microcal">Principle of a micro-calorimeter: absorber, thermometer, weak link to a very cold bath; each photon gives a pulse.</fig>
+<ul><li>Resolution of a few eV at X-ray energies, comparable to gratings and orders of magnitude better than CCDs.</li>
+<li>Advantages over gratings: imaging, better spatial resolution, larger effective area, and, most importantly, <b>no loss of resolution for extended sources</b>.</li>
+<li>Drawbacks against CCDs: larger and fewer pixels (coarser images, small field), and cooling below 0.1 K, hard to sustain for long in space.</li></ul>
+<widget name="resolution">Blur a group of emission lines with different energy resolutions.</widget>
+<h3 id="n6-6-2">Japanese X-ray missions and Hitomi</h3>
+<p>Japan was first to plan and fly micro-calorimeters, with three failures in a row:</p>
+<div class="tscroll"><table class="plain"><thead><tr><th>Mission</th><th>Fate</th></tr></thead><tbody>
+<tr><td>Astro-E (February 2000)</td><td>lost at launch</td></tr>
+<tr><td>Astro-E2 / Suzaku (2005–2015)</td><td>a leak in the cooling system disabled the calorimeter (otherwise a successful mission)</td></tr>
+<tr><td>Astro-H / Hitomi (February 2016)</td><td>superb first observations, then an attitude-control failure made it spin apart (lost March 2016)</td></tr></tbody></table></div>
+<p>Hitomi (14 m, 2.7 t; Suzaku: 6 m, 1.7 t) carried four instruments:</p>
+<div class="tscroll"><table class="plain"><thead><tr><th>Instrument</th><th>Technology</th><th>Band (keV)</th><th>Energy resolution</th><th>Field of view</th></tr></thead><tbody>
+<tr><td>Hard X-ray imager (HXI)</td><td>Si/CdTe strips, 12 m focal length</td><td>5–80</td><td>2 keV at 60 keV</td><td>9′ × 9′</td></tr>
+<tr><td>Soft X-ray spectrometer (SXS)</td><td>micro-calorimeter</td><td>0.3–12</td><td>&lt; 7 eV</td><td>3′ × 3′</td></tr>
+<tr><td>Soft X-ray imager (SXI)</td><td>CCD</td><td>0.5–12</td><td>150 eV at 6 keV</td><td>35′ × 35′</td></tr>
+<tr><td>Soft gamma-ray detector (SGD)</td><td>Compton camera</td><td>40–600</td><td>4 keV at 40 keV</td><td>0.6° × 0.6° (below 150 keV)</td></tr></tbody></table></div>
+<h4>The Perseus observation</h4>
+<ul><li>The only science observation with the SXS: 230 ks on the centre of the Perseus cluster.</li>
+<li>Many iron lines resolved; the broadening of the Fe XXV He-α complex gives the gas motion, $\sigma_v=164$ km s⁻¹ at $z=0.01756$ (<i>Nature</i>, 2016).</li>
+<li>The spectrum was so good that <b>neither leading plasma code (APEC, SPEX)</b> fitted it properly; theoretical transition rates had to be revised. This matters for WHIM work too.</li></ul>
+$$@Added: line width and gas motion@ \sigma_E=\frac{E_0}{c}\sqrt{\sigma_v^2+\frac{k_{\rm B}T}{m_{\rm ion}}}.$$
+<h3 id="n6-6-3">Upcoming and current missions</h3>
+<p>The slide timeline lists XMM-Newton and Chandra (1999–), Swift (2004–), Suzaku, Fermi (2008–), NuSTAR (2012–), XRISM (2023–), Arcus (2028–) and Athena (2037–).</p>
+<div class="box tip"><p class="bt">Added: status of Arcus (checked 9 December 2026)</p><p>Arcus is a <b>proposed</b> grating mission, not an approved one. It was put forward to NASA's Probe class; the two concepts taken to the next study phase in 2024 were AXIS and PRIMA, so a 2028 launch should not be expected.</p><p class="small">Background: <a href="https://arxiv.org/html/2412.16344v1" rel="noopener" target="_blank">arXiv:2412.16344</a> (Arcus Probe concept).</p></div>
+<div class="tscroll"><table class="plain"><thead><tr><th></th><th>Astro-E XRS</th><th>Suzaku XRS</th><th>XRISM Resolve</th><th>Athena X-IFU (old plan)</th></tr></thead><tbody>
+<tr><th>Launch</th><td>2000 (lost)</td><td>2005</td><td>2023 (Hitomi: 2016)</td><td>2028 on the slide; now about 2037</td></tr>
+<tr><th>Resolution at 6 keV</th><td>12 eV</td><td>7 eV</td><td>&lt; 7 eV (5 eV)</td><td>2.5 eV</td></tr>
+<tr><th>Band (keV)</th><td>0.4–10</td><td>0.3–12</td><td>0.3–12</td><td>0.2–12</td></tr>
+<tr><th>Pixels</th><td>2 × 16</td><td>6 × 6</td><td>6 × 6</td><td>3840</td></tr>
+<tr><th>Cooling</th><td>demagnetisation, liquid He, solid Ne</td><td>demagnetisation and cryogen</td><td>demagnetisation, liquid He, mechanical coolers</td><td>cryogen-free</td></tr>
+<tr><th>Spatial resolution</th><td>2′</td><td>2′</td><td>1.2′</td><td>5″</td></tr></tbody></table></div>
+<h4 id="n6-6-3b">XRISM</h4>
+<p>The recovery mission with Hitomi's main instruments, launched in September 2023, was meant to pioneer WHIM studies with micro-calorimeters (simulations: a 200 ks look at the filament between A222 and A223 in emission; absorption lines towards the blazar RBS 315 in 300 ks).</p>
+<ul><li><b>Resolve</b> first light: supernova remnant N132D with better than 7 eV resolution.</li>
+<li><b>Xtend</b> (wide-field CCD) first light: cluster A2319. Its field is 125 % wider than Chandra's, 110 % wider than Suzaku's and 25 % wider than XMM-Newton's.</li>
+<li><b>The "Japanese curse":</b> a protective <b>gate valve</b> (270 µm beryllium window plus a steel support mesh), meant for the early mission only, blocks transmission below about 2 keV and so far could not be opened.</li></ul>
+<div class="box key"><p class="bt">What the closed valve means here</p><p>The WHIM lines listed above lie between 0.3 and 1.4 keV, inside the blocked range. As long as the valve stays closed, Resolve cannot carry out this part of its programme.</p></div>
+<h3 id="n6-6-4">Athena (NewAthena)</h3>
+<ul><li>ESA large mission accepted in 2014; redesigned, with launch planned for 2037.</li>
+<li>Effective area above 1 m² (about six times that of one XMM-Newton telescope); point-spread function 9″ half-energy width.</li>
+<li><b>Wide Field Imager (WFI):</b> DEPFET sensors, 40′ field, a superb survey tool that could detect the first collapsing groups ($5\times10^{13}\,\Msun$ at $z=2$–3).</li>
+<li><b>X-ray Integral Field Unit (X-IFU):</b> a TES micro-calorimeter with a 4′ field and better than 4 eV resolution.</li></ul>
+<p>The older X-IFU specification, shown on the slides: 2.5 eV resolution, 5′ field, pixels under 5″, background below $5\times10^{-3}$ counts s⁻¹ cm⁻² keV⁻¹, 0.2–12 keV, efficiency above 75 % at 1 keV and 83 % at 6 keV, time resolution 10 µs, sensors on a 50 mK bath.</p>
+<h4>What X-IFU should do</h4>
+<ul><li>Effective area far above XRISM, Chandra and XMM gratings; a 50 ks simulation maps bulk motions in the Perseus cluster.</li>
+<li><b>WHIM:</b> emission lines of two filaments ($z=0.069$ and $0.298$) in 1 Ms; their absorption lines in only 100 ks towards a bright source.</li>
+<li><b>CGM:</b> surface-brightness profiles of C VI, N VII, O VII, O VIII and Ne X lines around galaxy-sized haloes ($10^{12}$–$10^{13}\,\Msun$) in 1 Ms, enough to test AGN-feedback models.</li></ul>
+
+<nota>
+$\Ob$ :: baryon density parameter :: about 0.049
+$f_b$ :: cosmic baryon fraction $\Ob/\Om$ :: about 0.157, benchmark for clusters
+$\eta$ :: baryon-to-photon number ratio :: sole parameter of standard nucleosynthesis
+D, ³He, ⁴He, ⁷Li :: light nuclides from the Big Bang :: abundances measure $\eta$
+H I, H II, H₂ :: neutral, ionised and molecular hydrogen :: gas phases
+CO :: carbon monoxide :: tracer of molecular gas
+$N_{\rm HI}$ :: column density of neutral hydrogen :: atoms per unit area along a sight line
+$T_B$ :: brightness temperature :: radio measure of intensity
+ICM :: intracluster medium :: hot gas in clusters and groups
+CGM :: circumgalactic medium :: gas halo around galaxies
+WHIM :: warm-hot intergalactic medium :: filament gas, $10^5$–$10^7$ K
+QSO :: quasar :: bright background lamp
+FUV, EUV :: far and extreme ultraviolet :: bands of warm-gas lines
+O VI, O VII, … :: oxygen ions :: thermometers of the gas
+$M_h$ :: halo mass :: sets the gas temperature
+$\rho_{\rm c}$ :: critical density :: unit for filament densities
+$\mu m_{\rm H}$ :: gas mass per hydrogen atom :: converts number to mass
+$A_{\rm H},A_{\rm O}$ :: element abundances :: metallicity conversion
+$X_{\rm O\,VII}$ :: fraction of oxygen in that ion :: ionisation correction
+$d_c$ :: comoving path length :: normalises the absorber count
+[O/H] :: logarithmic oxygen abundance relative to solar :: metallicity
+tSZ, kSZ :: thermal and kinetic SZ effects :: gas seen against the CMB
+TES :: transition-edge sensor :: thermometer of a micro-calorimeter
+CCD :: charge-coupled device :: standard X-ray imaging detector
+SXS, XRS, Resolve, X-IFU :: X-ray calorimeter instruments :: high spectral resolution
+WFI, DEPFET :: wide field imager and its sensor type :: Athena survey camera
+APEC, SPEX :: plasma emission codes :: turn spectra into temperatures and abundances
+LETG, STIS, COS, FUSE :: spectrographs on Chandra, Hubble and a UV satellite :: absorption studies
+Ms, ks :: million and thousand seconds :: exposure times
+</nota>
+
+<h2 id="s6-sum">Chapter 6 summary and self-test</h2>
+<div class="box key"><p class="bt">Key takeaways</p><ul>
+<li>CMB and deuterium agree: $\Ob h^2\approx0.022$. Lithium remains a puzzle.</li>
+<li>Stars 7 %, cold gas 1.8 %, cluster gas 5 %: about 14 % in total.</li>
+<li>The Lyman-α forest holds most baryons at high redshift, about 30 % today.</li>
+<li>The rest is expected in the CGM and in filaments at $10^5$–$10^7$ K.</li>
+<li>Found through absorption lines, faint X-ray emission and stacked SZ signals.</li>
+<li>Present total: 59–118 %, so possibly complete.</li>
+<li>Micro-calorimeters are the key technology for what comes next.</li></ul></div>
+<quiz>
+? Which element is the most sensitive measure of the baryon density?
++ deuterium
+- helium-4
+- carbon
+- iron
+> Its primordial abundance depends strongly on $\eta$.
+? The "lithium problem" is that
++ less ⁷Li is observed than predicted
+- more ⁷Li is observed than predicted
+- no lithium can be detected
+- lithium is only made in clusters
+> The prediction is too high by a factor of a few.
+? Stars contain roughly what share of the baryons?
++ 7 %
+- 50 %
+- 90 %
+- 0.07 %
+> $\Omega_{\rm stars}\approx0.0027$.
+? The Lyman-α forest appears
++ blueward of the quasar's Lyman-α emission line
+- redward of it
+- only in X-rays
+- only in the radio band
+> Foreground clouds have lower redshift than the quasar.
+? The WHIM temperature range is about
++ $10^5$–$10^7$ K
+- 10–100 K
+- $10^8$–$10^9$ K
+- 2.7 K
+> Heated by shocks in filaments.
+? Why is absorption better than emission for thin gas?
++ it scales with density rather than density squared
+- it needs no background source
+- it is independent of temperature
+- it works only for clusters
+> Column density is linear in $n$.
+? The best ion for the hot WHIM in X-rays is
++ O VII
+- H I
+- C I
+- Fe XXVI
+> It is abundant near $10^6$ K.
+? The main advantage of micro-calorimeters over gratings is
++ full resolution also for extended sources
+- no need for cooling
+- millions of pixels
+- they work at radio wavelengths
+> A grating smears extended sources.
+? The Nicastro et al. (2018) census totals
++ 59 to 118 % of the expected baryons
+- 14 %
+- exactly 100 %
+- 5 %
+> Consistent with a closed budget, with large errors.
+</quiz>
+<cards>
+Missing-baryon problem || Stars, cold gas and cluster gas hold only about 14 % of the baryons
+$\eta$ || Baryon-to-photon ratio, about $6\times10^{-10}$
+Deuterium shift || $\Delta\lambda/\lambda\approx-2.7\times10^{-4}$, 82 km/s
+21 cm line || Hyperfine spin flip of neutral hydrogen, 1420 MHz
+Lyman-α forest || Absorption by foreground H I clouds at $1216(1+z)$ Å
+WHIM || Warm-hot intergalactic medium, $10^5$–$10^7$ K, in filaments
+$\Omega_{\rm WHIM}$ from X-rays || About 0.014, 30 % of $\Ob$
+SZ stacking || Average many galaxy pairs, subtract the haloes, keep the bridge
+TES || Superconducting thermometer used in calorimeters and bolometers
+XRISM gate valve || Closed window that blocks energies below about 2 keV
+</cards>

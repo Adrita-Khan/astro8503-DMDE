@@ -1,0 +1,382 @@
+<chapter title="Galaxy clusters: abundance and internal structure" pages="59–113">
+<div class="box roadmap"><p class="bt">What this chapter does</p>
+<p>Galaxy clusters are weighed with their X-ray gas and then used four ways: as laboratories for <b>dark matter</b>, as standard samples whose <b>gas fraction</b> measures $\Om$ and distances, as counts (the <b>mass function</b>) that measure $\Om$, $\sigma_8$ and $w$, and as tracers of the <b>power spectrum</b>. The chapter closes with the X-ray missions that carry this work.</p>
+<ol class="flow"><li>X-ray weighing</li><li>Dark matter</li><li>Gas fraction</li><li>Mass function</li><li>Power spectrum</li><li>eROSITA, XRISM, NewAthena</li></ol></div>
+
+<h2 id="s3-map">Chapter 3 mind map</h2>
+<p>Selecting an entry opens the place where it is explained. <b>Recall mode</b> hides the details for self-testing.</p>
+<mindmap>
+= Galaxy clusters :: The largest collapsed objects: a fair sample of matter and a sensitive gauge of growth
+# X-ray weighing @@ n3-1
+- Bremsstrahlung and lines @@ n3-1
+- Hydrostatic mass @@ n3-1-2
+- Scaling relations @@ n3-4-1
+# Dark matter @@ n3-2-1
+- Gas and stars are not enough @@ n3-2-1
+- Bullet cluster @@ n3-2-1b
+- Collisionless? Cusps or cores @@ n3-2-2
+- Amount: $\Om\approx\Ob/f_{\rm gas}$ @@ n3-2-3
+- 3.5 keV line search @@ n3-2-4
+# Gas fraction test @@ n3-3
+- $f_{\rm gas}\propto D_A^{3/2}$ @@ n3-3
+- Purely geometric @@ n3-3
+# Mass function @@ n3-4
+- Complete sample plus masses @@ n3-4-1
+- $\Om$–$\sigma_8$ degeneracy @@ n3-4-2
+- Evolution probes $w$ @@ n3-4-3
+# Power spectrum @@ n3-5-1
+- Bias $b_{\rm l}$ @@ n3-5-1
+- Growth with redshift @@ n3-5-2
+- Self-calibration @@ n3-5-2
+# Missions @@ n3-6
+- eROSITA survey @@ n3-6-1
+- eRASS1 cosmology @@ n3-6-3
+- XRISM, NewAthena @@ n3-6-4
+* Clusters probe both geometry ($D_A$) and growth (abundance, clustering).
+* The weakest link is usually the cluster mass, not the counting.
+* Independent probes break each other's degeneracies.
+</mindmap>
+<flow title="From X-ray photons to cosmology">
+a: X-ray image and spectrum @@ n3-1
+b: Gas density and temperature profiles @@ n3-1
+c*: Total mass, gas mass @@ n3-1-2
+d: Gas fraction @@ n3-3
+e: Complete flux-limited sample @@ n3-4-1
+f*: Omega_m and distances @@ n3-3
+g*: Omega_m, sigma_8, w @@ n3-4
+a > b
+b > c
+c > d
+c > e
+d > f
+e > g
+</flow>
+
+<h2 id="n3-1">3.1 Brief introduction to X-ray galaxy clusters</h2>
+<p>A composite image of Abell 383 (Figure 3.1) shows hot gas of about $4\times10^7$ K ($\sim4$ keV) filling the whole cluster volume, not just the galaxies, and a giant arc: a background galaxy distorted by strong gravitational lensing.</p>
+<fig name="cluster">The three components of a cluster: galaxies, hot X-ray gas and an extended dark-matter halo, with a lensed arc.</fig>
+<p>Only a short account is needed of how the intracluster gas density $\rho_{\rm gas}$ and temperature $T_{\rm gas}$ are measured. At electron temperatures $k_{\rm B}T_{\rm e}\gtrsim2$ keV and typical metallicities (0.1–1 solar) the dominant process is <b>thermal bremsstrahlung</b> (free–free emission), with emissivity</p>
+$$@Bremsstrahlung emissivity@ \epsilon^{\rm ff}_\nu=\underbrace{\frac{2^5\pi e^6}{3m_{\rm e}c^3}\Big(\frac{2\pi}{3m_{\rm e}k_{\rm B}}\Big)^{1/2}}_{\rm const.}Z^2\,n_{\rm e}n_{\rm i}\,g_{\rm ff}(Z,T_{\rm e},\nu)\,T_{\rm e}^{-1/2}\,e^{-h_{\rm P}\nu/k_{\rm B}T_{\rm e}},\tag{3.2}$$
+$$@Definition of emissivity@ \epsilon_\nu\equiv\frac{\d L}{\d V\,\d\nu}.\tag{3.3}$$
+<p>Here $m_{\rm e},n_{\rm e}$ are electron mass and density, $n_{\rm i},Z$ ion density and charge, $h_{\rm P}$ the Planck constant (not the Hubble $h$), and $g_{\rm ff}$ the <b>Gaunt factor</b>, a quantum correction of order unity varying slowly with $T_{\rm e}$ and $\nu$. (Formula in Gaussian units.)</p>
+<ul><li>The exponential <b>cut-off</b> at high energy gives the temperature.</li>
+<li>Recombination (free–bound) and <b>line emission</b> (bound–bound) also matter; at low $T_{\rm e}$ lines can dominate. Iron L-shell lines appear near 1 keV, K-shell near 6 keV.</li>
+<li>Since emissivity depends on density <b>squared</b>, the spectrum's normalisation gives the density.</li></ul>
+<fig name="brems">Bremsstrahlung continuum shape $e^{-E/k_{\rm B}T}$ for three temperatures, with typical line positions (compare Figure 3.2).</fig>
+<widget name="brems">Change the temperature and watch the exponential cut-off move.</widget>
+
+<h3 id="n3-1-2">Weighing a cluster ★★</h3>
+<p>Assuming <b>hydrostatic equilibrium</b> of the gas, the total gravitating mass inside radius $r$ is</p>
+$$@★ Hydrostatic cluster mass@ M_{\rm tot}(<r)=-\frac{k_{\rm B}T_{\rm gas}\,r}{G\mu m_{\rm p}}\Big(\frac{\d\ln\rho_{\rm gas}}{\d\ln r}+\frac{\d\ln T_{\rm gas}}{\d\ln r}\Big).\tag{3.1}$$
+<p>This is the basis of many X-ray cosmological tests.</p>
+<details class="deriv" open><summary>Added, step by step: derivation of eq. (3.1)</summary>
+<p>In equilibrium the pressure gradient balances gravity (spherical symmetry):</p>
+$$\frac{1}{\rho_{\rm gas}}\frac{\d p}{\d r}=-\frac{GM_{\rm tot}(<r)}{r^2}.$$
+<p>The gas is ideal: $p=\rho_{\rm gas}k_{\rm B}T/\mu m_{\rm p}$, with $\mu\approx0.6$ the mean particle mass in proton masses. Differentiate the product:</p>
+$$\frac{\d p}{\d r}=\frac{k_{\rm B}}{\mu m_{\rm p}}\Big(T\frac{\d\rho_{\rm gas}}{\d r}+\rho_{\rm gas}\frac{\d T}{\d r}\Big)=\frac{\rho_{\rm gas}k_{\rm B}T}{\mu m_{\rm p}\,r}\Big(\frac{\d\ln\rho_{\rm gas}}{\d\ln r}+\frac{\d\ln T}{\d\ln r}\Big).$$
+<p>Insert into the equilibrium condition and solve for $M_{\rm tot}$. Both logarithmic slopes are usually negative, so the mass is positive.</p></details>
+<widget name="hydro">Set temperature, radius and slopes to weigh a cluster.</widget>
+
+<h2 id="n3-2">3.2 Dark matter</h2>
+<h3 id="n3-2-1">3.2.1 Existence ★</h3>
+<p>Typical X-ray clusters have</p>
+$$@Gas share of cluster mass@ M_{\rm gas}=(0.1\text{–}0.15)\,M_{\rm tot},\tag{3.4}$$
+<p>and in massive clusters all the stars in all galaxies add only</p>
+$$M_\star\equiv\sum_im_{\star,i}^{\rm gal}\approx0.1\,M_{\rm gas}\tag{3.5}$$
+<p>(e.g. Giodini et al. 2009). So there is dark matter, and it clearly dominates.</p>
+<fig name="clustermass">Typical mass budget of a massive cluster.</fig>
+<div class="box history"><p class="bt">History</p><p>The first indirect evidence came from clusters: <b>Zwicky (1933)</b>, from the velocity dispersion of 8 galaxies in Coma, concluded that dark matter would be present in much greater density than luminous matter. Other early work: Oort (1932), Rubin &amp; Ford (1970). The script's footnote notes that the term was used earlier (Kapteyn 1922; Jeans 1922; Oort 1932) for the Galactic disk, but the disk is not dark-matter dominated and those studies ignored faint stars, gas, dust, compact objects and extinction, so the first real evidence was Zwicky's.</p></div>
+<p><b>Could modified gravity (MOND, TeVeS) replace dark matter?</b> It works on galaxy scales (flat rotation curves, by construction) but <mark>not on cluster scales</mark>: even within MOND clusters need some dark matter. Proponents suggest neutrinos of about 2 eV. The script quotes the direct limit of 0.8 eV on the electron neutrino mass from the <b>KATRIN</b> experiment; model-dependent limits on the sum of neutrino masses from large-scale structure are well below 1 eV.</p>
+<div class="box tip"><p class="bt">Added: update (checked 9 December 2026)</p><p>KATRIN has since tightened the direct limit to $m_\nu<0.45$ eV (90 % confidence; <i>Science</i> 388, 180, 2025), strengthening the argument against 2 eV neutrinos.</p><p class="small">Source: <a href="https://www.kit.edu/kit/english/pi_2025_029_astroparticle-physics-neutrinos-weigh-less-than-0-45-electronvolts.php" rel="noopener" target="_blank">KIT press release 029/2025</a>.</p></div>
+
+<h3 id="n3-2-1b">The bullet cluster</h3>
+<p>Besides the growth argument of <a href="#n2-11-2b">§2.11.2</a>, dark matter has been claimed to be "seen" directly in merging clusters: the <b>bullet cluster</b> 1E 0657–56 (Figures 3.5, 3.6; Markevitch et al. 2004; Clowe et al. 2004) and the "baby bullet" MACS J0025.4−1222 (Figure 3.7; Bradač et al. 2008).</p>
+<fig name="bullet">After the collision the collisionless galaxies and the lensing mass have passed through, while the colliding gas lags behind.</fig>
+<ul><li>The weak-lensing mass peaks coincide with the galaxies.</li><li>The X-ray gas, which holds most of the <em>normal</em> matter, is clearly offset.</li><li>The gas "bullet" lags behind the dark-matter subcluster.</li></ul>
+<p>If confirmed in more systems (and without many contradicting cases), this is hard to explain by changing the law of gravity alone, although 2 eV neutrinos might still manage. It also limits how strongly dark matter interacts with itself.</p>
+<p><b>A puzzle case:</b> <b>Abell 520</b> (Figure 3.8) shows a central lensing peak with no galaxies (Mahdavi et al. 2007; Jee et al. 2012 confirm it at higher significance), but an independent analysis finds <em>no</em> dark core (Clowe et al. 2012).</p>
+
+<h3 id="n3-2-2">3.2.2 Properties</h3>
+<p>Dark matter is usually assumed <b>collisionless</b>. N-body simulations predict <b>cuspy</b> density profiles at cluster centres (no agreement yet on the exact, perhaps universal, inner slope for $r<0.01\,r_{\rm vir}$, e.g. Navarro et al. 2004). Early X-ray work found hints of flatter <b>cores</b> (Makino et al. 1998); one possible explanation would be <b>self-interacting</b> dark matter (Spergel &amp; Steinhardt 2000). Newer Chandra and XMM-Newton data do find profiles consistent with simulations (e.g. A2029, Lewis et al. 2003; Eckert et al. 2022).</p>
+<p>Caution: gas physics in cluster centres can be complex and hydrostatic equilibrium may fail there, even in A2029 (Clarke et al. 2004; Figure 3.9, where a foreground spiral also imprints an absorption feature). The method resembles rotation-curve work on low-surface-brightness and dwarf galaxies, where large cores are typically found, apparently at odds with collisionless dark matter.</p>
+<fig name="cuspcore">A cuspy profile compared with a cored one: they differ only close to the centre.</fig>
+
+<h3 id="n3-2-3">3.2.3 Amount ★★</h3>
+<p>How much dark matter does the whole Universe contain? Most baryons in clusters are in gas. Clusters are the largest collapsed objects; if they are a <b>representative sample</b> of the matter, then</p>
+$$@★ Cluster baryon fraction@ f_{\rm gas}\equiv\frac{M_{\rm gas}}{M_{\rm tot}}\approx\frac{M_{\rm b}}{M_{\rm tot}}\approx\frac{\Ob}{\Om}.\tag{3.6}$$
+<p>Independent measurements (deuterium in quasar absorbers; CMB) give</p>
+$$\Ob\approx0.04,\tag{3.7}$$
+<p>so</p>
+$$@★ Matter density from clusters@ \Om\approx\frac{\Ob}{f_{\rm gas}}\approx\frac{0.04}{0.13}\approx0.3\tag{3.8}$$
+<p>(e.g. White et al. 1993). In practice corrections are needed for baryons in galaxies and for the baryon deficit left by cluster formation; $f_{\rm gas}$ also rises with radius and with cluster mass. Strictly, 0.3 is an <b>upper limit</b>, since some "dark" matter could be baryonic (only about half of the local baryons are actually seen, Fukugita &amp; Peebles 2004). Since the CMB indicates near flatness,</p>
+$$\Om+\ODE\approx1,\tag{3.9}$$
+$$@★ Indirect evidence for dark energy@ \ODE\approx1-0.3=0.7.\tag{3.10}$$
+<widget name="fgas">Turn a measured gas fraction into $\Om$, and see how the inferred value depends on the baryon corrections.</widget>
+
+<h3 id="n3-2-4">3.2.4 Indirect detection ★</h3>
+<p>Dark-matter particles might decay or annihilate slowly, possibly giving an X-ray line, for instance from a <b>sterile neutrino</b>. Clusters hold much dark matter and are natural targets, but their gas also emits strongly in X-rays, which hides weak lines. A sterile neutrino would decay into a photon and an ordinary neutrino, each taking half the mass-energy, at the rate (Bulbul et al. 2014)</p>
+$$@★ Sterile-neutrino decay rate@ \Gamma_\gamma(m_{\rm s},\theta)=1.38\times10^{-29}\,{\rm s}^{-1}\Big(\frac{\sin^22\theta}{10^{-7}}\Big)\Big(\frac{m_{\rm s}}{1\,{\rm keV}}\Big)^5,\tag{3.11}$$
+<p>with mass $m_{\rm s}$ and <b>mixing angle</b> $\theta$ (mixing of ordinary and sterile neutrinos), both unknown. Per age of the Universe this is tiny,</p>
+$$\Gamma_\gamma\approx6\times10^{-12}\,t_{\rm age}^{-1}\Big(\frac{\sin^22\theta}{10^{-7}}\Big)\Big(\frac{m_{\rm s}}{1\,{\rm keV}}\Big)^5,\tag{3.12}$$
+<p>so nearly all the dark matter survives; with enough particles some decays are still seen. The photon energy is $E=m_{\rm s}c^2/2$, an X-ray line for keV masses.</p>
+<details class="hint"><summary>Footnote of the script: why a keV mass?</summary><p>If thermally produced sterile neutrinos made up all the dark matter, lighter ones would not cluster enough (the large-scale structure would resemble <b>hot</b> dark matter, ruled out decades ago), and as fermions they cannot be packed arbitrarily densely: at least about 300 eV is needed to form small galaxies. Much heavier ones would decay too fast.</p></details>
+<fig name="line">Schematic of a weak extra line on the cluster continuum, as seen with CCD and with micro-calorimeter resolution.</fig>
+<h4>The 3.5 keV line</h4>
+<p>An unidentified line near 3.57 keV appeared in stacked XMM-Newton spectra of clusters (6 Ms; Figure 3.10, Bulbul et al. 2014), possibly from sterile neutrinos of about 7.1 keV (constraints on mass and mixing angle in Figure 3.11, on top of earlier exclusion regions such as the Tremaine–Gunn bound). The detection is at the limit of CCD detectors: stacking reduces instrumental features, but systematics remain, and a real line might have an astrophysical origin. Much higher spectral resolution can decide; Figure 3.12 shows the prediction for 1 Ms with Hitomi (turbulent broadening 300 km s⁻¹ for the gas, 1300 km s⁻¹ for the dark matter).</p>
+<p><b>Hitomi</b> was launched in February 2016 and lost in March 2016, but observed the Perseus cluster briefly (Figure 3.13). No line appeared at the expected energy, inconsistent at about $3\sigma$ with the earlier Perseus flux; but that flux was higher than expected from the rest of the stack, and Hitomi was too shallow to test the average signal. (The 275 ks used correspond to only about 70 ks of effective exposure, because a protective filter reduced the efficiency to about a quarter at 3.5 keV.) XRISM results are given in <a href="#n3-6-4">§3.6.4</a>.</p>
+<widget name="sterile">Compute decay lifetime and line energy for a chosen mass and mixing angle.</widget>
+
+<h2 id="n3-3">3.3 Apparent evolution of the cluster gas fraction ★</h2>
+<p>Within large radii ($\gtrsim r_{500}$) and for hot, massive clusters ($\gtrsim2$ keV), $f_{\rm gas}$ is fairly constant (Figure 3.14, with a break near 2 keV). If the true $f_{\rm gas}$ does not evolve, then an <b>apparent</b> trend with redshift means that the wrong cosmology was used to compute distances (Sasaki 1996). At low $z$, $D_A$ barely depends on the parameters; near $z\approx1$ it depends strongly. So adjust the cosmology until $f_{\rm gas}$ is constant.</p>
+<p>The inferred quantities scale with the assumed distance:</p>
+$$M_{\rm gas}(<\theta)\propto D_A^{5/2},\tag{3.13}$$
+$$M_{\rm tot}(<\theta)\propto D_A,\tag{3.14}$$
+$$@★ Distance dependence of the gas fraction@ f_{\rm gas}\propto D_A^{3/2}.\tag{3.15}$$
+<details class="deriv" open><summary>Added, step by step: where 5/2 and 1 come from</summary>
+<p>Within a fixed angle $\theta$ the radius is $r=\theta D_A$, so the volume is $V\propto D_A^3$. The measured flux $F$ fixes the luminosity $L=4\pi D_L^2F\propto D_A^2$ (at fixed redshift $D_L\propto D_A$). Bremsstrahlung gives $L\propto n^2V$, hence</p>
+$$n\propto\sqrt{L/V}\propto D_A^{-1/2},\qquad M_{\rm gas}\propto nV\propto D_A^{5/2}.$$
+<p>The hydrostatic mass (3.1) is proportional to $r\,T$ times dimensionless slopes, so $M_{\rm tot}\propto D_A$. The ratio is $D_A^{3/2}$.</p></details>
+<div class="box tip"><p class="bt">Typesetting note (eqs. 3.13 and 3.15)</p><p>The fractions in the exponents are easy to misread in the printed copy: they are $D_A^{5/2}$ and $D_A^{3/2}$.</p></div>
+<p>Allen et al. (2004) found $\Om\approx0.25$, $\OL\approx0.75$ (Figure 3.15): with an Einstein–de Sitter reference ($\Om=1$, $h=0.5$) distant clusters appear to have <em>less</em> gas because their distances are underestimated; with $\Om=0.3,\OL=0.7$ the trend vanishes. Mantz et al. (2014, 2022; Figure 3.16) give similar, updated results. This is again a <b>purely geometric test</b>.</p>
+<fig name="fgasz">Apparent gas fraction versus redshift if the true value is constant in ΛCDM but an Einstein–de Sitter model is assumed (illustration computed from eq. 3.15).</fig>
+
+<h2 id="n3-4">3.4 Mass function</h2>
+<p>A cosmological model with a structure-formation scenario predicts the number density of clusters versus mass and redshift (<a href="#n2-11-4b">§2.11.4</a>). Comparing with the <b>local</b> ($z<0.1$) mass function constrains mainly $\Om$ and $\sigma_8$; adding <b>distant</b> samples constrains the amount and nature of dark energy through growth.</p>
+<fig name="webevolve">Illustration of Figure 3.17 (Borgani &amp; Guzzo 2001): matched to the same number of clusters today, a high-density universe had far fewer of them in the past.</fig>
+<p>Figure 3.17 compares N-body simulations (snapshots $250\,h^{-1}$ Mpc across, $75\,h^{-1}$ Mpc thick) of a flat model with $\Om=0.3$, $\OL=0.7$ and an Einstein–de Sitter model, both tuned to a similar density of nearby clusters (circles: $T>3$ keV). Here the difference is mainly due to $\Om$.</p>
+<p><b>Why?</b> (Figure 3.18, Voit 2005) Structure grows fastest while $\Om(z)\approx1$, since then even tiny over-densities exceed the critical density. That window lasts from matter–radiation equality $z_{\rm eq}$ (earlier for larger $\Om$) until $\Om(z)$ starts to drop (set by the amount and nature of dark energy). Both times shape the cluster population. The caption adds that, counter-intuitively, for $z\lesssim10$ structure grows faster with larger $\OL$ at fixed $\Om$.</p>
+<fig name="omz">Matter, radiation and Λ shares against redshift for several models (compare Figure 3.18).</fig>
+<p>Three questions follow: how to <b>build</b> an observed X-ray mass function, what the <b>local</b> normalisation and shape say, and how it <b>evolves</b>.</p>
+
+<h3 id="n3-4-1">3.4.1 Constructing an X-ray cluster mass function ★</h3>
+<p>Two ingredients are needed:</p>
+<ol><li>a <b>complete</b> sample (absolute numbers per comoving volume), and</li><li><b>accurate total masses</b> for all its members.</li></ol>
+<p>A <b>flux-limited catalogue</b> lists every cluster in a defined sky area above a flux limit (positions, redshifts, fluxes, hence luminosities). Comparison with theory then needs a tight relation between X-ray luminosity and gravitational mass, which luckily exists (Figure 3.19: 106 clusters, Reiprich &amp; Böhringer 2002).</p>
+<p>With high-quality data, each cluster's mass follows from (3.1). With shallow data (many or distant clusters) one uses scaling relations between mass and simple observables: $L_X$, $T_X$, $M_{\rm gas}$, or $Y_X\equiv M_{\rm gas}T_X$.</p>
+<flow title="Building the observed mass function">
+a: Survey a defined sky area in X-rays @@ n3-4-1
+b: Keep every cluster above the flux limit @@ n3-4-1
+c?: Deep data for each object? @@ n3-4-1
+d: Hydrostatic mass, eq. 3.1 @@ n3-1-2
+e: Scaling relation from L, T, M_gas or Y_X @@ n3-4-1
+f*: Count per comoving volume and mass @@ n3-4-2
+a > b
+b > c
+c > d : yes
+c > e : no
+d > f
+e > f
+</flow>
+
+<h3 id="n3-4-2">3.4.2 Normalisation and shape of the local mass function</h3>
+<p>Early work with small samples constrained mostly a combination from the normalisation:</p>
+$$@Early degeneracy@ \sigma_8\approx0.5\,\Om^{-0.5},$$
+<p>i.e. $\sigma_8\approx0.9$ for $\Om=0.3$. Later the <b>shape</b> of the mass function broke the degeneracy (Figure 3.20), typically giving $\Om\approx0.25$. Newer determinations also found lower $\sigma_8$ ($\approx0.75$ at $\Om=0.3$), partly because masses are tied more closely to observations (an observed $T_X$–$M_{\rm tot}$ relation) than to older hydrodynamical simulations. Both approaches have drawbacks: systematics in the mass measurement versus missing physics.</p>
+<p>The best Press–Schechter fits of Figure 3.20 are $(\Om,\sigma_8)=(0.12,0.96)$, with $(0.5,0.60)$ and $(1.0,0.46)$ for fixed $\Om$. Low-mass clusters are far more numerous than massive ones; flux-limited samples have a more even mass distribution.</p>
+<fig name="massfn">The three Press–Schechter models of Figures 2.21 and 3.20.</fig>
+
+<h3 id="n3-4-2b">Digression: clusters against the "concordance" model</h3>
+<p>The favoured values once were $\Om=0.3$, $\OL=0.7$, $\sigma_8=0.9$ (WMAP first year, Spergel et al. 2003). The HIFLUGCS mass function (63 clusters) then showed a large mismatch: about 60 clusters observed where more than 200 were expected (recall the exponential dependence on $\sigma_8$) (Figure 3.21).</p>
+<ul><li>The WMAP three-year data moved to $\Om=0.24$, $\sigma_8=0.76$ (Spergel et al. 2007), in excellent agreement with the clusters (Reiprich 2006, which used the first preprint value 0.74; Figure 3.22, where the WMAP3 model lies at the intersection of the HIFLUGCS and COBE relations).</li>
+<li>Later WMAP and especially <b>Planck</b> data raised them again, $\sigma_8=0.829$, $\Om=0.315$. Cluster values also rose somewhat, but errors shrank, leaving a discrepancy of a few $\sigma$ (Figure 3.23).</li></ul>
+<p><b>Why compare clusters and CMB?</b> A difference can reveal physics, for instance an interaction between dark energy and dark matter ("<b>coupled quintessence</b>", which modifies (2.108) and hence growth; Figure 3.24, Schuecker 2005 after Amendola 2000, where coupling $\beta=0$ means the two normalisations agree). Another explanation would be a total neutrino mass of about 0.3 eV.</p>
+
+<h3 id="n3-4-3">3.4.3 Evolution of the mass function ★★</h3>
+<p>The number density of massive clusters should fall with redshift, by an amount that depends on cosmology.</p>
+<ul><li><b>Luminosity function</b> (Figures 3.25, 3.26): evolution is seen, at least at high luminosity, comparing $0.02<z<0.3$ with $0.3<z<0.85$ (NEP, Gioia et al. 2001) against local surveys (RASS1, REFLEX, BCS), and in a compilation of eight surveys (160SD, RDCS, EMSS, NEP, WARPS, SSHARC, BSHARC, MACS).</li>
+<li><b>Temperature function</b> (Figure 3.27, Henry 2004) also evolves; the best fit shown has $\Om=0.28$, $\OL=0.98$.</li>
+<li><b>Mass function</b> (Figure 3.28, Vikhlinin et al. 2009), masses from $Y_X$, model $\Om=0.3,\OL=0.7,h=0.72$ with only $\sigma_8$ fitted.</li></ul>
+<div class="box tip"><p class="bt">Beware of evolving scaling relations</p><p>Luminosity–mass relations must be understood at each redshift. At fixed mass, distant clusters were more luminous, so the luminosity function appears to evolve <em>less</em> than the underlying mass function.</p></div>
+<p><b>Dark energy.</b> Figure 3.29 shows flat models with $w=-1,-0.5,-1.25$: matched to the local data they coincide at $z=0.05$ and separate at $z=0.6$. Precise data on just two samples of about 50 clusters (low and high redshift) already give useful constraints.</p>
+<fig name="massfnw">Mass functions for three values of $w$ at $z=0.05$ and $z=0.6$, computed with Press–Schechter (compare Figure 3.29).</fig>
+<h4>Status of the observations</h4>
+<p>Most constraints from evolution have come from samples selected serendipitously from ROSAT data (Figure 3.32). XMM-Newton, Chandra and Suzaku could not build better <em>local</em> samples, since they cover only a small part of the sky (they study existing samples in detail), but XMM-Newton improved <em>distant</em> samples, e.g. XMMU J2235.3−2557 at $z\approx1.4$ (Figure 3.33). A real breakthrough on $w$ needs a new survey of about 100 000 clusters: eROSITA. Figure 3.30 shows recent X-ray cluster constraints (Schellenberger &amp; Reiprich 2017) and a comparison of probes (Pratt et al. 2019). Figure 3.31 (Pacaud et al. 2018) combines CMB with cluster counts using only their number and redshift distribution: the $\Om$–$\sigma_8$ degeneracy stays large, yet the growth factor still sharpens the limits on $w$ markedly.</p>
+
+<h2 id="n3-5">3.5 Power spectrum</h2>
+<h3 id="n3-5-1">3.5.1 Local determination</h3>
+<p>The cluster power spectrum measures the amplitude of fluctuations versus scale. Clusters do not trace mass exactly; the difference is summarised by a cosmology-dependent linear <b>bias</b> $b_{\rm l}(M)$:</p>
+$$@★ Linear cluster bias@ P_{{\rm cl},z=0}(k)=b_{\rm l}^2(M)\,P(k,0).\tag{3.16}$$
+<p>Figure 3.34 shows the spectrum from <b>REFLEX</b> (452 southern X-ray clusters from the ROSAT All-Sky Survey; Schuecker et al. 2001). A ΛCDM model with $\Om=0.3,\OL=0.7,\sigma_8=0.7$ fits well. Local comparisons mainly constrain $\Om$ and $\sigma_8$.</p>
+<fig name="bias">Clusters form at rare peaks of the density field, so their clustering is stronger than that of the matter.</fig>
+<h3 id="n3-5-2">3.5.2 Evolution</h3>
+$$@★ Evolution of the cluster power spectrum@ P_{\rm cl}(k,z)=b_{\rm l}^2(M,z)\Big[\frac{D(z)}{D(0)}\Big]^2P(k,0).\tag{3.17}$$
+<p>Measuring the spectrum at several redshifts constrains the growth factor and so $w(z)$.</p>
+<div class="box def"><p class="bt">Self-calibration</p><p>The same local and distant samples allow several partly independent tests. After consistency checks, combining them gives tighter errors or needs fewer assumptions, e.g. on the observable–mass relation. In particular the mass dependence of the bias, joined with number counts, constrains the scaling relation.</p></div>
+
+<h2 id="n3-6">3.6 Current and future instruments</h2>
+<p>Current X-ray missions relevant to clusters: XMM-Newton, Chandra, NuSTAR, AstroSat, eROSITA, Einstein Probe. Key missions listed by the script:</p>
+<div class="tscroll"><table class="plain"><thead><tr><th>Mission</th><th>Status in the script</th><th>Strength</th></tr></thead><tbody>
+<tr><td><b>eROSITA</b></td><td>launched 13 July 2019</td><td>all-sky survey; biggest impact on dark energy with clusters</td></tr>
+<tr><td><b>XRISM</b></td><td>launched 7 September 2023; results appearing</td><td>high-resolution spectra: turbulence and non-thermal pressure (tests hydrostatic masses), the 3.5 keV line</td></tr>
+<tr><td><b>NewAthena</b></td><td>formerly XEUS/IXO/Athena; accepted 2013/14, rescoped 2023, launch about 2037</td><td>hot gas in clusters and the intergalactic medium, very distant groups</td></tr>
+<tr><td><b>AXIS</b></td><td>US proposal in phase A, competing with an infrared mission, decision expected 2026</td><td>sharp images, large area; mainly galaxies and AGN, with deep small-area surveys useful for clusters</td></tr></tbody></table></div>
+<div class="box tip"><p class="bt">Added: update (checked 9 December 2026)</p><p>NASA confirmed in March 2026 that the AXIS concept did not comply with the call and was no longer considered, and on 23 September 2026 it selected the far-infrared mission <b>PRIMA</b> as the first Probe Explorer.</p><p class="small">Sources: <a href="https://spacenews.com/nasa-disqualifies-x-ray-telescope-from-probe-mission-competition/" rel="noopener" target="_blank">SpaceNews on AXIS</a>; <a href="https://www.globalsecurity.org/space/library/news/2026/space-260923-nasa01.htm" rel="noopener" target="_blank">NASA release 26-076 (copy)</a>.</p></div>
+
+<h3 id="n3-6-1">3.6.1 eROSITA: the instrument</h3>
+<p>eROSITA is the main instrument of the Russian–German <b>Spektr-RG (SRG)</b> mission, launched from Baikonur on 13 July 2019 into an orbit around L2. Its X-ray all-sky survey is about 20 times more sensitive than the only earlier imaging all-sky survey, ROSAT (1990). It has <b>seven telescopes with 54 nested mirror shells each</b>. Figure 3.36 (Predehl et al. 2021) shows front cover, mirror modules (baffle, mirrors, electron deflector), camera assemblies (filter wheel, camera, electronics), the structure, hexapod mount, two star trackers and four large radiators.</p>
+<p>Its <b>grasp</b> (effective area × field of view) makes it the most powerful X-ray survey machine built (Figure 3.37, which also compares the depth of the planned 4-year, eight-pass survey <b>eRASS:8</b> with earlier cluster surveys). Further details: T. Reiprich's talk slides, <a href="https://zenodo.org/records/833418" rel="noopener" target="_blank">zenodo.org/records/833418</a>.</p>
+<fig name="grasp">Why grasp matters: survey speed scales with collecting area times the patch of sky seen at once.</fig>
+
+<h3 id="n3-6-2">3.6.2 eROSITA: cosmological predictions</h3>
+<p>Forecasts for the expected $\sim100\,000$ clusters depend on many technical and astrophysical details. A key one is the <b>selection function</b>: the probability that a source enters the catalogue, given its properties.</p>
+<ul><li>A simple <b>flux limit</b> is unrealistic: detection depends on the number of photons (counts), and the flux-to-count-rate conversion depends on the spectrum, e.g. on temperature (Figure 3.38).</li>
+<li>Figure 3.39: for detection thresholds of 50 or 500 counts, only a very high flux cut would make a pure flux limit adequate.</li>
+<li>The pre-launch forecasts assumed <b>50 counts</b> (exposure 1.6 ks). Figure 3.40 turns that through scaling relations into a mass–redshift selection, with an extra mass cut at $5\times10^{13}\,h^{-1}\Msun$ to avoid objects that may not follow power-law relations.</li>
+<li>Very roughly, 50 counts means fluxes above $4\times10^{-14}$ erg s⁻¹ cm⁻² (0.5–2 keV); optimistic, since varying absorption column and exposure are neglected.</li></ul>
+<p>Expected catalogue (Figures 3.41, 3.42): about 93 000 clusters above $5\times10^{13}\,h^{-1}\Msun$ with median redshift 0.35; dominated by massive groups ($>7\times10^{13}\,\Msun$) and low-mass clusters ($\lesssim5\times10^{14}\,\Msun$), peaking at $z\sim0.3$ and reaching $z\sim1.2$, with a strong mass–redshift correlation (why are the four corners of the mass–redshift plane empty?).</p>
+<details class="hint"><summary>Added: the four empty corners</summary><p>Low mass at high redshift: too faint for 50 counts. Low mass at very low redshift: very little survey volume. High mass at low redshift: massive clusters are so rare that the small nearby volume holds almost none. High mass at high redshift: they have not formed yet (exponential tail of the mass function).</p></details>
+<p>Two forecast papers: <b>Pillepich et al. (2012)</b>, ΛCDM with possible primordial non-Gaussianity ($f_{\rm NL}$), and <b>Pillepich et al. (2018)</b>, the dark-energy equation of state. The results are competitive, complementary and sometimes better than other programmes.</p>
+<details class="adv"><summary>Table 3.1: forecast 1σ errors (Pillepich et al. 2012), main columns</summary>
+<p class="small">Fisher-matrix forecast; 1.6 ks, ≥ 50 photons, $M_{\rm min}=5\times10^{13}h^{-1}\Msun$, sky fraction 0.658, $\Delta z=0.05$. "Priors" means external priors on $h$ and $\Ob$. FoM is the figure of merit as tabulated.</p>
+<table class="plain"><thead><tr><th>Data</th><th>FoM</th><th>$\Delta f_{\rm NL}$</th><th>$\Delta\sigma_8$</th><th>$\Delta\Om$</th><th>$\Delta n_{\rm s}$</th><th>$\Delta h$</th><th>$\Delta\Ob$</th></tr></thead><tbody>
+<tr><td>Counts</td><td>1.0</td><td>~9000</td><td>~1.6</td><td>~0.5</td><td>~4</td><td>~4</td><td>~0.3</td></tr>
+<tr><td>Counts + priors</td><td>4.6</td><td>~8000</td><td>~1.5</td><td>~0.4</td><td>~2</td><td>0.080</td><td>0.0113</td></tr>
+<tr><td>Counts + photo-z</td><td>10.7</td><td>423</td><td>0.113</td><td>0.0191</td><td>0.559</td><td>0.558</td><td>0.0649</td></tr>
+<tr><td>Angular clustering</td><td>7.1</td><td>46</td><td>0.257</td><td>0.0817</td><td>0.845</td><td>~1</td><td>0.0974</td></tr>
+<tr><td>Angular clustering + photo-z</td><td>12.0</td><td>10.1</td><td>0.097</td><td>0.0393</td><td>0.264</td><td>0.299</td><td>0.0232</td></tr>
+<tr><td>Counts + clustering</td><td>10.6</td><td>42</td><td>0.180</td><td>0.0582</td><td>0.530</td><td>0.967</td><td>0.0736</td></tr>
+<tr><td>Counts + clustering + photo-z</td><td>16.3</td><td>8.8</td><td>0.036</td><td>0.0118</td><td>0.088</td><td>0.153</td><td>0.0114</td></tr>
+<tr><td>… + photo-z + priors</td><td>17.2</td><td>8.2</td><td>0.036</td><td>0.0111</td><td>0.033</td><td>0.027</td><td>0.0030</td></tr>
+<tr><td>… + photo-z, scaling relation fixed</td><td>–</td><td>8.4</td><td>0.003</td><td>0.0029</td><td>0.055</td><td>0.110</td><td>0.0092</td></tr>
+<tr><td>Counts + clustering + Planck</td><td>19.7</td><td>26</td><td>0.022</td><td>0.0065</td><td>0.004</td><td>0.005</td><td>0.0005</td></tr>
+<tr><td>Counts + clustering + photo-z + Planck</td><td>22.1</td><td>6.9</td><td>0.014</td><td>0.0039</td><td>0.003</td><td>0.003</td><td>0.0003</td></tr>
+<tr><td>Errors at the time</td><td>–</td><td>[−10, +74]</td><td>0.024</td><td>0.0061</td><td>0.012</td><td>0.014</td><td>0.0016</td></tr></tbody></table>
+<p class="small">The full table in the script also lists variants with priors for every row and the errors on the four luminosity–mass relation parameters.</p></details>
+<p><b>Table 3.2</b> (Pillepich et al. 2018, optimistic case):</p>
+<div class="tscroll"><table class="plain"><thead><tr><th>Data</th><th>$\Delta\sigma_8$</th><th>$\Delta\Om$</th><th>$\Delta w_0$</th><th>$\Delta w_a$</th></tr></thead><tbody>
+<tr><td>Planck</td><td>0.013</td><td>0.009</td><td>–</td><td>–</td></tr>
+<tr><td>Planck + BAO + JLA</td><td>0.017</td><td>0.010</td><td>0.11</td><td>0.41</td></tr>
+<tr><td>eRASS:8</td><td>0.015</td><td>0.010</td><td>0.098</td><td>0.39</td></tr>
+<tr><td>eRASS:8 + Planck</td><td>0.008</td><td>0.006</td><td>0.082</td><td>0.33</td></tr>
+<tr><td>eRASS:8 + Planck + BAO + JLA</td><td>0.008</td><td>0.006</td><td>0.068</td><td>0.25</td></tr>
+<tr><td>DES first year</td><td>–</td><td>+0.074 / −0.054</td><td>+0.26 / −0.48</td><td>–</td></tr>
+<tr><td>Euclid + Planck (lensing + galaxy clustering)</td><td>0.005</td><td>0.004</td><td>0.035</td><td>0.15</td></tr>
+<tr><td>Euclid + Planck (clusters, perfect scaling relations)</td><td>0.001</td><td>0.001</td><td>0.034</td><td>0.16</td></tr></tbody></table></div>
+
+<h3 id="n3-6-3">3.6.3 eROSITA: first results ★</h3>
+<p>The survey began in December 2019. The binational set-up complicated it: no agreement was reached on joint use of the all-sky data, so the sky was (at least initially) split in Galactic longitude through the Galactic centre, each country owning one half. The survey then had to pause because of Russia's war against Ukraine, for an undetermined time (permanently?). By then <b>4 of the planned 8 all-sky passes</b> and roughly a third of the fifth were complete. The German consortium committed to releasing its share.</p>
+<div class="box check"><p class="bt">Check this in the script (p. 106): date of the interruption</p><p>The script says the survey paused since <b>July</b> 2022. The Max Planck Institute for Extraterrestrial Physics reports that eROSITA was placed in safe mode on <b>26 February 2022</b>.</p><p class="small">Source: <a href="https://mpe.mpg.de/7912248/news20221117" rel="noopener" target="_blank">MPE status statement</a>.</p></div>
+<ul>
+<li><b>June 2021:</b> first release from the performance-verification phase, including <b>eFEDS</b>, a small survey of 126 deg² at the final eRASS:8 depth. It found <b>542 clusters</b>, confirming the prediction of about $10^5$ for the full survey (Figure 3.45, Liu et al. 2022).</li>
+<li><b>January 2024:</b> the German half-sky of the first pass (<b>eRASS1</b>) became public (Figure 3.46 compares it with ROSAT). The cluster catalogue has <b>12 247 clusters</b> over 13 116 deg², $0.003<z<1.32$ (Bulbul et al. 2024; Figures 3.47, 3.48).</li>
+<li><b>Cosmology</b> (Ghirardini et al. 2024) used the <b>5259</b> most significant detections, with the X-ray <b>count rate</b> as the main observable (count-rate function as proxy for the mass function; selection function in count rate and redshift, Figure 3.49). Masses were calibrated with <b>weak lensing</b>: 2201 clusters with DES data, 236 with KiDS, 96 with HSC-SSP.</li></ul>
+<div class="tscroll"><table class="plain"><thead><tr><th>eRASS1 result</th><th>Value</th><th>Model</th></tr></thead><tbody>
+<tr><td>$\Om$</td><td>$0.29^{+0.01}_{-0.02}$</td><td>flat ΛCDM</td></tr>
+<tr><td>$\sigma_8$</td><td>$0.88\pm0.02$</td><td>flat ΛCDM</td></tr>
+<tr><td>$S_8$</td><td>$0.86\pm0.01$</td><td>flat ΛCDM</td></tr>
+<tr><td>$w$</td><td>$-1.12\pm0.12$</td><td>flat wCDM</td></tr>
+<tr><td>$\sum m_\nu$</td><td>$<0.43$ eV (95 %)</td><td>flat ΛCDM</td></tr>
+<tr><td>$\sum m_\nu$ with CMB, BAO, oscillations</td><td>$0.09^{+0.04}_{-0.02}$ eV</td><td>normal hierarchy</td></tr></tbody></table></div>
+<p>The authors argue that this relieves the <b>$S_8$ tension</b> with Planck (Figure 3.50). The claim remains somewhat controversial, since most other cluster surveys gave different results and the difference is unexplained (Figures 3.51, 3.52).</p>
+<details class="hint"><summary>Added: what is S₈?</summary><p>$S_8\equiv\sigma_8\sqrt{\Om/0.3}$ is the combination that weak lensing and cluster abundance constrain best, because it follows the degeneracy direction between $\Om$ and $\sigma_8$.</p></details>
+
+<h3 id="n3-6-4">3.6.4 XRISM</h3>
+<p><b>XRISM</b> recovers the science of the failed Hitomi mission (lost through an error in the control software after a few calibration observations). Its <b>micro-calorimeter</b> enables high-resolution spectroscopy, including searches for dark-matter decay lines.</p>
+<p>First results on the 3.5 keV line stacked 10 clusters, nearly 4 times deeper than the Hitomi Perseus data, and saw <b>no trace of the line</b> (Figure 3.53; 6 hotter and 4 cooler clusters shown separately; XRISM Collaboration 2025). But the upper limit on the decay rate is still about 5 times above the claimed XMM-Newton detection, so <mark class="no">the question remains open</mark> until more XRISM data arrive.</p>
+<h3 id="n3-6-5">3.6.5 NewAthena</h3>
+<p>ESA chose the Athena science theme in November 2013 and the mission proposal in June 2014; a rescoped <b>NewAthena</b> was confirmed in 2023, with launch expected around 2037 (Figure 3.54). Links given: <a href="https://www.the-athena-x-ray-observatory.eu/" rel="noopener" target="_blank">the-athena-x-ray-observatory.eu</a>. XRISM and NewAthena are discussed further in <a href="#n6-6">Chapter 6</a>.</p>
+<nota>
+$M_{\rm tot},\ M_{\rm gas},\ M_\star$ :: total, gas and stellar mass of a cluster :: the cluster mass budget
+$M_\odot$ :: solar mass :: mass unit
+$T_{\rm gas},\ T_{\rm e},\ T_X$ :: gas, electron and X-ray temperature :: measured from the spectrum
+$\mu m_{\rm p}$ :: mean mass per gas particle :: $\mu\approx0.6$ for the ionised gas
+$\epsilon_\nu$ :: emissivity: power per volume and frequency :: what the X-ray image integrates
+$n_{\rm e},\ n_{\rm i},\ Z$ :: electron and ion density, ion charge :: set the emission
+$g_{\rm ff}$ :: Gaunt factor :: quantum correction
+$r_{500},\ r_{\rm vir}$ :: radius with mean density 500× critical; virial radius :: standard apertures
+$f_{\rm gas}$ :: gas mass fraction :: traces $\Ob/\Om$ and distance
+$\Gamma_\gamma$ :: radiative decay rate :: strength of a decay line
+$m_{\rm s},\ \theta$ :: sterile-neutrino mass and mixing angle :: unknown particle parameters
+$L_X$ :: X-ray luminosity :: mass proxy
+$Y_X=M_{\rm gas}T_X$ :: X-ray pressure proxy :: low-scatter mass proxy
+$b_{\rm l}$ :: linear bias :: ratio of cluster to matter fluctuations
+$S_8$ :: $\sigma_8(\Om/0.3)^{1/2}$ :: well-measured amplitude combination
+$f_{\rm NL}$ :: primordial non-Gaussianity parameter :: test of inflation
+$\sum m_\nu$ :: sum of neutrino masses :: damps small-scale structure
+ICM :: intracluster medium :: the X-ray emitting gas
+HIFLUGCS :: highest X-ray flux galaxy cluster sample :: local mass function
+REFLEX, RASS :: ROSAT-ESO flux-limited cluster survey; ROSAT All-Sky Survey :: classic samples
+SRG, eFEDS, eRASS :: Spektr-RG; eROSITA final equatorial depth survey; eROSITA all-sky survey :: current surveys
+KATRIN :: Karlsruhe tritium neutrino experiment :: direct neutrino-mass limit
+AGN :: active galactic nucleus :: accreting black hole, a bright X-ray source
+FoM :: figure of merit :: single number ranking constraining power
+JLA, DES, KiDS, HSC-SSP :: supernova and optical surveys :: external data and lensing calibration
+</nota>
+
+<h2 id="s3-sum">Chapter 3 summary and self-test</h2>
+<div class="box key"><p class="bt">Key takeaways</p><ul>
+<li>Cluster mass budget: dark matter dominates; gas 10–15 %; stars about a tenth of the gas.</li>
+<li>Hydrostatic equilibrium turns gas density and temperature profiles into total mass.</li>
+<li>$\Om\approx\Ob/f_{\rm gas}\approx0.3$, so a flat universe needs about 0.7 in dark energy.</li>
+<li>$f_{\rm gas}\propto D_A^{3/2}$: a geometric test.</li>
+<li>Mass function: normalisation and shape give $\sigma_8,\Om$; evolution gives $w$.</li>
+<li>$P_{\rm cl}=b^2D^2P$.</li>
+<li>eRASS1: 12 247 clusters; XRISM sees no 3.5 keV line yet but cannot exclude it.</li></ul></div>
+<quiz>
+? In a massive cluster, most of the baryons are in
++ hot intracluster gas
+- stars in galaxies
+- cold molecular clouds
+- black holes
+> Stars are only about a tenth of the gas mass.
+? The dominant X-ray process above about 2 keV is
++ thermal bremsstrahlung
+- synchrotron radiation
+- 21 cm emission
+- Thomson scattering
+> Free electrons deflected by ions.
+? With $\Ob=0.05$ and $f_{\rm gas}=0.125$, the simple estimate of $\Om$ is
++ 0.4
+- 0.125
+- 0.05
+- 2.5
+> $\Om\approx\Ob/f_{\rm gas}$.
+? The apparent gas fraction depends on the assumed distance as
++ $D_A^{3/2}$
+- $D_A$
+- $D_A^{-2}$
+- $D_A^{5/2}$
+> $D_A^{5/2}$ for the gas mass divided by $D_A$ for the total mass.
+? Why is the bullet cluster considered evidence for dark matter?
++ lensing mass and X-ray gas are spatially separated
+- it contains no galaxies
+- its gas is cold
+- it is the most distant cluster
+> The mass follows the collisionless galaxies, not the dominant baryonic component.
+? A sterile neutrino of mass 7 keV would produce a line at about
++ 3.5 keV
+- 7 keV
+- 14 keV
+- 1 keV
+> The photon takes half of the rest energy.
+? The shape of the local mass function helps to
++ break the degeneracy between $\Om$ and $\sigma_8$
+- measure the Hubble constant directly
+- determine neutrino chirality
+- remove the need for cluster masses
+> The normalisation alone fixes only a combination.
+? Why is a pure flux limit a poor description of eROSITA selection?
++ detection depends on photon counts, which depend on the spectrum too
+- eROSITA cannot measure flux
+- all clusters have the same flux
+- flux is independent of distance
+> Temperature changes the count rate at fixed flux.
+? At fixed mass, distant clusters are more X-ray luminous. The luminosity function therefore evolves
++ less than the mass function
+- more than the mass function
+- exactly as the mass function
+- in the opposite direction in all cases
+> The brightening partly cancels the decline in numbers.
+</quiz>
+<cards>
+Hydrostatic mass || $M(<r)=-\frac{k_{\rm B}Tr}{G\mu m_{\rm p}}\big(\frac{\d\ln\rho}{\d\ln r}+\frac{\d\ln T}{\d\ln r}\big)$
+Cluster mass budget || Dark matter dominates; gas 10–15 %; stars about 10 % of the gas mass
+$\Om$ from clusters || $\Om\approx\Ob/f_{\rm gas}\approx0.3$
+Gas-fraction distance scaling || $f_{\rm gas}\propto D_A^{3/2}$
+Sterile-neutrino line energy || $E=m_{\rm s}c^2/2$
+$Y_X$ || $M_{\rm gas}T_X$, a mass proxy
+Cluster bias || $P_{\rm cl}=b_{\rm l}^2P$
+eRASS1 catalogue || 12 247 clusters over 13 116 deg² (5259 used for cosmology)
+Selection function || Probability that a source is detected and included, as a function of its properties
+XRISM on 3.5 keV || No line in a 10-cluster stack, but the limit is still about 5× above the claim
+</cards>

@@ -1,0 +1,690 @@
+<chapter title="Theoretical background" pages="11–58">
+<div class="box roadmap"><p class="bt">What this chapter does</p>
+<p>It builds the formalism needed to read every later observation: how the Universe expands (Friedmann equations), what drives that expansion (equations of state), how distances depend on the cosmology, and how structure grows from tiny fluctuations into galaxy clusters. Two kinds of dark-energy test follow from it: <b>geometry</b> (distances, volumes) and <b>growth</b> (structure).</p>
+<ol class="flow"><li>Assumptions</li><li>Newtonian derivation</li><li>General relativity</li><li>Fluids and equations of state</li><li>Distances</li><li>Growth of structure</li><li>Counting collapsed objects</li></ol></div>
+<div class="box margin"><p class="bt">Margin comment (p. 11)</p><p>A brief introduction to the cosmological formalism, with emphasis on the role of dark energy. Later chapters test dark matter and dark energy observationally, so this chapter is the theoretical foundation.</p></div>
+<p><b>Reading suggested by the script:</b> Amendola &amp; Tsujikawa, <i>Dark Energy</i> (ch. 2); Dodelson, <i>Modern Cosmology</i> (ch. 1, 2, 7, 9); Heacox, <i>The Expanding Universe</i> (I, III, IV); Kolb &amp; Turner, <i>The Early Universe</i> (2, 3, 9); Liddle &amp; Lyth, <i>Cosmological Inflation and Large-Scale Structure</i> (2, 4, 11); Peacock, <i>Cosmological Physics</i> (3, 15, 17); Peebles, <i>The Large-Scale Structure of the Universe</i> (II); Serjeant, <i>Observational Cosmology</i> (1); Amendola et al., Living Reviews in Relativity (2013, 2016); Carroll, Living Reviews (2001) and Annual Review (1992).</p>
+
+<h2 id="s2-map">Chapter 2 mind map</h2>
+<p>Selecting an entry opens the place where it is explained. <b>Recall mode</b> hides the details for self-testing.</p>
+<mindmap>
+= The expanding Universe :: $H(z)$ fixes both the geometry and how fast structure can grow
+# Foundations @@ n2-1
+- Cosmological principle @@ n2-1
+- Newtonian shell model @@ n2-2-2
+- GR, metric, Einstein equation @@ n2-3-1
+# Dynamics @@ n2-3-4
+- Two Friedmann equations @@ n2-3-4
+- Scale factor and redshift @@ n2-3-3
+- $w=p/\rho c^2$ and dilution @@ n2-5
+# Cosmic fate @@ n2-6
+- Radiation, matter, Λ eras @@ n2-6
+- Density parameters, $E(z)$ @@ n2-7
+- Big Rip if $w<-1$ @@ n2-8
+# Geometry @@ n2-9-1
+- FLRW metric @@ n2-9-1
+- $D_C, D_A, D_L$ and volume @@ n2-9-3
+- Recession can exceed $c$ @@ n2-10
+# Linear growth @@ n2-11-2
+- Contrast δ and growth factor @@ n2-11-2
+- Need for dark matter @@ n2-11-2b
+- Power spectrum, $T(k)$ @@ n2-11-3
+# Collapsed objects @@ n2-11-4
+- Spherical collapse: 1.686, 178 @@ n2-11-4a
+- Press–Schechter mass function @@ n2-11-4b
+- $\sigma_8$, exponential sensitivity @@ n2-11-4b
+* Everything observable about the expansion is carried by the function $H(z)$.
+* Dark energy enters twice: it changes distances, and it slows the growth of structure.
+* Negative enough pressure, $w<-1/3$, gives acceleration.
+</mindmap>
+<flow title="How the argument runs">
+a: Cosmological principle plus general relativity @@ n2-1
+b*: FLRW metric and Friedmann equations @@ n2-3-4
+c: Equation of state of each component @@ n2-4
+d*: Expansion history E(z) @@ n2-7
+e: Geometric tests: distances and volumes @@ n2-9-3
+f: Growth tests: structure formation @@ n2-11-1
+g*: Measure w and the density parameters @@ n2-12
+a > b
+b > c
+c > d
+d > e
+d > f
+e > g
+f > g
+</flow>
+
+<h2 id="n2-1">2.1 Underlying assumptions of the standard model</h2>
+<ol>
+<li>The <mark>laws of physics are the same everywhere and at all times</mark>.</li>
+<li>The fundamental constants (speed of light $c$, Planck constant $h_{\rm P}$, Boltzmann constant $k_{\rm B}$, gravitational constant $G$) are <mark>constant in space and time</mark>.</li>
+<li><mark>General relativity is the correct theory of gravity.</mark></li>
+<li><b>Copernican principle:</b> we occupy no privileged position, and the volume probed by present observations represents the whole Universe.</li>
+<li><b>Cosmological principle:</b> on large scales there is a reference frame in which the Universe is <mark>homogeneous and isotropic</mark> (a privileged observer does not even exist).</li>
+<li>In that frame the constituents behave as <mark>perfect fluids</mark> (no viscosity).</li>
+<li><mark>Small-scale inhomogeneities do not affect the global expansion.</mark></li>
+</ol>
+<div class="box margin"><p class="bt">Margin comment (p. 11)</p><p>Copernican = we are not special. Cosmological = the Universe is homogeneous and isotropic, a stronger claim. Most extensions drop or modify one assumption: GR wrong → $f(R)$, MOND/TeVeS; constants vary; inhomogeneities matter → backreaction.</p></div>
+<p>Most serious extensions of the standard model replace one or more of these: <b>$f(R)$ gravity</b> or <b>MOND/TeVeS</b> instead of GR, varying fundamental constants, or <b>backreaction</b> (non-linear effects of small-scale inhomogeneities).</p>
+
+<h2 id="n2-2">2.2 A Newtonian model of the expanding Universe</h2>
+<p>An exact derivation needs general relativity. A Newtonian-like model nevertheless shows where the equations come from; §2.3 then explains what relativity changes.</p>
+
+<h3 id="n2-2-1">2.2.1 The most general classical potential</h3>
+<p>To come close to the relativistic result, a few ingredients absent from textbook Newtonian gravity are allowed for. Require field equations that are linear (superposition), an isotropic field around a spherical mass, and no derivatives beyond second order (which avoids the Ostrogradsky instability). The most general Lagrangian then contains, besides the usual gradient and source terms, a term linear in $\Phi$ (the constant $\Lambda$) and a term quadratic in $\Phi$ (a "graviton mass" $m$):</p>
+$$\mathcal{L}(\Phi,\pd_i\Phi)=\tfrac12\delta^{ij}\pd_i\Phi\,\pd_j\Phi+4\pi G\rho\,\Phi-\Lambda c^2\,\Phi+\frac{m^2c^2}{2\hbar^2}\Phi^2.\tag{2.1}$$
+<p>The Euler–Lagrange equation $\pd_i\big(\pd\mathcal L/\pd(\pd_i\Phi)\big)=\pd\mathcal L/\pd\Phi$ gives a modified Poisson equation:</p>
+$$@Modified Poisson equation@ \Big(\nabla^2-\frac{m^2c^2}{\hbar^2}\Big)\Phi=4\pi G\rho-\Lambda c^2.\tag{2.2}$$
+<ul>
+<li>The $m$ term acts like the mass of the exchanged boson in a <b>Yukawa potential</b>: if non-zero it adds an exponential cut-off and spoils the $1/r^2$ law. It would make gravity <em>weaker</em> at large distance, the opposite of what dark-matter observations ask for, so $m=0$ is assumed.</li>
+<li>The $\Lambda$ term acts like a <b>constant density</b> (energy, relativistically) filling all space, with dimension length⁻². It may be regarded as an energy of the vacuum, or of space itself. If $\Lambda$ is small enough, its existence cannot be ruled out.</li></ul>
+<p>A second route: ask for the most general force law that still obeys the <b>shell theorem</b> (Gurzadyan 1985). The result adds to Newton's law a term growing linearly with distance:</p>
+$$@★ Gravity with a cosmological constant@ g(r)=-\frac{GM}{r^2}+\frac{\Lambda c^2}{3}\,r.\tag{2.3}$$
+<div class="box check"><p class="bt">Check this in the script (eqs. 2.1–2.4): signs and factors of Λ</p><p>The script prints $+\Lambda c^2/2$ in (2.1)–(2.2) and $g=-GM/r^2-\Lambda c^2r/6$ in (2.3). Consistency with the script's own eqs. (2.7)–(2.8), where $H^2$ contains $+\Lambda c^2/3$, and with the weak-field limit of GR, requires $\nabla^2\Phi=4\pi G\rho-\Lambda c^2$ and $g=-GM/r^2+\Lambda c^2r/3$: a positive $\Lambda$ <b>repels</b>. The forms shown here are the corrected ones. Test: with $M=0$, a test particle obeys $\ddot r=\Lambda c^2r/3$, matching $\ddot a/a=\Lambda c^2/3$ of eq. (2.23).</p></div>
+<p>$\Lambda$ is the <b>cosmological constant</b>. Einstein introduced it to allow a static Universe and later reportedly called it his "biggest blunder". The script adds a nice historical remark: Einstein (1917) actually illustrated it through the $m$-type term of eq. (2.2), "perhaps the real blunder".</p>
+
+<h3 id="n2-2-2">2.2.2 Dynamics of the Universe ★</h3>
+<p>At time $t_0$ matter is spread evenly with density $\rho$. Seen by an observer, the galaxies on a sphere of radius $R$ recede with $\dot R=H_0R$. By the shell theorem the matter outside the sphere exerts no net force on a test galaxy of mass $m$ on the sphere, and the matter inside acts like a point mass $M=\tfrac{4\pi}{3}R^3\rho$ at the centre.</p>
+<fig name="shell">Newtonian expanding Universe: only the matter inside the sphere pulls on the test galaxy (compare Figure 2.1).</fig>
+<div class="box margin"><p class="bt">Margin comment (Fig. 2.1)</p><p>The particle moves like a projectile launched away from a body of mass $M$. The sign of the total energy decides the fate: positive, expansion forever; zero, the critical case; negative, eventual recollapse. Because the Universe is homogeneous every observer is equivalent, so the choice of centre is arbitrary.</p></div>
+<details class="deriv" open><summary>Step by step: the first Friedmann equation</summary>
+<p><b>Force.</b> From (2.3), for the test galaxy,</p>
+$$F=-\frac{GMm}{R^2}+\frac{\Lambda c^2}{3}mR=-\big(8\pi G\rho-2\Lambda c^2\big)\frac{mR}{6}.\tag{2.4}$$
+<p><b>Potential energy.</b> Integrate $F=-\d V/\d R$ <em>at fixed enclosed mass</em> $M$ (the same matter stays inside the shell):</p>
+$$V=-\frac{GMm}{R}-\frac{\Lambda c^2}{6}mR^2=-\big(8\pi G\rho+\Lambda c^2\big)\frac{mR^2}{6}.\tag{2.5}$$
+<p><b>Energy conservation:</b></p>
+$$U=\tfrac12m\dot R^2-\big(8\pi G\rho+\Lambda c^2\big)\frac{mR^2}{6}={\rm const}.\tag{2.6}$$
+<p>Divide by $mR^2/2$ and rearrange:</p>
+$$\Big(\frac{\dot R}{R}\Big)^2=\frac{2U}{mR^2}+\frac{8\pi G\rho+\Lambda c^2}{3}.\tag{2.7}$$
+<p>Define the <b>Hubble parameter</b> $H(t)=\dot R/R$ (today $H(t_0)=H_0$) and write the energy as $k=-2U/mc^2$:</p>
+$$@★ First Friedmann equation (Newtonian form)@ H^2(t)=\Big(\frac{\dot R}{R}\Big)^2=\frac{8\pi G}{3}\rho(t)+\frac{\Lambda c^2}{3}-\frac{kc^2}{R^2(t)}.\tag{2.8}$$</details>
+<details class="deriv" open><summary>Step by step: the fluid equation and the second Friedmann equation</summary>
+<p>Newton's second law alone misses the role of pressure, so pressure is introduced through the first law of thermodynamics for an adiabatic expansion, $\d(\rho c^2V)=-p\,\d V$ with $V\propto R^3$:</p>
+$$\frac{\d}{\d t}\big(\rho c^2R^3\big)=-p\frac{\d R^3}{\d t}\ \Rightarrow\ \dot\rho R^3+3\rho R^2\dot R=-\frac{3p}{c^2}R^2\dot R\ \Rightarrow\ \dot\rho=-3\frac{\dot R}{R}\Big(\rho+\frac{p}{c^2}\Big).\tag{2.9}$$
+<p>Now multiply (2.8) by $R^2$:</p>
+$$\dot R^2=\frac{8\pi G}{3}\rho R^2+\frac{\Lambda c^2}{3}R^2-kc^2.$$
+<p>Differentiate with respect to time (the constant drops out), then divide by $2R\dot R$:</p>
+$$\frac{\ddot R}{R}=\frac{8\pi G}{3}\rho+\frac{\Lambda c^2}{3}+\frac{4\pi G}{3}\dot\rho\frac{R}{\dot R}.\tag{2.10}$$
+<p>Insert $\dot\rho R/\dot R=-3(\rho+p/c^2)$ from (2.9):</p>
+$$@★ Second Friedmann (acceleration) equation@ \frac{\ddot R}{R}=-\frac{4\pi G}{3}\Big(\rho+\frac{3p}{c^2}\Big)+\frac{\Lambda c^2}{3}.\tag{2.11}$$</details>
+<p>Writing $F=m\ddot R$ directly would not give (2.11), because it ignores that in GR <b>pressure gravitates</b>. That is why the energy equation was derived first and pressure brought in somewhat artificially.</p>
+<h3 id="n2-2-3">What the equations mean</h3>
+<p>$\dot R$ is the expansion velocity and $\ddot R$ its acceleration. The <b>first</b> equation links the expansion rate to the content: an energy balance between the kinetic term (Hubble flow) and the potential term (density). Without $\Lambda$ and pressure, one density makes the total energy vanish, the <b>critical density</b>:</p>
+$$@★ Critical density@ \rho_{\rm c}(t_0)=\frac{3H_0^2}{8\pi G}.\tag{2.12}$$
+<ul><li>$\rho>\rho_{\rm c}$: bound; expansion slows, stops and reverses into collapse.</li>
+<li>$\rho<\rho_{\rm c}$: unbound; expansion forever.</li>
+<li>$\rho=\rho_{\rm c}$: expansion forever, with the rate tending to zero.</li></ul>
+<details class="hint"><summary>Added: how big is the critical density?</summary><p>With $H_0=70$ km s⁻¹ Mpc⁻¹ $=2.27\times10^{-18}$ s⁻¹: $\rho_{\rm c}=3H_0^2/8\pi G\approx9.2\times10^{-27}$ kg m⁻³, about five hydrogen atoms per cubic metre.</p></details>
+<p>The <b>second</b> equation predicts how the rate changes. Remarkably it depends on the <b>pressure</b> as well as the density: not only the amount of each constituent matters but also its <em>nature</em>. This is how a fluid such as dark energy can act differently, and even accelerate the expansion.</p>
+
+<h2 id="n2-3">2.3 General relativistic considerations</h2>
+<h3 id="n2-3-1">2.3.1 Notions of general relativity</h3>
+<p>When general relativity appeared, Newtonian gravity still explained all observations except the precession of Mercury's perihelion. The motivation was mainly to make gravity, an <mark>instantaneous action at a distance</mark>, compatible with <mark>special relativity</mark>. On the way it explained why gravitational and inertial mass are equal, through the <b>equivalence principle</b>, and wrote the laws in general reference frames, so that inertial and non-inertial frames obey the same equations. Inertial frames are simply those in which, given the mass distribution, some dynamical terms vanish locally.</p>
+<p><b>How?</b> A particle's mass does not affect its acceleration in a gravitational field, so gravity behaves like a pseudo-force in an accelerated frame. Einstein therefore explained gravity by <mark>local properties of spacetime</mark>: rigid spacetime becomes a <mark>curved manifold</mark>, and straight-line motion becomes motion along <b>geodesics</b>. The theory is written with tensors in differential geometry, which treats spaces of any shape that locally resemble ordinary space, with a tangent vector space at each point where calculus is possible.</p>
+<p>The central object is the <b>metric tensor</b>, which defines distances:</p>
+$$@Line element@ \d s^2=g_{\mu\nu}\,\d x^\mu\d x^\nu,\tag{2.13}$$
+<p>with summation over repeated upper and lower indices; $g_{\mu\nu}$ is symmetric and non-degenerate. In flat 3-space, $g_{ij}=\delta_{ij}$ in Cartesian coordinates and ${\rm diag}(1,r^2,r^2\sin^2\theta)$ in spherical ones. The metric of special relativity (Minkowski space) is</p>
+$$@Minkowski metric@ \d s^2=c^2\d t^2-\big(\d x^2+\d y^2+\d z^2\big).\tag{2.14}$$
+<p>The integral of $\d s$ is the <b>spacetime interval</b>, the same in every frame. The overall sign is a convention: with signature $(+,-,-,-)$ ("time-like", used throughout) intervals along pure time are real; $(-,+,+,+)$ is the "space-like" choice. The signature is preserved by coordinate transformations, and GR requires that at every point a frame exists in which spacetime is <em>locally</em> Minkowskian.</p>
+<p>Curvature is a complicated function of the metric and its derivatives: in full the rank-4 <b>Riemann tensor</b>, summarised by the <b>Ricci scalar</b> $R$. The field equation relates the metric, which plays the role of the gravitational field, to the energy content:</p>
+$$@★ Einstein field equation@ G_{\mu\nu}+\Lambda g_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu},\tag{2.15}$$
+<p>with $G_{\mu\nu}$ the Einstein tensor (built from curvature), $T_{\mu\nu}$ the <b>stress–energy tensor</b> and $\Lambda$ the cosmological constant. Because $T_{\mu\nu}$ contains stresses, pressure gravitates. As before, $\Lambda$ is a freedom of the least-action formulation whose value, zero or not, must be measured.</p>
+<p>All tensors are symmetric, so (2.15) is <b>10 independent coupled differential equations</b>. They are tractable only with symmetry. Homogeneity and isotropy lead to the <b>Friedmann–Lemaître–Robertson–Walker (FLRW)</b> metric, which turns (2.15) into the Friedmann equations: the first from the time–time component, the second from the space–space ones (which is why only it contains pressure). The parameter $k$ now measures the <b>curvature of space</b>: the first equation states how the energy content curves space.</p>
+<div class="tscroll"><table class="plain"><thead><tr><th>Sign of $k$</th><th>Geometry</th><th>Sign of $\Ok$</th></tr></thead><tbody>
+<tr><td>$k>0$</td><td>closed (spherical)</td><td>negative</td></tr>
+<tr><td>$k=0$</td><td>flat</td><td>zero</td></tr>
+<tr><td>$k<0$</td><td>open (hyperbolic)</td><td>positive</td></tr></tbody></table></div>
+<div class="box check"><p class="bt">Check this in the script (p. 17): order of the signs of k</p><p>The text says that $k=\{<0,\,0,\,>0\}$ correspond to closed, flat and open space. It is the reverse, as eqs. (2.75)–(2.77) of the script itself show: $k>0$ gives the sine, that is a closed sphere.</p></div>
+
+<h3 id="n2-3-2">2.3.2 Comoving coordinates</h3>
+<p>The scale factor $R(t)$ describes the "size" of the Universe. It has the dimension of length, but its normalisation is ambiguous (it depends on which shell is followed). Since expansion proceeds alike everywhere, a <mark>dimensionless normalised scale factor</mark> removes the ambiguity:</p>
+$$@★ Normalised scale factor@ a(t)\equiv\frac{R(t)}{R(t_0)},\tag{2.16}$$
+$$a(t_0)=1.\tag{2.17}$$
+<p>In GR, $a(t)$ does not describe objects moving through space but the way the <b>distances between them are defined</b> as time goes on. This is why a faster-than-light expansion rate violates neither the speed limit $c$ nor causality. Because $a(t)$ increases monotonically, it can also serve as a clock for a given model. Removing the expansion defines <b>comoving coordinates</b>:</p>
+$$@Comoving coordinates@ x^\mu_{\rm com}=\frac{x^\mu}{a(t)}\quad(\text{spatial components}).\tag{2.18}$$
+<p>Today comoving and ordinary coordinates coincide, and galaxies that merely follow the Hubble flow (no <b>peculiar velocity</b>) keep fixed comoving positions.</p>
+<fig name="comoving">The same galaxies in proper and comoving coordinates (compare Figure 2.2).</fig>
+
+<h3 id="n2-3-3">2.3.3 The redshift ★</h3>
+<p>The redshift compares the observed wavelength $\lambda_0$ with the emitted one $\lambda_1$:</p>
+$$@★ Redshift@ z\equiv\frac{\lambda_0-\lambda_1}{\lambda_1}.\tag{2.19}$$
+<p>Wavelengths stretch with the scale factor between emission at $t_1$ and detection at $t_0$: $\lambda_1/\lambda_0=R(t_1)/R(t_0)$.</p>
+$$z=\frac{\lambda_0-\lambda_0R(t_1)/R(t_0)}{\lambda_0R(t_1)/R(t_0)}=\frac{R(t_0)}{R(t_1)}-1=\frac1a-1,\tag{2.20}$$
+$$@★ Redshift and scale factor@ 1+z=a^{-1}.\tag{2.21}$$
+<details class="hint"><summary>Added: why wavelengths stretch with a</summary><p>Light follows $\d s=0$, so along a radial ray $c\,\d t/a(t)=\d\chi$. Two successive crests travel the same comoving distance $\chi$, one leaving at $t_1$, the next at $t_1+\lambda_1/c$. Subtracting the two integrals of $c\,\d t/a$ leaves $\lambda_1/a(t_1)=\lambda_0/a(t_0)$.</p></details>
+<p>With $c=\nu\lambda$, also $1+z=\nu_1/\nu_0$. The cosmological redshift is a property of the changing metric, <b>not a Doppler effect</b>; any peculiar velocity adds a Doppler shift on top.</p>
+
+<h3 id="n2-3-4">2.3.4 Friedmann equations and dark energy ★★</h3>
+<p>With $a(t)$ the two equations read:</p>
+$$@★ First Friedmann equation@ \Big(\frac{\dot a}{a}\Big)^2=\frac{8\pi G}{3}\rho+\frac{\Lambda c^2}{3}-\frac{kc^2}{a^2},\tag{2.22}$$
+$$@★ Second Friedmann equation@ \frac{\ddot a}{a}=-\frac{4\pi G}{3}\Big(\rho+\frac{3p}{c^2}\Big)+\frac{\Lambda c^2}{3}.\tag{2.23}$$
+<p>(With $a$ dimensionless, $k$ carries length⁻².) Observations strongly suggest $\ddot a(t_0)>0$. Equation (2.23) then requires one of:</p>
+<ol><li>$\Lambda>0$, dominating the other terms today; or</li>
+<li>a dominant particle or field with <b>negative pressure</b>, $p<-\rho c^2/3$; or</li>
+<li>a failure of the assumptions, e.g. general relativity or isotropy.</li></ol>
+<p>The Dark Energy Task Force report stresses that any of the three would require a fundamental revision of physics. Also assumed negligible: backreaction, small-scale inhomogeneity, and the slower clocks of observers sitting inside galaxies (some authors dispute this: Leith et al. 2008, Mattsson 2007, Wiltshire 2008, Buchert 2000, 2008).</p>
+
+<h2 id="n2-4">2.4 Equations of state ★</h2>
+<p>Here dark energy is described phenomenologically, as one more energy component, leaving the equations unchanged. Each component's pressure is written through its <b>equation-of-state parameter</b></p>
+$$@★ Equation-of-state parameter@ w=\frac{p}{\rho c^2}.\tag{2.24}$$
+<h4>Matter</h4>
+<p>Even very high-pressure gas is negligible here. At the centre of the Sun $p_{\rm c}\sim10^{17}$ g cm⁻¹ s⁻² (2.25), while $\rho_{\rm c}c^2\sim10^2\times10^{21}=10^{23}$ g cm⁻¹ s⁻² (2.26), so</p>
+$$\frac{p_{\rm c}}{\rho_{\rm c}c^2}\sim10^{-6},\tag{2.27}$$
+$$w_{\rm bary}=\frac{p_{\rm bary}}{\rho_{\rm bary}c^2}\simeq0.\tag{2.28}$$
+<p>More generally both baryons and <b>cold</b> dark matter are non-relativistic:</p>
+$$\frac{p_{\rm m}}{\rho_{\rm m}c^2}\sim\frac{v^2}{c^2}\ll1,\tag{2.29}$$
+$$@Matter@ w_{\rm m}=0.\tag{2.30}$$
+<h4>Radiation</h4>
+<p>Photons and ultra-relativistic particles (relativistic neutrinos) have</p>
+$$@Radiation@ w_{\rm r}=\tfrac13.\tag{2.31}$$
+<h4>Vacuum energy</h4>
+<p>Picture a cylinder of vacuum of constant energy density $\rho_{\rm vac}c^2$ and pull the piston out by $\d V$. The energy</p>
+$$E_{\rm vac}=\rho_{\rm vac}c^2V\tag{2.32}$$
+<p>must grow by $\rho_{\rm vac}c^2\d V$, which has to be supplied as $p\,\d V$ work: $p_{\rm vac}\d V+\rho_{\rm vac}c^2\d V=0$, hence</p>
+$$p_{\rm vac}=-\rho_{\rm vac}c^2,\tag{2.33}$$
+$$@★ Vacuum energy@ w_{\rm vac}=-1<-\tfrac13.\tag{2.34}$$
+<fig name="piston">Pulling a piston against vacuum energy: the energy grows with volume, so the pressure must be negative.</fig>
+<p>By (2.23), acceleration needs $w<-1/3$. Vacuum energy therefore works. Sufficiently negative pressure means repulsion; since the density stays constant while space grows, energy appears "from nothing", and ever faster as the expansion speeds up. Whether the acceleration really comes from a cosmological constant is unknown; it could be another particle or field, so the dark-energy parameter</p>
+$$w_{\rm DE}=\;?\;<-\tfrac13\tag{2.35}$$
+<p>must be <b>measured</b>.</p>
+
+<h2 id="n2-5">2.5 Density evolution ★</h2>
+<p>Equation (2.9), which stays valid in GR, reads</p>
+$$@★ Fluid equation@ \dot\rho=-3H\Big(\rho+\frac{p}{c^2}\Big),\tag{2.36}$$
+<p>for each component separately (no interaction beyond gravity assumed: no "interacting dark energy"). Divide by $\rho$ and use $w$ and $H=\dot a/a$:</p>
+$$\frac{\dot\rho}{\rho}=-3(1+w)\frac{\dot a}{a},\tag{2.37}$$
+$$\frac{\d\ln\rho}{\d\ln a}=-3\,[1+w(a)].\tag{2.38}$$
+<p>For constant $w$, integrating from today ($a=1$) gives</p>
+$$@★ Density of a component@ \rho(a)=\rho_0\,a^{-3(1+w)}.\tag{2.39}$$
+<p>The equation of state fixes the whole history:</p>
+$$\rho_{\rm r}=\rho_{\rm r,0}a^{-4}=\rho_{\rm r,0}(1+z)^4,\tag{2.40}$$
+$$\rho_{\rm m}=\rho_{\rm m,0}a^{-3}=\rho_{\rm m,0}(1+z)^3,\tag{2.41}$$
+$$\rho_{\rm vac}=\rho_{\rm vac,0},\tag{2.42}$$
+$$\rho_{\rm DE}=\rho_{\rm DE,0}\,a^{-3(1+w_{\rm DE})}=\rho_{\rm DE,0}(1+z)^{3(1+w_{\rm DE})}.\tag{2.43}$$
+<p>(Matter dilutes with volume; radiation loses one more power because each photon is redshifted.)</p>
+<fig name="densities">Energy densities against scale factor, in units of today's critical density (compare Figure 2.3).</fig>
+<widget name="densities">Change $w_0$ and $w_a$ and see when dark energy takes over, and what a phantom component does.</widget>
+<p>So radiation dominated first, then matter, and now dark energy, causing acceleration. Dark energy takes over only recently, around $a\approx0.7$ ($z\approx0.4$). This is called the <b>coincidence problem</b>: why should matter and dark energy be comparable just now? The script argues that it is largely a false problem: the densities are not exactly equal today, and $a\approx0.7$ was already some two thirds of the cosmic age. (Its footnote jokes that any number of coincidences can be found: the lookback time to $z=0.4$, 4.28 Gyr, equals the age of the oldest claimed evidence for life on Earth, Dodd et al. 2017.)</p>
+<p>More instructive: models with different constant $w_{\rm DE}$ are very close near $a\approx1$. The equation of state can only be measured by comparing today with the past, at $a<0.7$ and preferably as early as possible. And for $w_{\rm DE}<-1$ the dark-energy density <b>increases</b> as the Universe expands.</p>
+
+<h3 id="n2-5-2">Evolving dark energy</h3>
+<p>If $w$ depends on time, integrate (2.38):</p>
+$$@Density for w(a)@ \rho_{\rm DE}=\rho_{\rm DE,0}\exp\Big(-3\int_1^a\frac{1+w(a')}{a'}\d a'\Big)=\rho_{\rm DE,0}\exp\Big(3\int_0^z[1+w(z')]\,\d\ln(1+z')\Big).\tag{2.44}$$
+<p>Commonly used forms (Maor et al. 2001; Weller &amp; Albrecht 2001; Corasaniti &amp; Copeland 2003; Linder 2003, 2007; Davis et al. 2007; Allen et al. 2008):</p>
+<p><b>Constant:</b></p>
+$$\rho_{\rm DE}=\rho_{\rm DE,0}\,a^{-3(1+w_{\rm DE})}=\rho_{\rm DE,0}(1+z)^{3(1+w_{\rm DE})}.\tag{2.45}$$
+<p><b>Linear in redshift</b>, $w=w_0+w'z$:</p>
+$$\rho_{\rm DE}=\rho_{\rm DE,0}(1+z)^{3(1+w_0-w')}e^{3w'z}.\tag{2.46}$$
+<p><b>CPL form</b>, $w=w_0+w_a\,z/(1+z)=w_0+w_a(1-a)$:</p>
+$$@★ CPL dark energy density@ \rho_{\rm DE}=\rho_{\rm DE,0}\,a^{-3(1+w_0+w_a)}e^{-3w_a(1-a)}.\tag{2.47}$$
+<p><b>Transition form</b>, $w=\dfrac{w_{\rm et}z+w_0z_{\rm t}}{z+z_{\rm t}}=\dfrac{w_{\rm et}(1-a)a_{\rm t}+w_0(1-a_{\rm t})a}{a(1-2a_{\rm t})+a_{\rm t}}$:</p>
+$$\rho_{\rm DE}=\rho_{\rm DE,0}\,a^{-3(1+w_{\rm et})}e^{-3(w_{\rm et}-w_0)g(a;a_{\rm t})},\tag{2.48}$$
+$$g(a;a_{\rm t})=\frac{1-a_{\rm t}}{1-2a_{\rm t}}\ln\Big(\frac{1-a_{\rm t}}{a(1-2a_{\rm t})+a_{\rm t}}\Big).\tag{2.49}$$
+<details class="deriv"><summary>Added, step by step: deriving the CPL density (2.47)</summary>
+<p>Insert $1+w(a)=1+w_0+w_a-w_aa$ into (2.38):</p>
+$$\ln\frac{\rho_{\rm DE}}{\rho_{\rm DE,0}}=-3\int_1^a\Big(\frac{1+w_0+w_a}{a'}-w_a\Big)\d a'=-3(1+w_0+w_a)\ln a+3w_a(a-1),$$
+<p>and exponentiate. Since $3w_a(a-1)=-3w_a(1-a)$, this is (2.47).</p></details>
+<fig name="wofz">The parametrisations of $w(z)$ for the values quoted under Figure 2.4.</fig>
+<div class="box check no-flag"><p class="bt">Typo to check (caption of Fig. 2.4)</p><p>The transition-form example is printed as a product, $(-0.6z\times(-1)\times0.6)/(z+0.6)$. The plotted curve and eq. (2.48) require a <b>sum</b>: $w=[-0.6z+(-1)\times0.6]/(z+0.6)$.</p></div>
+<p>A constant $w=-0.8$ and the evolving model $w=-1+0.5z/(1+z)$ give densities differing by only about 10–20 % over the redshift range covered by galaxy-based data. <b>Studying the evolution of $w$ is extremely hard</b>, the more so as the right functional form is unknown and different forms can look alike. Which to choose?</p>
+<ul><li>$w_0+w'z$ diverges at high redshift, which is incompatible with the CMB.</li>
+<li>The transition form and CPL avoid this (CPL is the special case $z_{\rm t}=1$, $w_a=w_{\rm et}-w_0$).</li>
+<li>Because evolution is so weakly constrained, most work uses CPL, with only one extra parameter.</li>
+<li>Any assumed form may fail to describe some classes of models and mislead; non-parametric methods and direct tests of theoretical predictions are also useful.</li></ul>
+
+<h2 id="n2-6">2.6 Size evolution</h2>
+<p>("Size" is used loosely: an open or flat Universe may be infinite, but $a$ is proportional to the physical separation of comoving points.) Assume $k=\Lambda=0$ and $w=$ const. Then (2.22),</p>
+$$\frac{\dot a^2}{a^2}=\frac{8\pi G}{3}\rho+\frac{\Lambda c^2}{3}-\frac{kc^2}{a^2},\tag{2.50}$$
+<p>reduces to</p>
+$$\frac{\dot a^2}{a^2}\propto\rho,\tag{2.51}$$
+$$\frac{\d a}{\d t}\propto\rho^{1/2}a,\tag{2.52}$$
+<p>and with $\rho\propto a^{-3(1+w)}$,</p>
+$$\frac{\d a}{\d t}\propto a^{-\frac32(1+w)}a=a^{1-\frac32(1+w)}.\tag{2.53}$$
+<p>Solving,</p>
+$$@★ Expansion for constant w@ a\propto\begin{cases}(A+Bt)^{\frac{2}{3(1+w)}}\sim t^{\frac{2}{3(1+w)}}&w>-1,\\[2pt]e^{Ht}\sim e^{t}&w=-1,\end{cases}\tag{2.54}$$
+<p>with integration constants $A,B$ and the approximation valid for large $t$. (A power-law ansatz gives the first line; for $w=-1$ the equation is $\d a/\d t\propto a$.) The case $w<-1$ is subtler and treated in <a href="#n2-8">§2.8</a>.</p>
+$$@Radiation era@ \frac{\d a}{\d t}\propto a^{-1}\ \Rightarrow\ a\propto t^{1/2},\tag{2.55}$$
+$$@Matter era@ \frac{\d a}{\d t}\propto a^{-1/2}\ \Rightarrow\ a\propto t^{2/3}.\tag{2.56}$$
+<p>In the radiation and matter eras the Universe grows ever more slowly. A final era with $w=-1$ grows exponentially, velocity included.</p>
+<fig name="eras">The three eras of a flat Universe with $w=-1$, log–log (compare Figure 2.5). The marker shows today.</fig>
+<div class="box margin"><p class="bt">Handwritten labels on Fig. 2.5 (p. 26)</p><p>The eras are labelled by hand: Big Bang, R (radiation), M (matter), then dark energy; with the note "Backscatter?". We appear to live at a special moment, another view of the coincidence problem.</p></div>
+
+<h2 id="n2-7">2.7 Normalised density parameters ★</h2>
+<p>The Friedmann–Lemaître equation</p>
+$$\frac{\dot a^2}{a^2}\equiv H^2(t)=\frac{8\pi G}{3}\rho(t)+\frac{\Lambda c^2}{3}-\frac{kc^2}{a^2}\tag{2.57}$$
+<p>is more convenient with each term divided by $H_0^2$. Here $\rho=\sum_i\rho_i$; $\Lambda$ is kept explicit instead of writing $\rho_\Lambda=\Lambda c^2/8\pi G$. With $\rho_{\rm crit,0}=3H_0^2/8\pi G$:</p>
+$$@★ Density parameters@ \Omega_{\rm r}\equiv\frac{\rho_{\rm r,0}}{\rho_{\rm crit,0}},\ \Ob\equiv\frac{\rho_{\rm b,0}}{\rho_{\rm crit,0}},\ \Om\equiv\frac{\rho_{\rm m,0}}{\rho_{\rm crit,0}},\ \ODE\equiv\frac{\rho_{\rm DE,0}}{\rho_{\rm crit,0}},\ \OL\equiv\frac{\Lambda c^2}{3H_0^2},\ \Ok\equiv\frac{-kc^2}{H_0^2}.\tag{2.58}$$
+<div class="box check"><p class="bt">Check this in the script (§2.7): critical density upside down</p><p>The sentence before (2.58) writes $\rho_{\rm crit,0}=8\pi G/3H_0^2$. The correct expression, eq. (2.12), is $3H_0^2/8\pi G$.</p></div>
+<p>Without a redshift argument, each $\Omega$ means its <b>present</b> value. The parameters themselves evolve, since $\rho_{\rm crit}(z)=3H^2(z)/8\pi G$: for example $\Om(z)=\Om(1+z)^3/E^2(z)$ and $\OL(z)=\Lambda c^2/3H^2(z)$.</p>
+<p>Using the density laws of §2.5, (2.57) becomes</p>
+$$H^2(a)=H_0^2\Big[\Omega_{\rm r}a^{-4}+\Om a^{-3}+\Ok a^{-2}+\ODE e^{-3\int_1^a\frac{1+w(a')}{a'}\d a'}+\OL\Big],\tag{2.59}$$
+<p>or</p>
+$$H^2(z)=H_0^2E^2(z),\tag{2.60}$$
+$$@★ Expansion function E(z)@ E^2(z)\equiv\Omega_{\rm r}(1+z)^4+\Om(1+z)^3+\Ok(1+z)^2+\ODE e^{3\int_0^z[1+w(z')]\d\ln(1+z')}+\OL.\tag{2.61}$$
+<p>Both $\ODE$ and $\OL$ are kept simply to show that both could exist; no data so far require more than one of them. For constant $w$ and $\OL=0$:</p>
+$$E^2(z)=\Omega_{\rm r}(1+z)^4+\Om(1+z)^3+\Ok(1+z)^2+\ODE(1+z)^{3(1+w_{\rm DE})}.\tag{2.62}$$
+<p>Setting $a=1$, where $H=H_0$:</p>
+$$@★ Closure relation@ \Omega_{\rm r}+\Om+\Ok+\ODE+\OL=1,\qquad\Omega_0\equiv1-\Ok.\tag{2.63}$$
+<p>For a flat Universe with negligible radiation and no separate $\Lambda$:</p>
+$$\Om+\ODE\approx\Omega_0=1.\tag{2.64}$$
+<p>The overall scale is set by the dimensionless Hubble constant</p>
+$$@Little h@ h=\frac{H_0}{100\ {\rm km\,s^{-1}\,Mpc^{-1}}}.\tag{2.65}$$
+<widget name="expansion">Choose the content of a universe and integrate its Friedmann equation: age, acceleration and fate.</widget>
+
+<h2 id="n2-8">2.8 Big Rip</h2>
+<p>Take constant $w_{\rm DE}<-1$ and late times: radiation, matter and eventually curvature ($\propto a^{-2}$) become negligible, so (with $\OL=0$)</p>
+$$\frac{\dot a^2}{a^2}\approx H_0^2\,\ODE\,a^{-3(1+w_{\rm DE})},\tag{2.66}$$
+$$\frac{\d a}{\d t}\approx H_0\,\ODE^{1/2}\,a^{1-\frac32(1+w_{\rm DE})}.\tag{2.67}$$
+<details class="deriv" open><summary>Step by step: the time left until the singularity</summary>
+<p>Write $1+w_{\rm DE}=-|1+w_{\rm DE}|$ and separate variables:</p>
+$$H_0^{-1}\ODE^{-1/2}\int_1^a a'^{-1-\frac32|1+w_{\rm DE}|}\d a'\approx\int_{t_0}^t\d t'.\tag{2.68}$$
+<p>The left side is $\dfrac{2}{3|1+w|H_0\sqrt{\ODE}}\Big(1-a^{-\frac32|1+w|}\Big)$. It stays finite as $a\to\infty$, so an infinite size is reached after a finite time:</p>
+$$@★ Time to the Big Rip@ t_{\rm end}\equiv t_{\rm rip}-t_0\approx\frac{2}{3\,|1+w_{\rm DE}|\,H_0\,\ODE^{1/2}}.\tag{2.69}$$</details>
+<p>Why does this happen? The power-law solution (2.54) still holds, but its exponent $2/3(1+w)$ is now negative. For $a$ to increase, $B$ must be negative, so the solution exists only for $t<A/|B|$, where $a$ diverges. The repulsive density grows as the Universe expands, $\rho_{\rm DE}\propto a^{3|1+w_{\rm DE}|}$, and space is torn apart in a singularity. (Whether bound objects are really torn apart is more debatable, since Friedmann's equations assume homogeneity and do not apply close to a strong over-density.)</p>
+<div class="tscroll"><table class="plain"><thead><tr><th>Time</th><th>Event ($w_{\rm DE}=-3/2$, after Caldwell et al. 2003)</th></tr></thead><tbody>
+<tr><td>$\sim10^{-43}$ s</td><td>Planck era</td></tr><tr><td>$\sim10^{-36}$ s</td><td>inflation</td></tr><tr><td>first three minutes</td><td>light elements form</td></tr>
+<tr><td>$\sim10^5$ yr</td><td>atoms form</td></tr><tr><td>$\sim1$ Gyr</td><td>first galaxies</td></tr><tr><td>$\sim15$ Gyr</td><td>today</td></tr>
+<tr><td>$t_{\rm rip}-1$ Gyr</td><td>galaxy clusters erased</td></tr><tr><td>$t_{\rm rip}-60$ Myr</td><td>Milky Way destroyed</td></tr><tr><td>$t_{\rm rip}-3$ months</td><td>Solar System unbound</td></tr>
+<tr><td>$t_{\rm rip}-30$ min</td><td>Earth explodes</td></tr><tr><td>$t_{\rm rip}-10^{-19}$ s</td><td>atoms dissociate</td></tr><tr><td>$t_{\rm rip}\approx35$ Gyr</td><td>Big Rip</td></tr></tbody></table></div>
+<widget name="bigrip">Evaluate eq. (2.69) for any phantom equation of state.</widget>
+<p>Figure 2.6 of the script combines cluster abundance, supernovae, the position of the first CMB peak and quasar lensing in the $w$–$\Om$ plane and overlays the remaining time before a rip. Phantom energy ($w<-1$) was <b>not</b> ruled out, although there are theoretical arguments against it (it would permit wormholes and time machines).</p>
+<div class="box tip"><p class="bt">Predicting the future is risky</p><ul><li>Earlier in cosmic history dark energy would have been undetectable; other surprises may be hidden today.</li><li>$w(z)$ may cross into the phantom regime temporarily without a rip.</li><li>In "Little Rip" models, $w<-1$ always but approaches $-1$ fast enough that structures are torn apart without a singularity at finite time.</li><li>A new phase transition (like the end of inflation) could change everything.</li></ul></div>
+
+<h2 id="n2-9">2.9 Distances and volumes</h2>
+<h3 id="n2-9-1">2.9.1 The Friedmann–Lemaître–Robertson–Walker metric ★</h3>
+<p>Distances in GR need a metric. Choose a time coordinate $t$ and three space coordinates $x^\alpha$:</p>
+$$\d s^2=g_{00}\,\d t^2+2g_{0\alpha}\,\d t\,\d x^\alpha-\Sigma_{\alpha\beta}\,\d x^\alpha\d x^\beta.\tag{2.70}$$
+<ul><li><b>Isotropy</b> makes space hypersurfaces orthogonal to time (otherwise the tilt would single out a direction): $g_{0\alpha}=0$.</li>
+<li>Space can depend on time only through one common scale factor.</li>
+<li>For observers at rest in this frame proper time is $t$, so $g_{00}=c^2$.</li></ul>
+$$\d s^2=c^2\d t^2-a^2(t)\,\sigma_{\alpha\beta}(x)\,\d x^\alpha\d x^\beta.\tag{2.71}$$
+<p>Isotropy allows a split into radial and angular parts,</p>
+$$\d l^2=a^2(t)\big[f_r(r^2)\,\d r^2+f_\omega(r^2)\,\d\omega^2\big],\tag{2.72}$$
+<p>and homogeneity forces constant curvature:</p>
+$$\d l^2=a^2(t)\Big[\frac{\d r^2}{1-kr^2}+r^2\big(\d\theta^2+\sin^2\theta\,\d\phi^2\big)\Big].\tag{2.73}$$
+$$@★ FLRW metric@ \d s^2=c^2\d t^2-a^2(t)\Big[\frac{\d r^2}{1-kr^2}+r^2\big(\d\theta^2+\sin^2\theta\,\d\phi^2\big)\Big].\tag{2.74}$$
+<p>A rigorous derivation of the Friedmann equations inserts this metric and the stress–energy tensor of homogeneous fluids into Einstein's equation. For $k\neq0$ the curvature radius is $R_k=1/\sqrt{|k|}$. There is a degeneracy between the normalisation of $a$ and of $r$; it is fixed by taking $a$ dimensionless with $a(t_0)=1$, so $r$ carries the length and $a$ is the same scale factor as in Friedmann's equations.</p>
+
+<h3 id="n2-9-2">2.9.2 The meaning of the FLRW coordinates</h3>
+<p>Other parametrisations are equally valid. The actual radial distance at fixed time is obtained by integrating (2.74):</p>
+$$d_{0\to r}=a(t)\int_0^r\frac{\d l}{\sqrt{1-kl^2}}=a(t)\,\chi(r),$$
+$$\chi(r)=\begin{cases}R_k\sin^{-1}(r/R_k)&k>0,\\ r&k=0,\\ R_k\sinh^{-1}(r/R_k)&k<0.\end{cases}\tag{2.75}$$
+<p>So $r$ is not the radial distance; $\chi$ is the comoving radial coordinate. In terms of $\chi$:</p>
+$$@FLRW in comoving radial distance@ \d s^2=c^2\d t^2-a^2(t)\big[\d\chi^2+f_k^2(\chi)\big(\d\theta^2+\sin^2\theta\,\d\phi^2\big)\big],\tag{2.76}$$
+$$@★ Curvature function f_k@ f_k(\chi)=\begin{cases}R_k\sin(\chi/R_k)&k>0,\\ \chi&k=0,\\ R_k\sinh(\chi/R_k)&k<0.\end{cases}\tag{2.77}$$
+<p>To picture it, take a slice of constant $\phi$ (angles can be rotated into each other) at fixed time:</p>
+$$\d l^2=a^2(t)\times\begin{cases}R_k^2\big[\d(\chi/R_k)^2+\sin^2(\chi/R_k)\,\d\theta^2\big]&k>0,\\ \d\chi^2+\chi^2\d\theta^2&k=0,\\ R_k^2\big[\d(\chi/R_k)^2+\sinh^2(\chi/R_k)\,\d\theta^2\big]&k<0.\end{cases}\tag{2.78}$$
+<p>$k=0$ is flat space scaled by $a$. $k>0$ is the surface of a sphere of radius $aR_k$ described by the angles $(\chi/R_k,\theta)$ (taking $\theta$ over the full circle so that a slice covers the whole sphere). The coordinate $r$ is then the distance from the polar axis: it describes only half the sphere, and the metric (2.74) diverges at the equator, $r=R_k$ (the script writes "$r=k$"), where moving along $\chi$ no longer changes $r$.</p>
+<fig name="sphere">A constant-φ slice of a closed universe: arc length χ, abstract coordinate r, and the shrinking sphere of earlier times (compare Figure 2.7).</fig>
+<p>This exact correspondence with a 3-sphere explains the word "closed". In non-flat models $R_k=2997.925/(h\sqrt{|\Ok|})$ Mpc. The closed 3-sphere has volume $2\pi^2R_k^3$, which, given observational limits on $\Ok$, exceeds $10^{13}$ Mpc³ for a simply connected, boundless topology.</p>
+
+<h3 id="n2-9-3">2.9.3 Physically relevant distances ★★</h3>
+<p><b>Light-travel distance</b> (how far the photons travelled, tied to the lookback time):</p>
+$$@Light-travel distance@ D_{\rm light}(z)=\int_t^{t_0}c\,\d t'=c\int_a^1\frac{\d a'}{a'H(a')}=c\int_0^z\frac{\d z'}{(1+z')H(z')}.\tag{2.79}$$
+<p>It says nothing about where the source is, since space expanded during the journey. Dividing out the scale factor gives the <b>radial comoving distance</b>:</p>
+$$@★ Comoving distance@ D_C(z)=\int_t^{t_0}\frac{c\,\d t'}{a(t')}=\frac{c}{H_0}\int_0^z\frac{\d z'}{E(z')}.\tag{2.80}$$
+<p>It equals $\chi$, because light has $\d s=0$, i.e. $c\,\d t=a\,\d\chi$. It depends on the whole Hubble flow, hence directly on the density parameters and $w$: this links object positions to cosmology. The <b>proper distance</b> at any time follows:</p>
+$$@Proper distance@ D_p(z,t)=a(t)\,\frac{c}{H_0}\int_0^z\frac{\d z'}{E(z')}.\tag{2.81}$$
+<details class="hint"><summary>Added: the change of variable from t to z</summary><p>$H=\dot a/a$ gives $\d t=\d a/(aH)$. With $a=1/(1+z)$, $\d a=-\d z/(1+z)^2$, so $\d t=-\d z/[(1+z)H]$. Dividing by $a$ removes the factor $(1+z)$, which is why (2.80) has none while (2.79) keeps it.</p></details>
+<p>$D_C$ and $D_p$ picture the Universe in a given model but <b>cannot be observed</b>, so they cannot constrain it. Two distances can be observed.</p>
+<h4>Angular diameter distance</h4>
+<p>It links the angle $\theta$ on the sky to the physical (proper) size $L$ of the source:</p>
+$$@★ Definition of angular diameter distance@ D_A(z)\equiv\frac{L}{\theta}.\tag{2.82}$$
+<p>From the angular part of the metric, a transverse comoving size is $\d L_{\rm com}=f_k(\chi)\,\d\theta$ with $\chi=D_C$. This defines the <b>transverse comoving distance</b> (also "proper motion distance"):</p>
+$$@★ Transverse comoving distance@ D_M=f_k(D_C).\tag{2.83}$$
+<p>One wants the size the object had when the light left, so the scale factor of that epoch is put back:</p>
+$$@★ Angular diameter distance@ D_A(z)=\frac{1}{1+z}\,f_k\Big[\frac{c}{H_0}\int_0^z\frac{\d z'}{E(z')}\Big].\tag{2.84}$$
+<fig name="curvature">Curvature bends neighbouring light rays, so a given size subtends a different angle (compare Figure 2.8).</fig>
+<p>On the sphere of Figure 2.9, rays at constant opening angle $\theta$ are separated by $r\theta$ with $r=f_k(\chi)$. Angles are preserved by expansion, so the whole path can be reconstructed on today's sphere; $D_M$ relates the angle to the object's size stretched to today, and the factor $a$ brings it back to emission.</p>
+<h4>Luminosity distance</h4>
+<p>It connects flux to intrinsic luminosity through the usual dilution over a sphere:</p>
+$$@★ Definition of luminosity distance@ F=\frac{L}{4\pi D_L^2}.\tag{2.85}$$
+<p>It is not $D_A$. Three effects of expansion act:</p>
+<ol><li>The light spreads over a sphere whose radius <em>today</em> is $D_M=(1+z)D_A$, so relative to $D_A$ the collecting area appears stretched by $(1+z)^2$.</li>
+<li>Each photon is redshifted and loses a factor $1+z$ in energy.</li>
+<li>Photons arrive at a rate reduced by another factor $1+z$ (time dilation).</li></ol>
+<details class="deriv" open><summary>Added, step by step: assembling the factors</summary>
+<p>A source emits $L=\Delta E_{\rm em}/\Delta t_{\rm em}$. At reception the energy is $\Delta E_{\rm em}/(1+z)$, spread over a time $(1+z)\Delta t_{\rm em}$ and over an area $4\pi D_M^2$:</p>
+$$F=\frac{L}{4\pi D_M^2(1+z)^2}\quad\Rightarrow\quad D_L=D_M(1+z).$$</details>
+$$@★ Distance duality (Etherington)@ D_L=D_M(1+z)=D_A(1+z)^2.\tag{2.86}$$
+<p>(Lightman et al. 2017, §19.9; Serjeant 2010, §1.10.) The <b>Etherington relation</b> (1933; reprinted 2007) does not depend on any cosmological parameter, not on $k$, not on the Robertson–Walker form, not even on GR: it holds in any metric theory that conserves photons. Hence</p>
+$$@★ Luminosity distance@ D_L(z)=(1+z)\,f_k\Big[\frac{c}{H_0}\int_0^z\frac{\d z'}{E(z')}\Big].\tag{2.87}$$
+<p>All these distances are set in scale by the <b>Hubble distance</b></p>
+$$@★ Hubble distance@ D_H\equiv\frac{c}{H_0}\approx2997.925\,h^{-1}\ {\rm Mpc},\tag{2.88}$$
+<p>which is why cosmic distances are often quoted in $h^{-1}$ Mpc. Beware: $h$ is part of the number, not of the unit, a frequent source of errors. The redshift dependence is entirely in $E(z)$, so measuring $D_L(z)$ or $D_A(z)$ constrains $w$, $\Om$, $\ODE$, $\Ok$ and $H_0$.</p>
+<fig name="distances">Comoving, angular diameter and luminosity distance for a flat universe with $\Om=0.25$ and $w=-1,-0.8,-1.2$ (compare Figure 2.10).</fig>
+<p>$D_A(z)$ levels off for $1<z<2$ and then <b>decreases</b>: beyond $z\gtrsim1.5$ an object of fixed size looks <em>larger</em> the farther it is. This defies intuition from static space and arises because the object was closer to us when it emitted the light. It also means $D_A(z_1,z_2)\neq D_A(z_2)-D_A(z_1)$.</p>
+<widget name="distances">Compare the distance measures and the comoving volume for any cosmology.</widget>
+
+<h3 id="n2-9-4">2.9.4 Comoving volume</h3>
+<p>A comoving volume holds a constant number of objects if objects are conserved. The element within $\d z$ and solid angle $\d\Omega$ is</p>
+$$@★ Comoving volume element@ \d V_C=\d\chi\times D_M^2\,\d\Omega=D_H\,\frac{D_M^2(z)}{E(z)}\,\d\Omega\,\d z,\tag{2.89}$$
+$$V_C(\Omega,z_1<z<z_2)=\Omega\int_{z_1}^{z_2}D_H\frac{f_k^2[D_C(z)]}{E(z)}\d z,\tag{2.90}$$
+$$V_{C,\rm tot}(<z)=4\pi\int_0^z D_H\frac{f_k^2[D_C(z')]}{E(z')}\d z'.\tag{2.91}$$
+<p>For $k=0$, $f_k=D_C$ and $\d D_C=D_H\,\d z/E$, so the integral is elementary:</p>
+$$@Flat-space comoving volume@ V_{C,\rm tot}(<z)=\frac{4\pi}{3}D_C^3.\tag{2.92}$$
+<p>Volumes are in principle <b>more sensitive</b> to geometry than one-dimensional distances, and comparing comoving number densities at different redshifts measures the evolution of objects directly. Measuring $V$ and $z$ constrains $H(z)$ and so $w$ (Figure 2.11).</p>
+<fig name="volume">Total comoving volume out to redshift $z$ (compare Figure 2.11).</fig>
+
+<h2 id="n2-10">2.10 Recession velocity</h2>
+<p>Turning a cosmological redshift into a recession velocity requires cosmological parameters; the special-relativistic Doppler formula does not apply. (Take $k=0$; the result (2.97) holds also otherwise.) The physical distance today of a galaxy at redshift $z$, followed in time, is</p>
+$$D_p(z,t)=a(t)\,D_C(z).\tag{2.93}$$
+<p>Differentiating,</p>
+$$v_{\rm rec}(z,t)=\frac{\d D_p}{\d t}=\dot a(t)\,D_C(z)+v_{\rm pec},\qquad v_{\rm pec}=a(t)\frac{\d D_C}{\d t}.\tag{2.94}$$
+<p>With no peculiar velocity,</p>
+$$v_{\rm rec}=\dot a\,D_C=H(t)\,D_p(z,t),\tag{2.95}$$
+<p>which today is the Hubble–Lemaître law</p>
+$$@★ Hubble–Lemaître law@ v_{\rm rec}(z)=H_0\,D_p(z).\tag{2.96}$$
+<p>(The script writes the intermediate step as $H_0\times aD_C$; the general statement is $H(t)D_p$.) Inserting (2.81):</p>
+$$v_{\rm rec}(z,t)=\dot a(t)\,c\int_0^z\frac{\d z'}{H(z')},\tag{2.97}$$
+$$@★ Recession velocity today@ v_{\rm rec}(z)=c\int_0^z\frac{\d z'}{E(z')}.\tag{2.98}$$
+<p>It is independent of $H_0$ but depends on the other parameters. Special relativity applies to peculiar motions:</p>
+$$@Special-relativistic velocity@ v_{\rm pec}(z)=c\,\frac{(1+z)^2-1}{(1+z)^2+1},\tag{2.99}$$
+<p>always below $c$. For small $z$ all agree:</p>
+$$v_{\rm rec}\approx v_{\rm pec}\approx v_{\rm approx}=cz.\tag{2.100}$$
+<p>For realistic parameters, galaxies with $z\gtrsim1.5$ recede <b>faster than light</b> today, and they are routinely observed (Davis &amp; Lineweaver 2004).</p>
+<fig name="velocity">Linear approximation, special-relativistic formula and cosmological recession velocity (compare Figure 2.12).</fig>
+
+<h2 id="n2-11">2.11 Growth of structure</h2>
+<h3 id="n2-11-1">2.11.1 Introduction</h3>
+<p>This is the second kind of dark-energy observable. On "small" scales,</p>
+$$R\lesssim100\,h^{-1}{\rm Mpc}\ll D_H,\tag{2.101}$$
+<p>the Universe is not homogeneous. Galaxy clusters today have</p>
+$$\rho\gtrsim100\,\rho_{\rm c},\tag{2.102}$$
+<p>whereas CMB temperature fluctuations at $z\sim1100$ are tiny:</p>
+$$\frac{\Delta T}{T}\sim\frac{\Delta\rho_{\rm b}}{3\rho_{\rm b}}\sim10^{-5}.\tag{2.103}$$
+<p>So fluctuations grew enormously. Their growth depends on $E(z)$ and on</p>
+$$@Matter density parameter at redshift z@ \Om(z)=\frac{\Om(1+z)^3}{E^2(z)}.\tag{2.104}$$
+<p>Dark energy changes $E(z)$, hence $\Om(z)$, so measuring growth constrains dark energy.</p>
+<p>Define the <b>density contrast</b>, with $\bar\rho(t)$ the mean matter density:</p>
+$$@★ Density contrast@ \delta(\vb r,t)\equiv\frac{\Delta\rho}{\bar\rho}=\frac{\rho(\vb r,t)-\bar\rho(t)}{\bar\rho(t)}=\frac{\rho(\vb r,t)}{\bar\rho(t)}-1.\tag{2.105}$$
+<p>Growth proceeds by <b>gravitational instability</b>: an over-dense region ($\delta>0$) has more self-gravity than average, expands more slowly, and so its contrast grows further.</p>
+<fig name="instability">Gravitational instability: the over-dense region lags behind the expansion and its contrast increases.</fig>
+<p>Three ingredients describe the build-up of structure: a description of the whole field $\delta(\vb r)$ at any time (including initial conditions), a law for its growth, and a recipe connecting $\delta$ to galaxies and clusters.</p>
+
+<h3 id="n2-11-2">2.11.2 Linear growth ★</h3>
+<p>Assume: small contrasts,</p>
+$$\delta\ll1;\tag{2.106}$$
+<p>non-clustering, non-interacting dark energy; negligible radiation (pressureless matter); and scales small and large enough for Newtonian physics. (Different gravity laws, clustering dark energy or dark-energy–dark-matter interaction would change the equations; with clustering dark energy the source would read $4\pi G(\bar\rho\delta+\rho_{\rm DE}\delta_{\rm DE})$.) Write</p>
+$$\rho=\bar\rho(1+\delta)=\bar\rho+\Delta\rho.\tag{2.107}$$
+<details class="deriv" open><summary>Added, step by step: where the growth equation comes from</summary>
+<p>In comoving coordinates, with peculiar velocity $\vb v$ and sound speed $c_s^2=\pd p/\pd\rho$, the fluid obeys</p>
+$$\pd_t\delta+\frac1a\nabla\cdot[(1+\delta)\vb v]=0,\quad\pd_t\vb v+H\vb v+\frac1a(\vb v\cdot\nabla)\vb v=-\frac1a\nabla\Phi-\frac{c_s^2}{a}\frac{\nabla\delta}{1+\delta},\quad\nabla^2\Phi=4\pi Ga^2\bar\rho\,\delta.$$
+<p><b>Linearise:</b> drop products of $\delta$ and $\vb v$:</p>
+$$\pd_t\delta=-\frac1a\nabla\cdot\vb v,\qquad\pd_t\vb v+H\vb v=-\frac1a\nabla\Phi-\frac{c_s^2}{a}\nabla\delta.$$
+<p><b>Differentiate</b> the first in time ($\pd_t a^{-1}=-H/a$): $\ddot\delta=\frac{H}{a}\nabla\cdot\vb v-\frac1a\nabla\cdot\pd_t\vb v$. Take the divergence of the second, substitute, and use $\nabla\cdot\vb v=-a\dot\delta$:</p>
+$$\ddot\delta=-H\dot\delta-H\dot\delta+\frac{1}{a^2}\nabla^2\Phi+\frac{c_s^2}{a^2}\nabla^2\delta.$$
+<p>Insert Poisson's equation to obtain (2.108).</p></details>
+$$@★ Linear perturbation equation@ \ddot\delta+2H\dot\delta=4\pi G\bar\rho\,\delta+c_s^2\frac{\nabla^2\delta}{a^2}.\tag{2.108}$$
+<div class="tscroll"><table class="plain"><thead><tr><th>Term</th><th>Role</th></tr></thead><tbody>
+<tr><td>$\ddot\delta$</td><td>acceleration of the growth</td></tr>
+<tr><td>$2H\dot\delta$</td><td>"Hubble drag": expansion slows growth</td></tr>
+<tr><td>$4\pi G\bar\rho\,\delta$</td><td>self-gravity drives growth</td></tr>
+<tr><td>$c_s^2\nabla^2\delta/a^2$</td><td>pressure gradients resist collapse</td></tr></tbody></table></div>
+<p>In the matter and dark-energy eras pressure is negligible (dark-energy pressure does not enter unless dark energy itself clusters). Then space and time separate:</p>
+$$\delta(\vb r,t)=D(t)\,\tilde\delta(\vb r),\tag{2.109}$$
+$$\ddot D+2H\dot D=4\pi G\bar\rho\,D.\tag{2.110}$$
+<p>Using $\bar\rho=\bar\rho_0a^{-3}$ and $\rho_{\rm crit,0}=3H_0^2/8\pi G$:</p>
+$$\ddot D+2H\dot D=\frac{3\Om H_0^2}{2a^3}D.\tag{2.111}$$
+<p>Changing variable from $t$ to $a$ (with $D'=\d D/\d a$):</p>
+$$@★ Growth equation in a@ D''+\Big(\frac3a+\frac1H\frac{\d H}{\d a}\Big)D'=\frac{3\,\Om}{2a^5E^2}\,D.\tag{2.112}$$
+<details class="hint"><summary>Added: the change of variable</summary><p>$\dot D=D'\dot a=D'aH$, so $\ddot D=D''a^2H^2+D'(\dot aH+a\dot H)=a^2H^2\big[D''+D'\big(\tfrac1a+\tfrac{H'}{H}\big)\big]$. Adding $2H\dot D=2aH^2D'$ and dividing by $a^2H^2$ gives (2.112).</p></details>
+<p>For $w=-1$ there is a growing solution in closed form:</p>
+$$@★ Growth factor for a cosmological constant@ D(a)=\frac{5\Om H(a)}{2H_0}\int_0^a\frac{H_0^3}{H^3(a')a'^3}\d a',\tag{2.113}$$
+$$D(z)=2.5\,\Om\,E(z)\int_z^\infty(1+z')\,E^{-3}(z')\,\d z',\tag{2.114}$$
+<p>normalised so that</p>
+$$D(t_0)=1\quad\text{for}\quad\Om=1,\ \ODE=\Ok=0.\tag{2.115}$$
+<p>Both formulas hold for any $\Om,\ODE,\Ok$ (then $D(t_0)\neq1$, hence plots show $D/D(t_0)$). With negligible radiation,</p>
+$$E(z)=\big[\Om(1+z)^3+\Ok(1+z)^2+\ODE e^{3\int_0^z[1+w(z')]\d\ln(1+z')}\big]^{1/2},\tag{2.116}$$
+<p>including a possible $\OL$ in $\ODE$.</p>
+<details class="adv"><summary>Side note: approximation for constant w ≠ −1 and the growth index</summary>
+<p>Good to about 5 % for $0.1<\Om<0.9$, $0.1<\ODE<0.9$, also with curvature:</p>
+$$D(a)\approx\frac{5\Om(a)\,a}{2}\Big[\Om^\gamma(a)-\ODE(a)+\Big(1+\frac{\Om(a)}{2}\Big)\big(1+F(w)\ODE(a)\big)\Big]^{-1},\tag{2.117}$$
+$$F(w)=\frac{-0.28}{w+0.08}-0.3,\tag{2.118}$$
+$$\gamma\approx\frac{3}{5-w/(1-w)}+\frac{3(1-w)(1-3w/2)}{125(1-6w/5)^3}\big[1-\Om(a)\big].\tag{2.119}$$
+<p>For $w\approx-1$ and $\Om\approx0.3$, $\gamma\approx0.55$. It parametrises the growth rate:</p>
+$$@★ Growth rate and growth index@ f\equiv\frac{\d\ln\delta}{\d\ln a}=\Om^\gamma(a).\tag{2.120}$$
+<p>Measuring (within standard gravity) a $\gamma$ clearly different from 0.55 would point to <b>modified gravity</b>.</p></details>
+<p>In general (2.112) is solved numerically. Once $D(z)$ is known,</p>
+$$\delta^0(\vb r)\equiv\delta(\vb r,t_0)=D(z=0)\,\tilde\delta(\vb r),\tag{2.121}$$
+$$@★ Linear scaling in redshift@ \delta(\vb r,z)=\frac{D(z)}{D(0)}\,\delta^0(\vb r).\tag{2.122}$$
+<p>$D(z)/D(0)$ and $z$ can both be observed (§2.11.4), so the parameters in $\Om(z)$ and $E(z)$, including $w(z)$, can be constrained.</p>
+<h4>What the growth factor depends on</h4>
+<ul><li>As a function of <b>cosmic time</b>, growth depends almost only on $\Om$, weakly on dark energy (Figure 2.14, top).</li>
+<li>But observations give <b>redshift</b>, not time, and the time–redshift relation depends strongly on dark energy (Figure 2.14, bottom). Less matter or more dark energy means faster expansion now, hence, for the same $H_0$, slower expansion before and <em>more time</em> in a given redshift interval, so more growth in it.</li>
+<li>Net effect (Figure 2.15): growth with redshift is steeper for larger $\Om$ <em>or</em> larger $\OL$. In a flat universe, where both change in opposite directions, matter wins.</li>
+<li>A more negative $w$ acts like more dark energy at fixed $\Om$ (Figure 2.16).</li></ul>
+<fig name="growth">Growth factor $D(z)/D(0)$ for the model families of Figures 2.15 and 2.16, computed from eq. (2.112).</fig>
+<widget name="growth">Explore how $\Om$, $\ODE$ and $w$ change the growth factor and the collapse threshold.</widget>
+
+<h3 id="n2-11-2b">Dark matter must be dominant and non-baryonic ★★</h3>
+<p>Clusters today have</p>
+$$\delta\gtrsim100\gg1,\tag{2.123}$$
+<p>so linear fluctuations must have reached</p>
+$$\delta_0\gtrsim1,\tag{2.124}$$
+<p>where non-linear effects begin. For $\Om=1$, (2.113) gives $D(a)=a$, and $\Om(z)\approx1$ for $10\lesssim z\lesssim1000$; the growth since last scattering (Figure 2.17: below $10^3$ for flat models, below $10^4$ even for extreme closed ones) is about a factor 1000:</p>
+$$\frac{D(z=1100)}{D(0)}\sim10^{-3},\tag{2.125}$$
+$$\delta(z=1100)\gtrsim10^{-3}.\tag{2.126}$$
+<p>The CMB, relic radiation from last scattering, should then show</p>
+$$\frac{\Delta T}{T}\gtrsim10^{-3},\tag{2.127}$$
+<p>yet the observed value is about 100 times smaller:</p>
+$$\frac{\Delta T}{T}\sim10^{-5}.\tag{2.128}$$
+<div class="box key"><p class="bt">The resolution: dark matter</p><p>CMB fluctuations trace <b>baryons</b>, which couple to photons. If dark matter is <b>non-baryonic</b> and cold, its contrast can already be much larger at last scattering. Baryons then fall into the dark-matter wells after $z\sim1100$, provided dark matter dominates. So comparing contrasts at $z\sim0$ and $z\sim1100$ shows that dark matter is non-baryonic and dominates the matter budget. (Dark energy is negligible that early and hardly clusters anyway.)</p></div>
+<fig name="catchup">Dark-matter fluctuations grow while baryons are held up by photons; after decoupling the baryons catch up.</fig>
+
+<h3 id="n2-11-3">2.11.3 The matter power spectrum ★</h3>
+<div class="box margin"><p class="bt">Margin comment (p. 50)</p><p>The question here: how is matter distributed through the Universe, and how does that distribution change with scale and time?</p></div>
+<p>The field is best described scale by scale, in Fourier space:</p>
+$$\delta_k(\vb k)=\frac1V\int\delta(\vb x)\,e^{i\vb k\cdot\vb x}\,\d^3x.\tag{2.129}$$
+<p>Isotropy implies that statistics depend only on $k=|\vb k|$. The scale of a mode is</p>
+$$L=\frac{2\pi}{k}.\tag{2.130}$$
+<p>In the linear regime different $k$ are decoupled: each grows independently by the same growth factor. The <b>power spectrum</b> measures the amplitude of fluctuations at scale $k$:</p>
+$$@★ Power spectrum@ P(k)=\big\langle|\delta_k|^2\big\rangle.\tag{2.131}$$
+<div class="box check no-flag"><p class="bt">Wording to check (below eq. 2.131)</p><p>The script calls $P(k)$ the "standard deviation" of the modes. $\langle|\delta_k|^2\rangle$ is their <b>variance</b>; the standard deviation is $\sqrt{P(k)}$.</p></div>
+<p>If the initial field is <b>Gaussian</b> (no compelling evidence otherwise, Spergel et al. 2007), $P(k)$ describes all its statistics, and Gaussianity is preserved by linear growth. Just after recombination, when linear growth in the matter and dark-energy eras begins,</p>
+$$@★ Post-recombination spectrum@ P(k,t_{\rm rec})=A\,k^n\,T^2(k).\tag{2.132}$$
+<ul><li>$k^n$: the primordial spectrum without preferred scales, also natural from inflation; the CMB gives $n\approx1$ (Komatsu et al. 2009).</li>
+<li>$T(k)$, the <b>transfer function</b>: all processes affecting modes before the CMB (radiation era, baryon–photon coupling). It can be computed for cold dark matter; the normalisation $A$ cannot and must be observed.</li>
+<li>The two main effects: the <b>Mészáros effect</b>, which suppresses small scales (roughly as $k^{-2}$) because they entered the horizon during radiation domination, and <b>baryon acoustic oscillations</b> (<a href="#ch4">Chapter 4</a>; see also <a href="#n4-3">§4.3</a>).</li></ul>
+<p>A classic fit for cold dark matter (Bardeen et al. 1986):</p>
+$$@BBKS transfer function@ T(q)=\frac{\ln(1+2.34q)}{2.34q}\big[1+3.89q+(16.1q)^2+(5.46q)^3+(6.71q)^4\big]^{-1/4},\tag{2.133}$$
+$$q(k)\equiv\frac{k}{\Gamma\,h\,{\rm Mpc}^{-1}},\tag{2.134}$$
+<p>with the shape parameter $\Gamma\approx\Om h$, corrected for baryons (Sugiyama 1995):</p>
+$$\Gamma=\Om h\Big(\frac{2.7\,{\rm K}}{T_0}\Big)^2\exp\Big(-\Ob-\sqrt{\frac{h}{0.5}}\,\frac{\Ob}{\Om}\Big).\tag{2.135}$$
+<p>(Eisenstein &amp; Hu 1998 give a fuller analytic treatment. Values quoted: $T_0=2.726$ K, $\Ob h^2=0.0193$, $h=0.71$. Precision work computes $T(k)$ with CMBFAST, CAMB or CLASS, including massive neutrinos, baryon wiggles and weakly clustering dark energy.)</p>
+<p>At later times,</p>
+$$@★ Linear power spectrum at redshift z@ P_{\rm l}(k,z)=\sigma_0^2\,k^n\,T^2(k)\,\Big[\frac{D(z,k)}{D(0,k)}\Big]^2,\tag{2.136}$$
+<p>where $\sigma_0^2$ sets today's normalisation and $D$ usually does not depend on $k$ (an exception: massive neutrinos, whose free streaming keeps damping small scales).</p>
+<div class="box check"><p class="bt">Check this in the script (eq. 2.136): the growth factor is squared</p><p>The script prints $D(z,k)/D(0,k)$ to the first power. Since $\delta\propto D$ and $P\propto\delta^2$, the ratio must be squared, as the script itself does in eq. (3.17).</p></div>
+<fig name="pk">Linear matter power spectrum from eqs. (2.132)–(2.135): rising as $k^n$ on large scales and falling on small ones.</fig>
+
+<h3 id="n2-11-4">2.11.4 Non-linear collapsed objects</h3>
+<div class="box margin"><p class="bt">Margin comment (p. 52)</p><p>How tiny density fluctuations in the early Universe grow into gravitationally bound objects: dark-matter halos, galaxies and clusters.</p></div>
+<p>Two further ingredients lead to an analytic number density of collapsed objects: what happens when linearity breaks down (collapse of one over-density), and a statistical recipe (the Press–Schechter mass function). Press–Schechter is physically motivated and accurate enough for small cluster samples (about 50); larger ones need mass functions fitted to simulations (Jenkins et al. 2001; Warren et al. 2006; Tinker et al. 2008; see Murray et al. 2013 for a compilation and code). Future samples of $\sim1000$ clusters also need baryonic effects (Bocquet et al. 2016).</p>
+<h3 id="n2-11-4a">Spherical collapse ★</h3>
+<p>This model is very idealised, justified by surprisingly good agreement with simulations (especially when extended to ellipsoidal collapse). Take a slightly over-dense homogeneous sphere in an $\Om=1$ universe. By Newton (in GR, Birkhoff's theorem) it evolves independently of its surroundings, as a small closed universe: its expansion slows and it recollapses, because it exceeds the critical density,</p>
+$$\Om^{\rm sphere}=1+\delta.\tag{2.137}$$
+<p>In linear theory, $D(a)=a\propto t^{2/3}$, so</p>
+$$\delta_{\rm lin}\propto t^{2/3},\tag{2.138}$$
+<p>and with the normalisation</p>
+$$\delta_{\rm lin}=\frac{3}{20}\Big(6\pi\frac{t}{t_{\rm turn}}\Big)^{2/3},\tag{2.139}$$
+<p>where $t_{\rm turn}$ is the <b>turnaround</b> time (maximum radius). Hence</p>
+$$\delta_{\rm lin}^{\rm turn}=\frac{3}{20}(6\pi)^{2/3}\approx1.06.\tag{2.140}$$
+<p>So linear theory fails ($\delta\sim1$) about when the region detaches from the expansion. By time symmetry,</p>
+$$t_{\rm coll}=2\,t_{\rm turn},\tag{2.141}$$
+$$@★ Critical linear contrast for collapse@ \delta_{\rm lin}^{\rm coll}=\frac{3}{20}(12\pi)^{2/3}\approx1.686.\tag{2.142}$$
+<p>A region can have collapsed by now only if its linearly extrapolated contrast exceeds 1.686. A real sphere does not collapse to a point: it is slightly lumpy, undergoes <b>violent relaxation</b> and reaches <b>virial equilibrium</b> on about the linear collapse time (confirmed by simulations).</p>
+<details class="deriv" open><summary>Step by step: virial radius and the factor 178</summary>
+<p><b>Radius.</b> At turnaround the sphere is at rest: $E=U_{\rm turn}=-\tfrac35GM^2/R_{\rm turn}$. In virial equilibrium $2E_{\rm kin}=-E_{\rm pot}$, so $E=E_{\rm pot}/2=-\tfrac35GM^2/(2R_{\rm vir})$. Energy conservation gives</p>
+$$@★ Virial radius@ R_{\rm vir}=\tfrac12R_{\rm turn}.\tag{2.143}$$
+<p><b>Contrast at turnaround</b> (from the exact cycloid solution):</p>
+$$1+\delta_{\rm nonlin}^{\rm turn}=\frac{(6\pi)^2}{4^3}\approx5.55.\tag{2.144}$$
+<p><b>From turnaround to virialisation:</b> the radius halves, so the density rises 8-fold. Meanwhile time doubles; with $a\propto t^{2/3}$ and $\bar\rho\propto a^{-3}$ the background falls by $2^{(2/3)\cdot3}=4$. The contrast therefore grows by $8\times4=32$:</p>
+$$@★ Virial overdensity@ 1+\delta_{\rm nonlin}^{\rm vir}=\frac{(6\pi)^2}{2}\approx178.\tag{2.145}$$</details>
+<fig name="collapse">Radius and density of a top-hat region through turnaround and virialisation (compare Figure 2.18).</fig>
+<p>This is why $R_{200}$, the radius enclosing a mean density 200 times critical, is often used as the virial radius.</p>
+<p>The threshold depends slightly on cosmology, at the redshift where the object virialises:</p>
+$$@Threshold at virialisation@ \delta_{\rm c}^{\rm v}(z)\equiv\delta_{\rm lin}^{\rm coll}(z)\approx\frac{3}{20}(12\pi)^{2/3}\{1+\alpha\log_{10}[\Om(z)]\},\tag{2.146}$$
+$$\alpha=0.353w^4+1.044w^3+1.128w^2+0.555w+0.131,\tag{2.147}$$
+<p>valid for $0.1\le\Om\le1$, $\Ok=0$, $-1\le w\le-0.3$. The observed redshift is usually taken as the formation redshift ("recent formation approximation"). The dependence on cosmology is very weak (Figure 2.19). Because</p>
+$$\delta(z)=\frac{D(z)}{D(0)}\delta^0,\tag{2.148}$$
+<p>and the recipe below extrapolates from formation to today,</p>
+$$@★ Threshold extrapolated to today@ \delta_{\rm c}^0(z)=\frac{D(0)}{D(z)}\,\delta_{\rm c}^{\rm v}(z).\tag{2.149}$$
+<p>The growth factor now brings a <b>strong</b> dependence on cosmology at $z>0$ (Figure 2.20): this is exactly what is used to constrain $w$ with the evolution of the cluster mass function.</p>
+<fig name="deltac">Collapse threshold at virialisation (nearly cosmology-independent) and extrapolated to today (strongly dependent), compare Figures 2.19 and 2.20.</fig>
+
+<h3 id="n2-11-4b">Press–Schechter mass function ★★</h3>
+<div class="box margin"><p class="bt">Margin comment (p. 56)</p><p>Press–Schechter takes the statistics of the early density fluctuations and predicts how many collapsed objects of each mass should exist.</p></div>
+<p>This is the most important theoretically motivated formalism for the abundance of massive objects, a basic ingredient of structure growth, usable to constrain cosmological parameters including $w$. Smooth the linear density field with a filter of comoving radius $R$; for a spherical top hat the mass is</p>
+$$M(<R)=\frac{4\pi}{3}R^3\bar\rho_0.\tag{2.150}$$
+<p>With a Gaussian field of dispersion $\sigma(M)$ (today's linear value),</p>
+$$f(\delta_0)=\frac{1}{\sqrt{2\pi}\,\sigma}\exp\Big(-\frac{\delta_0^2}{2\sigma^2}\Big),\tag{2.151}$$
+<p>(non-Gaussian initial conditions have also been studied, e.g. Grossi et al. 2007; Dalal et al. 2008; Matarrese &amp; Verde 2008; Pillepich et al. 2010, 2012). Collapsed regions are those in the high tail, above $\delta_{\rm c}^0$. With a few further factors, including a "magic" factor of 2:</p>
+$$@★ Press–Schechter mass function@ \frac{\d n(M,z)}{\d M}=\sqrt{\frac{2}{\pi}}\,\frac{\bar\rho_0}{M}\,\frac{\delta_{\rm c}^0(z)}{\sigma^2(M)}\Big|\frac{\d\sigma(M)}{\d M}\Big|\exp\Big(-\frac{\delta_{\rm c}^0(z)^2}{2\sigma^2(M)}\Big).\tag{2.152}$$
+<details class="deriv"><summary>Added, step by step: from the Gaussian to eq. (2.152)</summary>
+<p>The fraction of mass in regions of scale $M$ above threshold is $P(>\delta_{\rm c})=\tfrac12{\rm erfc}\big(\delta_{\rm c}/\sqrt2\sigma\big)$. Interpreted as the fraction in objects more massive than $M$, it only reaches one half even for $M\to0$ (under-dense regions are never counted), hence the "magic" factor 2: $F(>M)=2P$. The number of objects between $M$ and $M+\d M$ is</p>
+$$\frac{\d n}{\d M}=\frac{\bar\rho_0}{M}\Big|\frac{\d F(>M)}{\d M}\Big|,\qquad\frac{\d}{\d\sigma}\,{\rm erfc}\Big(\frac{\delta_{\rm c}}{\sqrt2\sigma}\Big)=\sqrt{\frac2\pi}\frac{\delta_{\rm c}}{\sigma^2}e^{-\delta_{\rm c}^2/2\sigma^2}.$$
+<p>The chain rule gives (2.152). The absolute value is needed because $\sigma$ decreases with $M$.</p></details>
+<p>$M$ is the virial mass, and the present mean matter density is</p>
+$$\bar\rho_0\approx2.78\times10^{11}\,\Om h^2\ \Msun\,{\rm Mpc}^{-3}.\tag{2.153}$$
+<p>(The redshift dependence may equivalently be placed in $\sigma$.) The variance on scale $R$ is</p>
+$$@★ Variance of the filtered field@ \sigma^2(R)=\frac{1}{2\pi^2}\int_0^\infty k^2P(k)\,|W(kR)|^2\,\d k,\tag{2.154}$$
+$$P(k)\propto k^nT^2(k),\tag{2.155}$$
+<p>or, normalised on the scale of $8\,h^{-1}$ Mpc (roughly the region a typical cluster collapsed from):</p>
+$$@Normalisation by sigma-8@ \sigma^2(M)=\sigma_8^2\,\frac{\int_0^\infty k^{2+n}T^2(k)\,|W(kR(M))|^2\,\d k}{\int_0^\infty k^{2+n}T^2(k)\,|W(k\,8h^{-1}{\rm Mpc})|^2\,\d k}.\tag{2.156}$$
+<p>For a top hat in real space,</p>
+$$R(M)=\Big[\frac{3M}{4\pi\bar\rho_0}\Big]^{1/3},\tag{2.157}$$
+$$@Top-hat window@ W(x)=\frac{3(\sin x-x\cos x)}{x^3},\qquad x\equiv kR.\tag{2.158}$$
+<p>The cluster number density can now be predicted at any mass and redshift. The parameters usually fitted to observed mass functions are:</p>
+<ul><li>$\bar\rho_0$, i.e. $\Om$;</li><li>$\sigma_8$, the fluctuation amplitude on $8\,h^{-1}$ Mpc;</li><li>the threshold $\delta_{\rm c}^0(z)$, which depends on $E(z)$ and therefore on $w$.</li></ul>
+<div class="box key"><p class="bt">Why clusters are such sharp probes</p><p>These parameters sit in an <b>exponential</b>: the number of massive clusters, and its evolution, are extremely sensitive to them. Massive clusters are rare.</p></div>
+<fig name="massfn">Press–Schechter mass functions for the three $(\Om,\sigma_8)$ pairs of Figure 2.21.</fig>
+<widget name="massfn">Compute the mass function at any redshift and watch the exponential sensitivity to $\sigma_8$.</widget>
+<h4>A question the chapter leaves open</h4>
+<p>Growth is a contest between expansion, pulling particles apart, and self-gravity, concentrating them. Dark energy adds to the expansion but hardly to self-gravity, so it suppresses growth. For a given $\Om$ today, should dark energy lead to a stronger or weaker evolution of the mass function from $z\sim3$ to now?</p>
+<details class="hint"><summary>Answer (added)</summary><p>Compared with a matter-only universe of $\Om=1$, a universe with $\Om\approx0.3$ and dark energy has <b>weaker</b> evolution: growth has been slowing down, so massive clusters already existed at high redshift in relatively larger numbers (see Figure 3.17). One must say what is held fixed: against an open universe with the same $\Om$ and no dark energy, Λ models grow somewhat more steeply with redshift for $z\lesssim10$, as Figure 3.18 notes, because more cosmic time fits into each redshift interval.</p></details>
+
+<h2 id="n2-12">2.12 Conclusion</h2>
+<p>Dark energy enters the basic equations and changes the evolution of the Universe. To measure $w_{\rm DE}(z)$ (written $w$ from now on) one needs observables tied by theory to $H(z)$, eqs. (2.60)–(2.61). Two types, and their combinations:</p>
+<ul><li><b>geometric tests</b>: distances and volumes;</li><li><b>growth-of-structure tests</b>.</li></ul>
+<fig name="probes">Dark-energy probes and which kind of information each provides (compare Figure 2.22, Kolb 2007).</fig>
+<p>Galaxy clusters are very versatile: they serve as X-ray cluster counts, and they measure baryon acoustic oscillations and the power spectrum. Radio astronomy adds further ways to study clusters. The CMB, observed broadly in the radio, constrains complementary parameters such as $\Ok$ and breaks degeneracies (dark energy was too weak early on to be constrained by it directly). Supernovae and baryon acoustic oscillations measure $D_L(z)$ or $D_A(z)$.</p>
+<nota>
+$a(t)$ :: scale factor, 1 today :: sets all separations
+$R(t),\ R_k$ :: scale factor with length dimension; curvature radius :: geometry of space
+$H=\dot a/a$ :: Hubble parameter :: expansion rate at time $t$
+$\rho,\ p$ :: mass (energy/$c^2$) density and pressure :: sources of gravity
+$\Lambda$ :: cosmological constant (length⁻²) :: simplest dark energy
+$k$ :: curvature constant (length⁻²) :: closed, flat or open space
+$g_{\mu\nu},\ \d s$ :: metric tensor and interval :: define distances in spacetime
+$G_{\mu\nu},\ T_{\mu\nu}$ :: Einstein and stress–energy tensors :: geometry and content
+$w=p/\rho c^2$ :: equation-of-state parameter :: fixes how a density dilutes
+$w_0,\ w_a$ :: value today and evolution of $w$ (CPL) :: test of a changing dark energy
+$z$ :: redshift :: observable clock and distance label
+$\Omega_i$ :: density in units of critical :: bookkeeping of the content
+$E(z)=H/H_0$ :: dimensionless expansion rate :: carries all cosmology dependence of distances
+$h$ :: $H_0$/(100 km s⁻¹ Mpc⁻¹) :: scale uncertainty
+$\chi,\ D_C$ :: comoving radial distance :: fixed for objects in the Hubble flow
+$D_M,\ D_A,\ D_L$ :: transverse comoving, angular diameter, luminosity distance :: what angles and fluxes measure
+$V_C$ :: comoving volume :: converts counts into densities
+$\delta$ :: density contrast :: strength of an inhomogeneity
+$D(t)$ :: linear growth factor :: how fluctuations scale with time
+$\gamma$ :: growth index :: test of gravity
+$c_s$ :: sound speed :: pressure support
+$\delta_k,\ P(k),\ T(k)$ :: Fourier mode, power spectrum, transfer function :: statistics of structure
+$\Gamma$ :: shape parameter :: places the turnover of $P(k)$
+$\sigma(M),\ \sigma_8$ :: fluctuation dispersion; value on $8h^{-1}$ Mpc :: amplitude of structure
+$\delta_{\rm c}$ :: collapse threshold :: which regions have formed objects
+$W(kR)$ :: window function :: smoothing on scale $R$
+GR, SR :: general and special relativity :: theories used
+FLRW :: Friedmann–Lemaître–Robertson–Walker :: metric of a homogeneous isotropic universe
+CPL :: Chevallier–Polarski–Linder parametrisation of $w$ :: standard two-parameter form
+CDM, HDM :: cold and hot dark matter :: slow or relativistic particles
+MOND, TeVeS :: modified Newtonian dynamics and its relativistic version :: alternatives to dark matter
+</nota>
+
+<h2 id="s2-sum">Chapter 2 summary and self-test</h2>
+<div class="box key"><p class="bt">Key takeaways</p><ul>
+<li>Friedmann: $H^2=\frac{8\pi G}{3}\rho+\frac{\Lambda c^2}{3}-\frac{kc^2}{a^2}$ and $\ddot a/a=-\frac{4\pi G}{3}(\rho+3p/c^2)+\frac{\Lambda c^2}{3}$.</li>
+<li>Acceleration needs $w<-1/3$; a cosmological constant has $w=-1$.</li>
+<li>$\rho\propto a^{-3(1+w)}$: radiation $a^{-4}$, matter $a^{-3}$, Λ constant.</li>
+<li>$D_L=(1+z)D_M=(1+z)^2D_A$.</li>
+<li>Linear growth: $\ddot\delta+2H\dot\delta=4\pi G\bar\rho\delta+c_s^2\nabla^2\delta/a^2$.</li>
+<li>Collapse at $\delta_{\rm lin}=1.686$; virial overdensity about 178.</li>
+<li>Cluster abundance depends exponentially on $\Om$, $\sigma_8$ and $w$.</li></ul></div>
+<quiz>
+? Which condition on a dominant component gives accelerated expansion?
++ $w<-1/3$
+- $w>0$
+- $w=1/3$
+- $w<+1/3$
+> From the second Friedmann equation, $\rho+3p/c^2<0$.
+? How does the density of radiation scale with the scale factor?
++ $a^{-4}$
+- $a^{-3}$
+- $a^{-2}$
+- constant
+> Volume dilution $a^{-3}$ times photon redshift $a^{-1}$.
+? A galaxy has $z=3$. The Universe was then
++ one quarter of its present linear size
+- one third of its present linear size
+- three times larger
+- nine times smaller
+> $a=1/(1+z)=1/4$.
+? The relation between luminosity and angular diameter distance is
++ $D_L=(1+z)^2D_A$
+- $D_L=D_A$
+- $D_L=(1+z)D_A$
+- $D_L=D_A/(1+z)^2$
+> Etherington's relation.
+? At high redshift the angular diameter distance
++ decreases with redshift
+- grows without limit
+- is constant for all $z$
+- equals the light-travel distance
+> Objects of fixed size then look larger the farther they are.
+? In the growth equation, the term $2H\dot\delta$
++ slows the growth of perturbations
+- is the pressure support
+- is the self-gravity
+- vanishes in an expanding universe
+> Hubble drag.
+? The linear density contrast at collapse in spherical collapse is about
++ 1.686
+- 1
+- 5.55
+- 178
+> 178 is the non-linear overdensity after virialisation.
+? Why do CMB fluctuations of $10^{-5}$ require non-baryonic dark matter?
++ baryons alone could not grow into today's structures in the time available
+- the CMB is not related to structure
+- baryons do not feel gravity
+- the CMB is too hot
+> Growth since $z\approx1100$ is only about a factor 1000.
+? For $w_{\rm DE}<-1$ the dark-energy density
++ increases as the Universe expands
+- stays constant
+- falls as $a^{-3}$
+- is negative
+> This leads to a Big Rip if $w$ stays constant.
+? Cosmological redshift is best described as
++ stretching of wavelengths with the scale factor
+- a pure Doppler shift
+- a gravitational redshift only
+- loss of energy to dust
+> $1+z=1/a$.
+</quiz>
+<cards>
+First Friedmann equation || $(\dot a/a)^2=\frac{8\pi G}{3}\rho+\frac{\Lambda c^2}{3}-\frac{kc^2}{a^2}$
+Second Friedmann equation || $\ddot a/a=-\frac{4\pi G}{3}(\rho+3p/c^2)+\frac{\Lambda c^2}{3}$
+Fluid equation || $\dot\rho=-3H(\rho+p/c^2)$
+Critical density || $\rho_{\rm c}=3H^2/8\pi G$
+Closure relation || $\Omega_{\rm r}+\Om+\Ok+\ODE+\OL=1$
+Comoving distance || $D_C=\frac{c}{H_0}\int_0^z\d z'/E(z')$
+Angular diameter distance || $D_A=f_k(D_C)/(1+z)$
+Big Rip time || $t_{\rm rip}-t_0\approx 2/(3|1+w|H_0\sqrt{\ODE})$
+Growth index || $f=\d\ln\delta/\d\ln a=\Om^\gamma(a)$ with $\gamma\approx0.55$ in GR with Λ
+Virial theorem for collapse || $R_{\rm vir}=R_{\rm turn}/2$; overdensity about 178
+Press–Schechter ingredients || $\bar\rho_0$, $\sigma(M)$, threshold $\delta_{\rm c}^0(z)$
+$\sigma_8$ || Dispersion of the linear density field in spheres of $8h^{-1}$ Mpc
+</cards>
